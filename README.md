@@ -1,4 +1,4 @@
-# The zeros of hypersimplex $h^*$-polynomials
+# The Zeros of Hypersimplex $h^*$-Polynomials
 
 For integers $2\le k\le n/2$ let
 
