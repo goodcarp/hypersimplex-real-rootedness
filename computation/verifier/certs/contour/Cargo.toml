@@ -1,0 +1,26 @@
+[package]
+name = "contour"
+version = "0.2.0"
+edition = "2021"
+publish = false
+description = "Blind re-implementation (Rust, ivl over MPFR) of the ten contour-prism certificates of chapter 7, written from the text of the proof, Parts I and J"
+
+# The library holds the certifier, the cover and the exact cover check; the
+# binary is the command line.
+[lib]
+name = "contour"
+path = "src/lib.rs"
+test = false
+doctest = false
+
+[[bin]]
+name = "contour"
+path = "src/main.rs"
+test = false
+
+[dependencies]
+ivl = { path = "../../ivl" }
+
+[profile.release]
+overflow-checks = true
+opt-level = 3

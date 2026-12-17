@@ -1,0 +1,22 @@
+[package]
+name = "ivl"
+version = "0.1.0"
+edition = "2021"
+description = "Outward-rounded interval arithmetic on MPFR (hand-written binding, no third-party crates)"
+publish = false
+build = "build.rs"
+
+[lib]
+name = "ivl"
+path = "src/lib.rs"
+
+[[bin]]
+name = "ivl-eval"
+path = "src/bin/ivl-eval.rs"
+
+# No dependencies and no dev-dependencies, by design: nothing is downloaded.
+[dependencies]
+
+[profile.release]
+# Integer overflow in the crate's own bookkeeping becomes a panic, not a wrap.
+overflow-checks = true

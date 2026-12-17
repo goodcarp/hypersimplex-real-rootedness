@@ -1,0 +1,8 @@
+mean probability lower in sd units [0.387530136827475919830234522 +/- 4.91e-28] prefactor upper [1.343164107448896285507693926 +/- 9.28e-28]
+large-index fraction [0.8658354492655736380100851787 +/- 2.98e-29]
+variance extension False 109
+gradient extension False 985
+secant extension False 136
+variance extension True 5
+gradient extension True 1551
+secant extension True 242

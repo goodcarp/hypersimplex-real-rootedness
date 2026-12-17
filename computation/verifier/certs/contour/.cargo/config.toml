@@ -1,0 +1,8 @@
+# Crate-local cargo settings (read when cargo runs from this directory).
+# At most 6 threads in all: 5 compiler jobs; one test at a time, each test
+# using at most 5 worker threads (tests/common/mod.rs, CONTOUR_TEST_THREADS).
+[build]
+jobs = 5
+
+[env]
+RUST_TEST_THREADS = "1"

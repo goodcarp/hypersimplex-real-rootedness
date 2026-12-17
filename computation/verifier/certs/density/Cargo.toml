@@ -1,0 +1,23 @@
+[package]
+name = "density-certs"
+version = "0.2.0"
+edition = "2021"
+description = "Blind re-implementation of the density certificates of chapter 6 (density-5.txt, density-tail-5.txt) on the ivl interval layer over MPFR"
+publish = false
+
+[lib]
+name = "density_certs"
+path = "src/lib.rs"
+
+[[bin]]
+name = "density"
+path = "src/main.rs"
+
+# Only the interval layer `ivl`; no third-party crates, no dev-dependencies.
+[dependencies]
+ivl = { path = "../../ivl" }
+
+[profile.release]
+overflow-checks = true
+# panic = "unwind" (the default) is relied on: a panic in a certificate's worker
+# thread is caught by the main thread and turned into a REFUSED result.

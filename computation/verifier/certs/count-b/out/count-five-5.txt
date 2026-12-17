@@ -1,0 +1,46 @@
+count-b five (re-establishes count-five-5.txt: row 4 <= c <= 5.5)
+  program count-b 0.2.0, layer ivl (MPFR 4.2.2), working precision 128 bits, threads 4
+[E.6] Fourier mean mass, row [4, 11/2]: v_* = 27/50, n_fl = 260, z_fl = 351/10, s_max = 13/5, 260 right-endpoint rectangles of width 1/100
+  (sk/sqrt n)_upper = [4.24372339309579236255417422114e-1,4.24372339309579236255417422115e-1]
+  max s^2/(2 n_fl) = 13/1000 < 1 (exact)
+  ph(s_max) = [1.25950155955845401155441009981e+0,1.25950155955845401155441009982e+0]  < pi/2 = [1.5707963267948966192e+0,1.5707963267948966193e+0]   margin >= 3.11294767236e-1
+  rect/pi = [3.85357670423021252627844775816e-1,3.85357670423021252627844775817e-1]
+  tail/pi = [6.39958951250976169805192094675e-3,6.39958951250976169805192094676e-3]
+  far term = [1.46922171458369249248431943597e-6,1.46922171458369249248431943598e-6]
+  z_fl (n_fl - 1) d_* - n_fl = [8.0981315351666572861e+3,8.0981315351666572862e+3]  > 0
+  low = [3.78956611688796907237300370550e-1,3.78956611688796907237300370551e-1]  > 37/100   margin >= 8.95661168879e-3
+  prefactor 0.425/(low sqrt v_*) = [1.52616876704279375453591500725e+0,1.52616876704279375453591500726e+0]  < 157/100   margin >= 4.38312329572e-2
+  precision 128 bits, 0.02s
+[E.10/E.11] row budget large(4, 5, .165): corner u = 8, c0 = 4, lambda0 = 5, eps_row = 33/200, k = 65, sharp trig, p_* = 157/100
+  trig = [2.40413440539356171484429908971e-2,2.40413440539356171484429908972e-2]
+  U_c = [2.78641008887240853439792303220e-1,2.78641008887240853439792303221e-1]  > 0
+  V_c = [3.14642857142857142857142857142e-1,3.14642857142857142857142857143e-1]  > 0
+  sine argument pi(1/(c0 lambda0) + 1/65) = [2.05411827350101865591788221214e-1,2.05411827350101865591788221215e-1]  < 1   margin >= 7.94588172649e-1
+  r_+ = [2.48278285136081664948551694155e-1,2.48278285136081664948551694156e-1]  < 1   margin >= 7.51721714863e-1
+  r_- = [2.07377539272079573904380357404e-1,2.07377539272079573904380357405e-1]  < 1   margin >= 7.92622460727e-1
+  test 7 V_c - 1/(2 lambda0) = [2.10249999999999999999999999999e+0,2.10250000000000000000000000001e+0]  > 0   margin >= 2.10249999999e+0
+  test lambda0 V_c - 1/8 - 1/(8 + c0) = [1.36488095238095238095238095238e+0,1.36488095238095238095238095239e+0]  > 0   margin >= 1.36488095238e+0
+  upper odd r_+/(1 - r_+^2) = [2.6458804999012806428e-1,2.6458804999012806429e-1]
+  lower odd bracket = [2.7511701607320370625e-1,2.7511701607320370626e-1]
+  zero term = [4.4258660551224536679e-3,4.4258660551224536680e-3]
+  budget (E.11.1) = [8.51762819774553333422683134411e-1,8.51762819774553333422683134412e-1]  < 213/250   margin >= 2.37180225446e-4
+  precision 128 bits, 0.00s
+[E.3] variance floor Var/V > 27/50 on c in [4, 11/2] x iota in [0, 1], one start rectangle per orientation; split c if (c1-c0)/2 > i1-i0, else iota (iota width limit 1/8192)
+  forward : accepted cells 168, cells visited 335, greatest depth 10, least margin >= 2.031565679208995515687283e-4  at c in [4, 131/32] x iota in [1/2, 9/16]  (0.12s)
+  cover check (exact rationals), forward : 168 cells, each inside [4, 11/2] x [0, 1], pairwise interior-disjoint (1596 pairs with meeting c-ranges compared), areas sum to 3/2 = the area of the domain
+  reversed: accepted cells 21, cells visited 41, greatest depth 7, least margin >= 5.828996017938425792476622e-3  at c in [4, 19/4] x iota in [3/4, 1]  (0.02s)
+  cover check (exact rationals), reversed: 21 cells, each inside [4, 11/2] x [0, 1], pairwise interior-disjoint (62 pairs with meeting c-ranges compared), areas sum to 3/2 = the area of the domain
+[D.11] gradient |Delta| < 33/200 on c in [4, 11/2] x iota in [0, 1/7], one start rectangle per orientation; split c if (c1-c0)/3 > 7 (i1-i0), else iota (iota width limit 1/65536)
+  forward : accepted cells 1401, cells visited 2801, greatest depth 11, least margin >= 2.040684525475485628533722e-6  at c in [155/32, 79/16] x iota in [5/56, 41/448]  (3.44s)
+  cover check (exact rationals), forward : 1401 cells, each inside [4, 11/2] x [0, 1/7], pairwise interior-disjoint (45464 pairs with meeting c-ranges compared), areas sum to 3/14 = the area of the domain
+  reversed: accepted cells 2198, cells visited 4395, greatest depth 12, least margin >= 1.173399387715696475627476e-6  at c in [265/64, 67/16] x iota in [5/112, 3/64]  (5.21s)
+  cover check (exact rationals), reversed: 2198 cells, each inside [4, 11/2] x [0, 1/7], pairwise interior-disjoint (76040 pairs with meeting c-ranges compared), areas sum to 3/14 = the area of the domain
+[E.13] secants (E.12.2) < 99/100, row two: lambda0 = 5, p_* = 157/100, j_act = 3..7, cells {4} m=4, [4, 5] m=5, [5, 11/2] m=6; halve c (slab width limit 2^-16); entropy bisection 38 steps
+  forward : accepted cells 480, cells visited 945, greatest depth 7, least margin >= 2.140840909082533299341507e-3  at c in [143/32, 287/64], m = 5, j_act = 6  (2.33s)
+  cover check (exact rationals), forward : 15 covers (start cell, j_act = 3..7), each closed: {4} accepted as itself for each j_act; [4, 5]: 334 slabs, for each j_act inside the cell, pairwise interior-disjoint, lengths sum to 1; [5, 11/2]: 141 slabs, for each j_act inside the cell, pairwise interior-disjoint, lengths sum to 1/2
+  reversed: accepted cells 743, cells visited 1471, greatest depth 8, least margin >= 3.090328635941728477943594e-3  at c in [539/128, 135/32], m = 5, j_act = 7  (4.02s)
+  cover check (exact rationals), reversed: 15 covers (start cell, j_act = 3..7), each closed: {4} accepted as itself for each j_act; [4, 5]: 496 slabs, for each j_act inside the cell, pairwise interior-disjoint, lengths sum to 1; [5, 11/2]: 242 slabs, for each j_act inside the cell, pairwise interior-disjoint, lengths sum to 1/2
+[control] budget (E.11.1) at lambda0 = 3 in place of 5 (fivecount6.py line 56): large(4, 3, 33/200) = [2.4343249037483213341e+0,2.4343249037483213342e+0] > 1: curvature three fails the large-index budget (negative control, nothing rests on it)
+[closing] E.3, D.11 on the band [4, 11/2]; the budget floor c0 = 4; the secant cells put every c of the band in a cell with m = ceil(c); parts run, each once: E.6, E.10/E.11, E.3 forward, E.3 reversed, D.11 forward, D.11 reversed, E.13 forward, E.13 reversed, control; every cover's least recorded; 5011 accepted cells' recorded enclosures re-checked against the stated thresholds; k0 floor 65 confirmed on 6 probes (6 at the floor); least margin 1.173399387715696475627476e-6 (D.11 reversed), of 19 recorded margins
+CERTIFIED count-five-5 (row [4, 11/2]): every check above passed; total 15.37s
+RESULT unit=count-b certificate=count-five-5 status=CLOSED cells=5011 depth=12 least=1.173399387715696475627476e-6 prec=128 domain="ratio band 4 <= c <= 11/2 (row two), both orientations; E.6 Fourier mass at n_fl = 260, z_fl = 351/10, s_max = 13/5, v_* = 27/50, (sk/sqrt n)_upper = sqrt(9 + 1/(b(1 + b)))/(v_* sqrt(n_fl)) with b = 2/11: s^2/(2 n_fl) < 1 and ph(s) < pi/2 at s = i/100 for i = 1..260, z_fl (n_fl - 1) d_* > n_fl, low > 37/100, 0.425/(low sqrt v_*) < 157/100; E.10/E.11 budget at the corner u = 8, c0 = 4, lambda0 = 5, k = 65, eps_row = 33/200, sharp trig, p_* = 157/100: pi(1/(c0 lambda0) + 1/65) < 1, U_c > 0, V_c > 0, r_+ < 1, r_- < 1, 7 V_c - 1/(2 lambda0) > 0, lambda0 V_c - 1/8 - 1/(8 + c0) > 0, budget < 213/250 (the program evaluates this one corner; that it is the adverse corner of the row is the copy's argument, E.9 to E.11, which the program does not check); E.3 Var/V > 27/50 on c in [4, 11/2] x iota in [0, 1] (every real v >= 1 and v = infinity); D.11 R(32) < 0 and |Delta| < 33/200 on c in [4, 11/2] x iota in [0, 1/7] (every real v >= 7 and v = infinity); E.13 U_sec > 0, V_sec > 0, k0 Z_sec > 1, r_sec < 1 and (E.12.2) < 99/100 for j_act = 3..7 at k = k0 = max(65, lambda0 u_min (1 + u_min/c_max)), lambda0 = 5, p_* = 157/100, on {4} m = 4, [4, 5] m = 5, [5, 11/2] m = 6 (the program evaluates at k = k0 only; every k >= k0 follows from the copy's monotonicity in k, E.13, which the program does not check)"

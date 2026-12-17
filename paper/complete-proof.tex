@@ -1,0 +1,2286 @@
+% The complete proof, standalone. Compile with Tectonic or XeLaTeX (two passes).
+% Alexander Carpenter, 2026. Adapted from the proof and accompanying notes,
+% with a revised exposition, unified counting bounds and a shorter density proof.
+% CC BY 4.0  https://creativecommons.org/licenses/by/4.0/
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,array}
+\usepackage[textwidth=6.55in,textheight=9.08in,top=0.95in,headheight=14pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage{microtype,graphicx,xcolor,tikz}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Locating the zeros of hypersimplex h*-polynomials},pdfauthor={Alexander Carpenter},pdfsubject={A computer-assisted proof of real-rootedness for hypersimplex Ehrhart numerators}}
+\definecolor{ink}{HTML}{18364A}
+\definecolor{pine}{HTML}{006A5D}
+\definecolor{warm}{HTML}{9E4521}
+\newcommand{\cert}[1]{{\normalfont\ttfamily #1}}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.2pt plus .5pt}
+\setcounter{tocdepth}{2}
+\numberwithin{equation}{section}
+\allowdisplaybreaks[1]
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.4ex plus -.7ex minus -.2ex}{1.15ex plus .2ex}{\normalfont\Large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.95ex plus -.6ex minus -.2ex}{.85ex plus .2ex}{\normalfont\large\bfseries}}
+\def\ps@proofcopy{%
+\def\@oddhead{\vbox{\hbox to\textwidth{\small\scshape\hyperref[main]{Zeros of hypersimplex $h^*$-polynomials}\hfil\normalfont\small\itshape\leftmark}\vskip3pt\hrule height.35pt}}%
+\def\@oddfoot{\hfil\small\thepage\hfil}%
+\let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection.\enspace #1}{}}
+\makeatother
+\pagestyle{proofcopy}
+\begin{document}
+\thispagestyle{plain}
+\pdfbookmark[1]{The interval theorem}{statement}
+\begin{center}
+{\small\scshape Complete proof\quad$\cdot$\quad Computer-assisted\quad$\cdot$\quad Preprint\quad$\cdot$\quad\normalfont\small\href{https://doi.org/10.5281/zenodo.25316816}{doi:10.5281/zenodo.25316816}}\\[10pt]
+{\LARGE Locating the zeros of hypersimplex $h^*$-polynomials}\\[8pt]
+{\large Alexander Carpenter}\\[3pt]
+17 December 2026
+\end{center}
+\noindent
+The zeros of the Ehrhart $h^*$-polynomial of a hypersimplex can be
+located before we compute any coefficients. Except for the octahedron,
+one sine ratio gives a separate interval for each zero.
+
+For integers $0<k<n$ let
+\[
+ \Delta_{k,n}=\{u\in[0,1]^n:\textstyle\sum_i u_i=k\},\qquad
+ \sum_{d\ge0}|d\Delta_{k,n}\cap\mathbb Z^n|\,z^d
+       =\frac{H_{k,n}(z)}{(1-z)^n}.
+\]
+The slice has dimension $n-1$, so $H_{k,n}$ is its Ehrhart $h^*$-polynomial.
+Complementing the coordinates sends $k$ to $n-k$. We take $k$ to be the
+smaller of the two ranks. For $k\ge2$ write $c=n/k$, $m=\lceil c\rceil$,
+$D=n-m$ and set
+\begin{equation*}
+ x_0=0,\qquad
+ x_j=r_j^k,\quad r_j=\frac{\sin(\pi j/n)}{\sin(\pi j/n+\pi/k)}
+ \quad(1\le j<D),\qquad x_D=+\infty .
+\end{equation*}
+\begin{theorem}[One zero per interval]\label{main}
+For $2\le k\le n/2$, except at $(k,n)=(2,4)$, the zeros of $H_{k,n}$
+are simple and negative. Writing them as $-\rho_1,\ldots,-\rho_D$,
+we have
+\[
+                 x_{j-1}<\rho_j<x_j\qquad(1\le j\le D).
+\]
+The octahedron has $H_{2,4}(z)=(1+z)^2$. At reduced rank one
+the numerator is $1$.
+\end{theorem}
+
+\noindent
+For example, $H_{3,6}(z)=1+14z+36z^2+14z^3+z^4$. The signs of
+$H_{3,6}(-x)$ at $0,1/8,1,8$ and for large $x$ already locate all four zeros.
+\begin{center}
+\begin{tikzpicture}[x=3.1cm,y=1cm]
+  \draw[ink,thin] (0,0)--(4,0);
+  \foreach \i/\val/\sg in {0/0/+,1/{1/8}/-,2/1/+,3/8/-,4/{+\infty}/+}{
+    \draw[ink] (\i,-.07)--(\i,.07);
+    \node[ink,above=1pt] at (\i,.07) {$\val$};
+    \node[ink,below=1pt] at (\i,-.07) {$\sg$};}
+  \foreach \i in {1,2,3,4}{
+    \fill[pine] (\i-.5,0) circle (2.35pt);
+    \node[above=1pt,pine] at (\i-.5,.07){$\rho_{\i}$};}
+  \node[left=8pt,ink] at (0,.33){$x$};
+  \node[left=8pt,ink] at (0,-.34){$\mathrm{sgn}$};
+\end{tikzpicture}
+\end{center}
+\noindent
+The middle test reveals the difficulty. Grouping the inclusion--exclusion
+terms by the number of coordinate bounds imposed gives
+\[
+                         H_{3,6}(-1)=43-48+15=10 .
+\]
+The first correction reverses the sign. The next restores it. At the
+central test for $\Delta_{k,2k}$ the nearest pair in the first correction
+grows without bound relative to the leading pair. In particular, a
+termwise estimate of the remainder cannot give the theorem.
+
+We keep the cancellation in three ways. Near either end of the grid we
+sum the corrections to one lattice count. At the other
+nodes the method depends on $k$ and $n/k$. When $k$ is large compared with
+$n/k$ we combine all sections in one integral and compare its main term with
+a density at its mean. In between we evaluate a signed binomial sum.
+
+\vfill
+\noindent\rule{2.5em}{.4pt}\par
+\noindent{\small The proof awaits independent review. See \hyperref[sec:assembly]{page~\pageref*{sec:assembly}}
+for the argument joining the estimates, \hyperref[sec:checks]{page~\pageref*{sec:checks}}
+for the computations and \hyperref[sec:files]{page~\pageref*{sec:files}} for the scope of the Lean verification.\par}
+\vspace{3pt}
+\noindent{\footnotesize \textsc{2020 Mathematics Subject Classification.}\enspace Primary 52B20; Secondary 05A15, 26C10, 65G30, 68V20.\\
+\textsc{Key words.}\enspace Ehrhart theory, hypersimplex, $h^*$-polynomial, real-rootedness, Lean, interval arithmetic.\par}
+\clearpage
+\section{From roots of unity to real zeros}\label{sec:grid}
+
+\topic{The degree}
+Write $H=H_{k,n}$ and let $E(d)$ count the lattice points in the
+$d$th dilate. Inclusion--exclusion on weak compositions gives
+\begin{equation}\label{eq:E}
+ E(d)=[z^{kd}](1+\cdots+z^d)^n
+ =\sum_{q=0}^{k-1}(-1)^q\binom nq
+                       \binom{(k-q)d+n-1-q}{n-1}.
+\end{equation}
+A negative coefficient index contributes zero. The upper index is at least
+$n-k$, so the binomials on the right, read as polynomials, also vanish there
+and give $E$ on every nonnegative integer.
+
+Let $E^\circ(d)$ count the compositions with $1\le u_i<d$.
+Subtracting one from each coordinate gives target $kd-n$ and cap $d-2$.
+In \eqref{eq:E} the corresponding upper binomial index is $(k-q)d+q-1$.
+Reflection of the binomial gives $E^\circ(d)=(-1)^{n-1}E(-d)$ for
+$d\ge1$, including $d=1$ when all terms vanish. Thus
+\[
+ \sum_{d\ge1}E^\circ(d)z^d=\frac{z^nH(1/z)}{(1-z)^n}.
+\]
+To see the series identity, apply powers of $z\,d/dz$ to
+$\sum_{d\ge1}z^d=-(1-1/z)^{-1}$, interpreting the right side as a rational
+function. The first possible dilation is $m$. At $m=2$ take all ones.
+At $m\ge3$ raise $km-n$ of the ones to twos. Thus $\deg H=D$, the
+leading coefficient is positive and $H(0)=1$.
+
+\topic{The filter}
+For $x>0$, averaging over all roots of $v^{k-q}=-x$ gives
+\begin{equation*}\tag{F}\label{eq:F}
+ S(x):=\frac{H(-x)}{(1+x)^n}
+ =\sum_{q=0}^{k-1}\frac{(-1)^q}{k-q}\binom nq
+       \sum_{v^{k-q}=-x}\frac{v^q}{(1-v)^n}.
+\end{equation*}
+Call each summand indexed by $q$ a \emph{section}. For $x<1$ expand $(1-v)^{-n}$. Only exponents with $q+b=(k-q)d$
+survive, giving exactly \eqref{eq:E}. The symmetric sum is rational
+in $x$, and no denominator vanishes for $x>0$.
+
+Set $\theta=\pi j/n$ and $\beta=\pi/k$. Since $j<D$, we have
+$0<\theta<\theta+\beta<\pi$. The derivative of $r_j$ in $\theta$
+is $\sin\beta/\sin^2(\theta+\beta)>0$. The two roots nearest $1$ at
+$q=0$ are $r_j e^{\pm\ii\beta}$. The identity
+\begin{equation}\label{eq:angle}
+ 1-r_j e^{-\ii\beta}=\frac{\sin\beta}{\sin(\theta+\beta)}e^{\ii\theta}
+\end{equation}
+makes their contribution $(-1)^j B_j$, where
+$B_j=(2/k)(\sin(\theta+\beta)/\sin\beta)^n>0$. We must show that the
+full sum has the same sign,
+\begin{equation*}\tag{G}\label{eq:G}
+                       (-1)^j S(x_j)>0\qquad(1\le j<D).
+\end{equation*}
+With the two endpoint signs, this gives a zero of $H(-x)$ in each of
+$D$ disjoint open intervals. The degree forces each zero to be simple
+and leaves no others.
+
+\topic{Rank two}
+Here $r_j=\tan\theta$. The pair gives $(-1)^j\cos^n\theta$.
+The sole correction, at $v=-\tan^2\theta$, is $+n\tan^2\theta\cos^{2n}\theta$.
+With $y=\sin^2\theta$ its relative magnitude is
+\[
+ ny(1-y)^{(n-2)/2}\le 2(1-2/n)^{(n-2)/2}.
+\]
+The maximum is at $y=2/n$. The bound decreases strictly from $1$ at
+$n=4$ since $(1+1/b)^b$ increases for $b>0$. For $n=4$ the first
+three counts $1,6,19$ give the asserted square.
+\clearpage
+\subsection{What must cancel}\label{sec:cancel}
+At $k=3$, $n=6$, $x=1$, the cube roots of $-1$ in \eqref{eq:F}
+give $2+1/64$ before division by three. Each square root gives $1/8$.
+Multiplication by $2^6$ yields the three terms on page one.
+More generally take $k\ge3$, $n=2k$ and $j=k-1$, so $x_j=1$.
+In the first correction the two nearest roots have arguments
+$\pm\pi/(k-1)$. Using $1-e^{-\ii b}=2\ii e^{-\ii b/2}\sin(b/2)$, their
+contribution divided by the signed leading pair is
+\[
+ -\frac{2k^2}{k-1}
+   \left(\frac{\sin(\pi/(2k))}{\sin(\pi/(2k-2))}\right)^{2k}
+ \sim -2k e^{-2}.
+\]
+For $k=128$ this ratio is about $-34.65$. In the very same units the
+whole sum is about $1.318\cdot10^{-34}$. One can check the latter number
+directly from \eqref{eq:E} as $(-1)^{k-1}(k/2)H(-1)\sin^{2k}(\pi/(2k))$.
+
+\subsection{Two ends of the same series}
+Near infinity put $H^{\rm rev}(z)=z^D H(1/z)$. Inverting each root
+in \eqref{eq:F} gives
+\begin{equation*}\tag{R}\label{eq:R}
+ S^{\rm rev}(X):=\frac{H^{\rm rev}(-X)}{(1+X)^n}
+ =(-1)^{D+n}X^{-m}
+   \sum_{q=0}^{k-1}\frac{(-1)^q}{k-q}\binom nq
+    \sum_{v^{k-q}=-X}\frac{v^{n-q}}{(1-v)^n}.
+\end{equation*}
+By reciprocity the coefficients of its series in $-X$ are the interior
+counts at dilations $m+i$. Put $\delta=m-c$. In either orientation let
+$\ell$ denote the index of the term we hope will dominate and let $u=v_\ell$.
+\begin{center}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+ & Condition & $\ell$ & $v_i$ & $u$ & $B$ & $X$\\
+\midrule
+Forward & $2j+c\le n$ & $j$ & $i$ & $j$ & $1$ & $x_j$\\
+Reverse & $2j+c>n$ & $D-j$ & $i+\delta$ & $n-c-j$ & $c-1$ & $1/x_j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+The count in both cases is $C(v_i)=[z^{kv_i}](1+\cdots+z^{v_i+B-1})^n$.
+The reversed target is $k(m+i)-n=k(i+\delta)$, which can be positive
+even at $i=0$. Since $S^{\rm rev}(X)=(-1)^D X^{-m} S(1/X)$, the
+required sign is $(-1)^\ell$. For $X<1$ the active series is
+$\sum_{i\ge0}C(v_i)(-X)^i$, so it suffices that
+\begin{equation}\label{eq:count}
+       \sum_{\substack{i\ge0\\i-\ell\ {\rm odd}}} C(v_i)X^{i-\ell}<C(u).
+\end{equation}
+All remaining terms have the desired sign. We use the root sums or a
+contour when $X=1$.
+
+\topic{The common scale}
+Put $a=-\log x_j$, $t=a/\sqrt n$, $w=|a|/k$ and
+$\lambda=n/[u(u+c)]$. On reversal the angles for $u,u+c$ become
+$\pi-(\theta+\beta),\pi-\theta$. Thus $e^w=\sin(\pi(u+c)/n)/\sin(\pi u/n)
+\le1+c/u$ since $\sin s/s$ decreases on $(0,\pi)$. Consequently
+\begin{equation}\label{eq:scale}
+ t^2=\frac{k^2w^2}n\le\frac{4k^2}n\sinh^2(w/2)
+ \le\frac{k^2c^2}{nu(u+c)}=\lambda .
+\end{equation}
+This is why a bound on counts near the ends controls the width of the
+contour estimates in the middle.
+\clearpage
+\section{How the estimates fit together}\label{sec:assembly}
+
+The choice of estimate depends on the node as well as the slice.
+For instance, at $(k,n)=(129,258)$ the first node has $\lambda=86$
+and is settled by counting. The central node has $t=0$ and uses the
+contour. Both arguments give \eqref{eq:G} on the same grid.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+At rank one the counts $\binom{n+d-1}{n-1}$ give $(1-z)^{-n}$, so the
+numerator is $1$. Complementation and \S\ref{sec:grid} reduce
+the rest to \eqref{eq:G} for $k\ge3$.
+
+\topic{Ranks through 128}
+For $c<22$ Lemma~\ref{lem:finite} certifies every
+interior sign. For $c\ge22$ and $k\le64$ apply Lemma~\ref{lem:lowrank}.
+For $65\le k\le128$ use Lemma~\ref{lem:uncapped} when $\lambda\ge12$.
+Otherwise Lemma~\ref{lem:sparse} applies since $ne^{-c}\le128\cdot22e^{-22}<10^{-3}$.
+
+\topic{Ranks from 129}
+First use Lemma~\ref{lem:counting} at the first two active indices and at
+$\lambda\ge\Lambda(c)$, where
+\[
+ \Lambda(c)=\begin{cases}
+  8 & 2\le c<4,\\
+  5 & 4\le c<11/2,\\
+  4 & c\ge11/2.
+ \end{cases}
+\]
+At each remaining node, $t^2\le\lambda<\Lambda(c)$
+by \eqref{eq:scale}. The table gives sufficient ranges for these nodes.
+The signed column uses Lemma~\ref{lem:zones} from $k=129$ through the indicated
+rank. The contour column uses Lemma~\ref{lem:compact} from the indicated
+rank onward, with Lemma~\ref{lem:density} in the last row. All ratio endpoints are included.
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lcccl@{}}
+\toprule
+$c$ & $|t|$ at most & Signed through & Contour from & Orientation\\
+\midrule
+$[2,4]$     & $2.83$ & --- & $129$ & Both\\
+$[4,5.5]$   & $2.24$ & --- & $129$ & Both\\
+$[5.5,6]$   & $2$    & --- & $129$ & Both\\
+$[6,7]$     & $2$    & --- & $129$ & Forward\\
+$[6,7]$     & $2$    & $215$ & $197$ & Reverse\\
+$[7,8]$     & $2$    & $500$ & $389$ & Both\\
+$[8,10]$    & $2$    & $2\,800$ & $1\,636$ & Both\\
+$[10,22]$   & $2$    & $19\,800$ & $900c$ & Both\\
+\bottomrule
+\end{tabular}
+\end{center}
+The combined floors $197,389,1636$ are the larger of the two floors
+on the constituent bands. On $[6,7]$ the forward estimate uses $t\ge0$.
+On the reverse half both estimates apply from $197$ through $215$.
+At $t=0$ we use the forward convention. The last row works because
+$900c\le19\,800$ and $k\ge900c$ means $n\ge900c^2$.
+
+At the remaining nodes with $c\ge22$ we have $\lambda<4$. Use Lemma~\ref{lem:sparse} if
+$ne^{-c}\le10^{-3}$. Otherwise $n>900c^2$, since $900c^2e^{-c}$
+decreases for $c>2$ and is below $10^{-3}$ at $22$. Now $|t|<2$
+and Lemma~\ref{lem:density} finishes the proof.
+\end{proof}
+
+\noindent
+It follows at once from $H(z)=\prod_j(1+z/\rho_j)$ and Newton's inequalities
+that the coefficients divided by $\binom Dj$ are log-concave. In particular
+the $h^*$-vector is unimodal.
+\clearpage
+\section{A single capped count at small rank}\label{sec:elementary}
+
+\begin{lemma}\label{lem:uncapped}
+Suppose $c\ge22$. Inequality \eqref{eq:count} holds at the following nodes.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Rank & Orientation & Active index\\ \midrule
+$5\le k\le64$ & Forward & $\ell=1$, also $\ell=2$ if $k\ge10$\\
+$65\le k\le128$ & Either & $\ell\le2$ or $\lambda\ge12$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lemma}
+\begin{proof}
+Write $i=\ell$, $r=X^{1/k}$. In the second row $12i<k$, since
+$12u(u+c)\le kc$ implies $12i<k$ and $i=1,2$ satisfy it directly.
+Thus $i\le10$ throughout, and $X<1$ since $2u+c<22+n/5<n$. Put $e=0$ forward and $e=1$ in
+reverse, $a_0=ke\delta$, $N=22k$, $A=ki$, $B_0=k(i+e)$ and $M=A+a_0$.
+For $s\ge0$ use the uncapped majorant
+\[
+ F_s=C(v_s)r^{ks}\le V_s=\binom{n+ks+a_0-1}{n-1}r^{ks}.
+\]
+Only $s=i$ requires a lower bound on the capped count. The ratio $V_{s+1}/V_s$
+decreases in $s$, since each factor $1+(n-1)/(ks+a_0+h)$, $1\le h\le k$,
+does. Thus we only need the first step on each side.
+
+Since $u=M/k$, the two angles in the sine ratio have quotient $M/(n+M)$.
+Since $(u+c)/n=1/k+u/n\le(22+i+e)/N$, decreasing sinc,
+$\sin x\ge x-x^3/6$ and $\pi^2<10$ give
+\[
+ \frac M{n+M}\le r\le\frac M{S_0(n+M)},\qquad
+ S_0=1-\frac{10(22+i+e)^2}{6N^2}>0 .
+\]
+In the upper ratio, combining $r$ with a binomial factor first gives
+$S_0^{-1}\frac M{M+h}(1+\frac{h-1}{n+M})$. Using
+$A\le M\le B_0$ and $n\ge N$ in this and the lower ratio yields
+\[
+ \frac{V_{i+1}}{V_i}\le
+ P=S_0^{-k}\prod_{h=1}^k\frac{B_0}{B_0+h}\left(1+\frac{h-1}{N+A}\right),
+ \qquad
+ \frac{V_{i-1}}{V_i}\le
+ Q=\prod_{h=1}^k\frac{1-(h-1)/B_0}{1-h/(N+A)} .
+\]
+
+Take $V_i\le L F_i$. Forward at $i=1$, and also forward at $i=2$ for
+$k\ge65$, the centre contains $\binom n{B_0}$ binary vectors. Thus take
+$L=\prod_{h=0}^{B_0-1}(N+h)/(N-h)$ by monotonicity in $n$. Otherwise a
+violating coordinate allows removal of $d=i+1$ units forward or $d=22$
+in reverse. A union bound on the lost fraction gives
+\[
+ n\prod_{h=0}^{d-1}\frac{M-h}{n+M-1-h}
+ \le n\left(\frac{B_0}{n+B_0-1}\right)^d
+ \le N\left(\frac{B_0}{N+B_0-1}\right)^d=:b .
+\]
+The last function decreases for $n\ge N\ge B_0$ since $d\ge2$.
+Here take $L=(1-b)^{-1}$.
+
+For each first-row $(k,i)$ and each second-row $(k,i,e)$ with $1\le i<k/12$,
+exact rational multiplication gives $0<P,Q<1$, $L>0$ and
+\[
+ \frac{\sum_{s\ne i}F_s}{F_i}\le L\left(\frac P{1-P}+\frac Q{1-Q}\right)
+ <\begin{cases}
+ .30 &\text{first row, 115 checks},\\
+ .31 &\text{second row forward, 480 checks},\\
+ .057&\text{second row reverse, 480 checks}.
+ \end{cases}
+\]
+The first inequality sums both geometric tails. These are the finite tests in
+\cert{LowBudget} and \cert{LowMidBudget} of \cert{HypersimplexCounting.lean}.
+\end{proof}
+\clearpage
+\section{One dominant count near either end}\label{sec:counting}
+
+Near an endpoint, the grid singles out one term of the counting
+series. We show that this term outweighs all terms of the opposite
+parity combined. The key is that each count already incorporates
+every correction for the upper bounds on the coordinates.
+
+\begin{lemma}[Endpoint signs]\label{lem:counting}
+For $k\ge129$, \eqref{eq:G} holds if $\ell\le2$ or
+$\lambda\ge\Lambda$, where
+\[
+ \Lambda=\begin{cases}
+ 8&2\le c<4,\\
+ 5&4\le c<11/2,\\
+ 4&11/2\le c.
+ \end{cases}
+\]
+\end{lemma}
+
+\subsection{A concave interpolation of the counts}
+
+Put $A=kw=-\log X$. The tie $A=0$ would
+give $2u+c=n$, $\ell>2$ and $\lambda=4n/(n^2-c^2)<1$.
+Thus the active series converges absolutely. We will bound the sum
+in \eqref{eq:count} after division by $C(u)$, retaining the shift
+$v_0=m-c$ even at index zero in reverse.
+
+For real $v>0$ set $L=v+B$. In this section $\beta=v/c$ denotes
+a mean and $\theta$ a tilt. Put $b(v)=\beta(1+\beta)$ and define
+\[
+ \phi(v)=\min_{\theta\ge0}
+ \left\{\log\frac{1-e^{-L\theta}}{1-e^{-\theta}}+\theta\beta\right\}.
+\]
+Use limits at zero tilt. At a counting index, give $Y\in\{0,\ldots,L-1\}$
+weights proportional to $e^{-\theta Y}$ at the minimizing $\theta$.
+Then $\mathbb E Y=\beta$. For independent copies, all tuples at the
+target sum have the same weight, whence
+\begin{equation}\label{eq:tilted-count}
+ C(v)=e^{n\phi(v)}p(v),\qquad
+ p(v)=\Pr\{Y_1+\cdots+Y_n=kv\}.
+\end{equation}
+Set $\phi(0)=0$ and $p(0)=C(0)=1$. Continuity of $\phi$ at zero
+follows by bounding it between zero and the unrestricted geometric
+entropy $(1+\beta)\log(1+\beta)-\beta\log\beta$.
+
+For $c>2$ put
+\[
+ \mu=(e^\theta-1)^{-1},\quad h=(e^{L\theta}-1)^{-1},\quad
+ G=\mu(1+\mu),\quad H=h(1+h),\quad d=1/c+h .
+\]
+The saddle equation is $\mu-Lh=\beta$. Its left side decreases
+from $(L-1)/2>\beta$ to zero, with derivative $-V=-(G-L^2H)<0$
+by $\sinh(L\theta/2)>L\sinh(\theta/2)$. This proves uniqueness
+also for real $L>1$. At an index $V=\operatorname{Var}Y$.
+Differentiating gives $\theta'=-(d-\theta LH)/V$, $\phi'=\theta d$ and
+\begin{equation}\label{eq:count-curvature}
+ -\phi''=\frac{(d-\theta LH)^2}{V}+\theta^2H
+ =\frac{d^2}{G}+\frac{HG}{V}\left(\theta-\frac{Ld}{G}\right)^2 .
+\end{equation}
+For $c=2$ the tilt is zero and $\phi(v)=\log(v+1)$.
+In particular $\phi$ is concave on the whole half-line.
+
+Put $F(v)=n\phi(v)-Av$ and $g_\pm=F(u)-F(u\pm1)$.
+By concavity, the normalized term at $i=\ell\pm q$ satisfies
+\[
+ \frac{C(v_i)X^{i-\ell}}{C(u)}
+ =\frac{p(v_i)}{p(u)}e^{F(v_i)-F(u)}
+ \le\frac{p(v_i)}{p(u)}e^{-qg_\pm}\qquad(q\ge1).
+\]
+Thus only two gaps need lower bounds. Their size depends on how
+closely the grid slope $A$ matches $n\phi'(u)$.
+
+\subsection{Constants for the comparison}
+
+We need the first line for $i\ge1$ and the second for real $v\ge7$.
+\begin{align}
+ V(v_i)&\ge v_* b(v_i),&
+ \frac{p(v_i)}{p(u)}&\le P\sqrt{\frac{b(u)}{b(v_i)}},
+ \label{eq:count-prob}\\
+ |\Delta(v)|&\le\epsilon,&
+ \Delta(v)&=v(v+c)\left(\phi'(v)-\frac1c\log(1+c/v)\right).
+ \label{eq:count-grad}
+\end{align}
+Each row gives a sufficient threshold $\Lambda$. At a shared endpoint use
+the smaller threshold. The columns $n_0,z_0$ are lower bounds for $n,nV$
+from $n\ge129c$ and $nV\ge v_*k$, weakened in some rows for convenience.
+The last numeric column bounds the normalized sum for $u\ge8$ and $\lambda\ge\Lambda$.
+The indicated certificates are grouped under \cert{count-a} (low, high)
+and \cert{count-b} (the other four).
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccccccl@{}}
+\toprule
+$c$ & $v_*$ & $n_0$ & $z_0$ & $R_0$ & $\beta_0$ & $P$ & $\epsilon$ &
+ $\Lambda$ & Bound & Record\\
+\midrule
+$[2,4]$    & $1/3$ & 132 & $65/3$ & -- & -- & 3.05 & .19 & 8 & .853 & low\\
+$[4,5.5]$  & .54 & 260 & 35.1 & 2.6 & $2/11$ & 1.57 & .165 & 5 & .852 & five\\
+$[5.5,6]$  & $2/3$ & 357 & $130/3$ & 3 & $1/9$ & 1.4 & .115 & 4 & .866 & extension\\
+$[6,9]$    & $2/3$ & 390 & $130/3$ & 3 & $1/9$ & 1.4 & .095 & 4 & .778 & four\\
+$[9,22]$   & $2/3$ & 1161 & 86 & 3 & $1/22$ & 1.4 & .115 & 4 & .866 & high\\
+$[22,\infty)$ & $3/4$ & 2838 & 96.75 & 3 & $1/c$ & 1.4 & .10 & 4 & .866 & infinite\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Variance and slope}
+
+At every positive index $b(v)/3\le V\le b(v)$.
+For $c=2$ we have equality on the left by uniformity.
+For $c>2$ substitution of $\mu=\beta+Lh$ gives the upper bound,
+\begin{equation}\label{eq:variance-loss}
+ V=b(v)-\frac{L(L-1-2\beta)}{e^{L\theta}-1}\le b(v).
+\end{equation}
+For the lower bound, any decreasing mass function $a_i$ is a
+mixture of uniforms on $\{0,\ldots,q\}$ with mixing weights
+$(q+1)(a_q-a_{q+1})$. Taking conditional variances gives
+$V=b(v)/3+(4/3)\operatorname{Var}(q/2)$.
+
+\topic{Bounded ratios}
+To compute on closed rectangles including $v=\infty$, put
+$\xi=1/v$, $\tau=1/L=\xi/(1+B\xi)$, $y=L\theta$ and
+$\rho=1/c$. Use
+\[
+ f(x)=\frac1x-\frac1{e^x-1},\qquad
+ J_0(x)=\frac{x-\log(1+x)}{x^2}=\int_0^1\frac{t}{1+xt}\,dt .
+\]
+Both decrease from $1/2$ for $x\ge0$. The function $f$ is the mean
+on $[0,1]$ under weights $e^{-xt}$, so $-f'$ is a variance at most
+$1/4$, while $|J_0'|\le1/3$. These derivative bounds also enclose
+values near zero. The saddle equation and the derivative become
+\[
+ R(y)=f(y)-\rho+\tau(B\rho-f(y\tau))=0,\qquad
+ \phi'=\tau+\tau^2 y(B\rho-f(y\tau)).
+\]
+The first identity divides $\mu-Lh=Lf(y)-f(y\tau)=\beta$ by $L$.
+Using it in $\phi'=\theta d$ gives the second. Canceling the leading
+$1/v$ in \eqref{eq:count-grad} yields
+\begin{align*}
+ \Delta&=(1+c\xi)\left[cJ_0(c\xi)-\frac{B}{1+B\xi}
+   +\frac{y(B\rho-f(y\tau))}{(1+B\xi)^2}\right],\\
+ 1-\frac{V}{b(v)}&=
+ \frac{c^2(1+B\xi)(1-2/c+(B-1)\xi)}
+ {(1+c\xi)(e^y-1)}\qquad(c>2).
+\end{align*}
+
+The residual $R$ is decreasing, also at $\xi=0$ where it is
+$f(y)-\rho$. For the slope on $2\le c\le11$ use
+$0\le\xi\le1/7$. Enclose $\tau$ at opposite corners in
+$\xi,B$ and the two decreasing functions by endpoint values.
+After checking $R(32)<0$, perform two searches of 13 bisections
+each in $[0,32]$. Raise the lower bound only on a uniformly
+positive residual and lower the upper bound only on a uniformly
+negative one. Substitute the resulting interval for $y$ in $\Delta$.
+For the variance on $4\le c\le22$ use $0\le\xi\le1$ and
+only the lower search, which remains valid if $y>32$.
+Subdivide until the upper bound for $|\Delta|$ is below $\epsilon$
+or, in the variance calculation, until the lower bound for $y$ is
+positive and the deficit is below $1-v_*$. The first five records
+certify these tests on their respective intervals in both orientations.
+
+\topic{Large ratios}
+Write $a_*=c-2$. For $L\ge2$, the quadratic Taylor bound for
+$(1+a_*/v)^L$ and $L-1\ge v$ give
+$(1+a_*/v)^L-1\ge cLa_*/(2v)$. Hence the mean at
+$\theta_0=\log(1+a_*/v)$ is at least
+$v/a_*-2v/(ca_*)=v/c$. We obtain
+\begin{equation}\label{eq:tilt-floor}
+ \theta\ge\theta_0,\qquad
+ -\phi''(v)\ge\frac{(1-2/c)^2}{v(v+c)}
+ \qquad(c>2,\ L\ge2),
+\end{equation}
+using $\mu\le v/a_*$ in \eqref{eq:count-curvature}.
+
+For fixed $v,L$, set $Q(y)=(1/c+y)\log(1+1/(\beta+Ly))$.
+Then $\Delta=v(v+c)(Q(h)-Q(0))$. With $x=\beta+Ly$,
+\[
+ Q'(y)=\log(1+1/x)-\frac1{1+x}-\frac{B}{cx(1+x)} .
+\]
+For $y\ge0$ the first two terms together decrease and lie between zero and
+$1/[2x(1+x)]$, since multiplication by $x(1+x)$ gives
+$\int_0^1 x(1-t)/(x+t)\,dt$. Therefore
+\[
+ |\Delta|\le h\max\{Bc,\min(c^2/2,v(v+c)\log(1+c/v))\}.
+\]
+In reverse, $L\theta\ge a_*$ by $\log(1+x)\ge x/(1+x)$.
+Forward, $(1+a_*/v)^{v+1}$ increases for $v\ge7$, $c\ge11$.
+With $x=a_*/v$ the derivative has the sign of
+$(1+x)\log(1+x)-x-x/v\ge x^2/(2(1+x))-x/v\ge0$.
+Thus on $[11,22]$ the \cert{high} calculation verifies the forward and reverse
+bounds
+\[
+ \frac{c^2}{2((1+a_*/7)^8-1)}<.115,\qquad
+ \frac{c(c-1)}{e^{a_*}-1}<.115
+\]
+on intervals of width $1/32$.
+
+For $c\ge22$ the following estimates cover every positive index
+and the slope at all real $v\ge7$. Write
+$h_2=((c/2)^3-1)^{-1}$, $h_3=(a_*^3/8+a_*^4/81)^{-1}$,
+$h_r=24/a_*^4$. The columns bound the absolute slope error and
+the relative variance loss.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Index & $|\Delta|$ & $1-V/b(v)$\\
+\midrule
+Forward $v=1$ &
+$\displaystyle(1+1/c)\left|\frac{\log(c-1)}{a_*}-\log\frac{c+1}{c-1}\right|$
+& $2/(c+1)$\\
+Forward $v=2$ &
+$h_2\max\{c,2(c+2)\log(1+c/2)\}$ &
+$9c^2h_2(1+h_2)/(2(c+2))$\\
+Forward $v\ge3$ & $c^2h_3/2$ & $c^2h_3(1+h_3)$\\
+Reverse & $c(c-1)/(e^{a_*}-1)$ & $c^2 h_r(1+h_r)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row is Bernoulli. In the next two, $h\le h_2,h_3$,
+respectively, by \eqref{eq:tilt-floor}. For the third row the
+cubic and quartic coefficients of $(1+a_*/v)^{v+1}$ in $a_*$
+are at least $1/8$ and $1/81$ since
+$(1-v^{-2})(1-2/v)/24\ge1/81$ for $v\ge3$. Truncation is valid
+for integer $L$ and for real $v\ge7$. In reverse the quartic term
+gives $h\le h_r v/L$ since $L-1,L-2,L-3\ge v$.
+The loss bounds follow from $V\ge b(v)-L^2h(1+h)$, using
+$(v+1)^2\le v(v+c)$ for the third row and $L\le v+c$ in reverse.
+
+The \cert{endpoint} calculation bounds the two columns by $.10$
+and $1/4$ on the $1344$ intervals of width $1/32$ from $22$ to
+$64$. Above $64$, $c^3\ge72$ gives $h_2\le9/c^3$, and $a_*\ge.968c$ gives
+$h_3\le9/c^3$ and $h_r\le28/c^4$. For the first slope bound use
+$(65/64)\max\{\log(63)/62,2/63\}$, since
+$\log(c-1)/(c-2)$ decreases. Use $\log(1+c/2)\le c/8$
+in the second and $e^{a_*}-1\ge a_*^4/24$ in the last.
+These bounds are constant or decreasing for $c\ge64$
+and satisfy both tests at $64$.
+
+\subsection{The probability at the mean}
+
+\begin{lemma}\label{lem:convolution}
+Convolution preserves log-concavity for probability masses on
+integer intervals and for log-concave densities on the line.
+\end{lemma}
+\begin{proof}
+For a log-concave function $f$, the kernel $K_f(x,y)=f(x-y)$ has
+nonnegative two-by-two minors with increasing rows and columns.
+The two arguments in the diagonal product lie between those in the
+other product and have the same sum. For $x_1<x_2$, $y_1<y_2$,
+expanding the determinant and exchanging the intermediate variables
+on half the domain gives
+\[
+ \det[K_{f*g}(x_i,y_j)] =
+ \int_{s_1<s_2}
+ \det[K_f(x_i,s_j)]\det[K_g(s_i,y_j)]\,ds_1\,ds_2\ge0,
+\]
+with counting measure in the lattice case. The support remains an
+interval. Equal row and column spacings now give midpoint log-concavity,
+which suffices by continuity in the interior for densities and by
+unit spacings for sequences.
+\end{proof}
+
+Fix an index $i\ge1$, write $v=v_i$, $z=nV$, and recall
+$n b(v)=kv(1+v/c)>k$. Thus $z\ge z_0$ and $n\ge n_0$
+in every applicable row. By Lemma~\ref{lem:convolution} the sum in
+\eqref{eq:tilted-count} has log-concave probabilities $a_j$.
+Concave interpolation of $\log a_j$ gives
+$\log p(v)\ge\sum_j a_j\log a_j$ at its integer mean.
+Adding independent uniform noise on $[-1/2,1/2]$ gives a density
+of entropy $-\sum_j a_j\log a_j$ and variance $z+1/12$.
+The Gaussian maximizes entropy at fixed variance, by Jensen applied
+to the log ratio of the Gaussian density to this density. Hence
+\begin{equation}\label{eq:entropy-lower}
+ p(v)\ge[2\pi e(z+1/12)]^{-1/2},\qquad
+ \frac{p(v_0)}{p(u)}\le5\sqrt{n b(u)}=5k/\sqrt\lambda ,
+\end{equation}
+where the second uses $p(v_0)\le1$, $V(u)\le b(u)$ and $n b(u)>65$.
+
+\topic{Fourier upper bound}
+Put $\chi(t)=\mathbb E e^{\ii t(Y-\beta)}$, $s=\sin^2(t/2)$ and
+$D_L=(L^2-1)/3$. We claim that
+\begin{equation}\label{eq:count-char}
+ |\chi(t)|^2\le(1+4Vs)^{-1}.
+\end{equation}
+By symmetry take $x=t/2\in[0,\pi/2]$. In the uniform case
+$4V=D_L$ and
+\[
+ \left(\frac{\sin Lx}{L\sin x}\right)^2
+ =\prod_{j=1}^{L-1}\left(1-\frac{s}{\sin^2(j\pi/L)}\right).
+\]
+Both sides are polynomials of degree $L-1$ in $s$ with the same
+zeros and multiplicities, normalized at zero. Paired roots coincide,
+with a single factor at $s=1$ for even $L$. The linear coefficient
+is $-D_L$ by Taylor expansion. Up to the first zero the product
+is at most $e^{-D_Ls}\le(1+D_Ls)^{-1}$. Beyond it,
+$s\ge\sin^2(\pi/L)\ge4/L^2$, so $L^2s\ge1+D_Ls$ suffices.
+
+For positive tilt $4V\le D_L$, because
+$4V=\sinh^{-2}(\theta/2)-L^2\sinh^{-2}(L\theta/2)$ decreases
+from $D_L$. Differentiation reduces this to decrease of
+$x^3\cosh x/\sinh^3 x$, or $3\sinh(2x)<2x(2+\cosh(2x))$,
+which follows coefficientwise, strictly from degree five.
+With $E=4L^2H$ the geometric sum and the uniform estimate give
+\[
+ |\chi(t)|^2=\frac{1+4H\sin^2(Lx)}{1+(E+4V)s}
+ \le\frac{1+(E+D_L)s}{(1+D_Ls)(1+(E+4V)s)}
+ \le\frac1{1+4Vs}.
+\]
+
+Fourier inversion reads
+$\sqrt z\,p(v)=\pi^{-1}\int_0^{\pi\sqrt z}
+\operatorname{Re}(\chi(y/\sqrt z)^n)\,dy$.
+For $0\le y\le\sqrt z$, put $a_1=(23/24)^2$.
+The sine chord $\sin(t/2)\ge(23/24)t/2$ for $0\le t\le1$
+and monotonicity of $(1+x/n)^n$ in $n$ bound the modulus by
+$(1+a_1 y^2/n_0)^{-n_0/2}$. Above $\sqrt z$ the absolute
+contribution including $1/\pi$ is at most
+\[
+ \mathcal B(n_0,z_0)=\sqrt{z_0}\,(1+4\sin^2(1/2)z_0/n_0)^{-n_0/2},
+\]
+since this function decreases for $z\ge z_0$ by
+$4(n_0-1)\sin^2(1/2)z_0>n_0$.
+For a universal upper bound take $n_0=132$, $z_0=65/3$.
+Integrating the first majorant to infinity by the beta integral gives
+\[
+ \sqrt z\,p(v)\le
+ U_0=\frac{\sqrt{132}\,\Gamma(65.5)}
+ {2\sqrt{\pi a_1}\,\Gamma(66)}+\mathcal B(132,65/3)<.425 .
+\]
+The \cert{low} calculation verifies this and
+$U_0\sqrt{6\pi e(1+1/780)}<3.05$.
+Thus \eqref{eq:entropy-lower}, $n b(u)>65$ and
+$b/3\le V\le b$ give \eqref{eq:count-prob} with $P=3.05$
+for every ratio.
+
+\topic{Sharper lower bounds for $c\ge4$}
+The fourth central moment of $Y$ is at most $b(v)(1+9b(v))$.
+To see this, compare with the unrestricted geometric law of
+mean $\beta$. Truncating it decreases its mean. Restoring the mean
+requires a larger geometric parameter, so the ratio of the truncated
+mass to the unrestricted one increases on its support and then
+drops to zero. The mass difference has signs $-,+,-$ since both
+its sum and first moment vanish. Subtract from $(x-\beta)^4$
+its affine secant through the two sign changes, placing them between
+integers. The residual has the opposite signs by convexity.
+The unrestricted fourth moment about $\beta$ therefore bounds
+the truncated one and has the stated value by the factorial moments
+$j!\beta^j$.
+
+By Cauchy--Schwarz,
+$K_3=\mathbb E|Y-\beta|^3/V^{3/2}\le\sqrt{9+1/b(v)}/v_*$.
+For the next four rows take
+$Q=\sqrt{(9+1/[\beta_0(1+\beta_0)])/n_0}/v_*$,
+and in the last take $Q=\sqrt{(1+9/22)/129}/v_*$.
+These bound $K_3/\sqrt n$ since $\beta\ge\beta_0$ and $n=kc$.
+
+For $0\le y\le R_0<\sqrt{z_0}$, the cosine and sine remainders
+give real part at least $1-y^2/(2n)$ and imaginary part at most
+$K_3 y^3/(6n^{3/2})$ in modulus for $\chi(y/\sqrt z)$.
+Thus $n|\arg\chi|\le\psi(y)=Qy^3/[6(1-y^2/(2n_0))]$.
+The records verify $\psi(R_0)<\pi/2$. Consequently the real part
+of the $n$th power is bounded below by the decreasing function
+$W(y)=(1-y^2/(2n_0))^{n_0}\cos\psi(y)$.
+For $R_0\le y\le\sqrt z$ replace $y^2$ in the upper majorant
+by its tangent at $R_0$ and integrate to infinity. Right endpoint
+sums on the first interval then give
+\[
+ \sqrt z\,p(v)\ge L_0=
+ \frac1\pi\left[
+ \sum_{j=1}^{100 R_0}\frac{W(j/100)}{100}
+ -\frac{n_0(1+a_1R_0^2/n_0)^{1-n_0/2}}{2a_1R_0(n_0/2-1)}
+ \right]-\mathcal B(n_0,z_0).
+\]
+In row order the last five records give $L_0$ greater than
+$.3789,.3875,.3880,.3907,.3931$, respectively.
+They verify $.425/(L_0\sqrt{v_*})<P$, proving
+\eqref{eq:count-prob} since $V(u)\le b(u)$.
+
+\subsection{From the two gaps to the sign}
+
+Write $A_0=k\log(1+c/u)$ and $K(v)=1/[v(v+c)]$.
+All comparisons below have $\pi(u+c)/n<1$.
+For $u<8$ this follows from $k\ge129$ and $c\ge2$.
+Otherwise $\lambda\ge\Lambda$ gives
+$\pi(u+c)/n\le\pi(1/k+1/(c\lambda))<1$.
+Integrating $0\le1/x-\cot x\le x/2$ between the two angles gives
+\begin{equation}\label{eq:sine-count}
+ 0\le A_0-A\le\frac{\pi^2}{4k}(1+2u/c).
+\end{equation}
+The integrand bound follows from
+$\sin x-x\cos x=\int_0^x y\sin y\,dy\le x^3/3$ and
+$\sin x\ge5x/6$.
+
+\topic{Indices $\ell\ge8$}
+The reference slope $c^{-1}\log(1+c/v)$ has derivative $-K(v)$.
+By \eqref{eq:count-grad} the upper gap divided by $n$ is at least
+\[
+ \int_0^1(1-h-\epsilon)K(u+h)\,dh-\frac{A_0-A}{n}
+ \ \ge\ (1/2-\epsilon)K(u+1/2)-\frac{A_0-A}{n}.
+\]
+The two decreasing factors have nonnegative covariance, and $K$
+is convex. Below $u$ the sine correction helps, the triangular
+integral is at least $K(u)/2$, and the error integral is at most
+$\epsilon(K(u-1)+K(u))/2$ by convexity.
+For a row with lower endpoint $c_0$ we obtain $g_+\ge\lambda U$,
+$g_-\ge\lambda V_-$ with
+\begin{align*}
+ U&=(1/2-\epsilon)\frac{8}{8.5}\frac{8+c_0}{8.5+c_0}-T,
+ &V_-&=\frac12-\frac\epsilon2\left(1+\frac87\frac{8+c_0}{7+c_0}\right),\\
+ T&=\frac{\pi^2}{4\Lambda}\left(\frac1{65}+\frac2{\Lambda(8+c_0)}\right).
+\end{align*}
+The ratios of $K$ take their adverse bounds at $u=8,c=c_0$.
+For $T$ use $u/(ck)=1/[\lambda(u+c)]$ in \eqref{eq:sine-count}.
+The first record enlarges $T$ to
+$5(1/65+2/(c_0\Lambda))/(2\Lambda)$.
+
+Put $r=e^{-\Lambda U}$, $s=e^{-\Lambda V_-}$. In
+\eqref{eq:count-prob} the square root is at most one above $u$.
+At $v=u-q\ge1$ it is at most $u/v\le q+1$, and at $q=1$
+at most $8/7$. Summing the odd displacements gives the bound
+\begin{equation}\label{eq:count-tail}
+ P\left[\frac{r}{1-r^2}+\frac87 s+\frac{4s^3}{1-s^2}
+ +\frac{2s^5}{(1-s^2)^2}\right]
+ +5\sqrt\Lambda\,8(1+8/c_0)e^{-7\Lambda V_-}.
+\end{equation}
+The final term covers index zero. By \eqref{eq:entropy-lower} and
+$\ell>u-1$ its contribution is at most
+$5\sqrt\lambda\,u(1+u/c)e^{-(u-1)\lambda V_-}$,
+decreasing in $\lambda,u$ by the verified tests
+$7V_->1/(2\Lambda)$ and $\Lambda V_->1/8+1/(8+c_0)$.
+The first four records give the stated bounds on \eqref{eq:count-tail}.
+The last two may reuse $c_0=5.5$ and $\epsilon=.115$,
+which only decrease the gap bounds and increase the last term.
+
+\topic{Indices $1\le\ell\le7$ and $c\le22$}
+Here we use secants of $\phi$ directly. Let
+$P_i=\phi(v_i)$ and $a_0=A_0/k$. Define
+\begin{align*}
+ U_s&=a_0-\pi^2(1+2u/c)/(4k^2)-c(P_{\ell+1}-P_\ell),\\
+ V_s&=c(P_\ell-P_{\ell-1})-a_0,\qquad
+ Z_s=c(P_\ell-P_0)-\ell a_0 .
+\end{align*}
+By \eqref{eq:sine-count} these bound $g_+/k$, $g_-/k$ and
+$(F(u)-F(v_0))/k$ from below. Hence the normalized sum is at most
+\begin{equation}\label{eq:count-secant}
+ P\left[\frac{e^{-kU_s}}{1-e^{-2kU_s}}
+ +\sum_{\substack{1\le q<\ell\\q\ {\rm odd}}}
+ \sqrt{\frac{b(u)}{b(u-q)}}\,e^{-qkV_s}\right]
+ +5\sqrt{k u(1+u/c)}\,e^{-kZ_s}.
+\end{equation}
+For $\ell=1,2$ the \cert{low} calculation uses a larger sum covering all
+displacements, with denominator $1-e^{-kU_s}$, all lower $q$,
+and $P=11$ allowed by the universal bound.
+
+\clearpage
+\topic{Enclosing the secants}
+On each interval $[m-1,m]$, $3\le m\le22$, hold $m$ fixed and
+split at row boundaries. Include $c=m=2$ separately.
+The left endpoint gives a one-sided extension. At integer $c$ use $m=c$.
+For $\ell\ge3$ use \cert{five} at the separate point $c=m=4$,
+\cert{extension} at $c=5.5$ with $m=6$, and \cert{four} at $c=m=9$.
+With $L$ fixed the mean $v_i/c$ decreases as $c$ grows, and
+the entropy increases with the mean since its derivative is
+$\theta\ge0$. Endpoint means therefore enclose $P_i$.
+At each endpoint bracket $r=e^{-\theta}$ by 38 dyadic bisections
+of the mean of the tilted law, using exact rationals for ambiguous
+signs. Bound $\log\sum_{j=0}^{L-1}r^j$ and $-\beta\log r$
+separately. At zero or uniform mean use $0$ or $\log L$ directly.
+
+For $\ell\ge3$ evaluate the exponents at
+$k_0=\max\{65,\Lambda u_{\min}(1+u_{\min}/c_{\max})\}$ on each
+subinterval. This is at most $k$ by the curvature hypothesis.
+For $\ell=1,2$ take $k_0=65$.
+The records verify $U_s>0$, $V_s>0$ when needed, $k_0Z_s>1$,
+and a bound below $.99$ in both orientations after subdivision.
+Here $U_s$ increases with $k$ and $\sqrt k\,e^{-kZ_s}$ decreases.
+Thus the bound holds for all admissible ranks, with $P$ still
+justified at the actual $k\ge129$.
+
+\topic{Indices $1\le\ell\le7$ and $c\ge22$}
+Now $u<8$ and $\lambda>129/[8(1+8/22)]>11$.
+By \eqref{eq:sine-count},
+$(A_0-A)/\lambda\le5(1/129+2/(22\cdot11))/22<.005$.
+The endpoint estimates give $|A-n\phi'(u)|\le\eta\lambda$
+with $\eta=.105$. Set $\gamma=(1-2/22)^2/2$.
+Integrating \eqref{eq:tilt-floor} with triangular weights gives
+\[
+ g_+\ge n[\gamma K(u+1)-\eta K(u)],\qquad
+ g_-\ge(\gamma-\eta)\lambda .
+\]
+In reverse use continuity at zero. Forward at $u=1$ the lower
+gap follows separately from
+$\phi(1)-\phi'(1)=\log(c/(c-1))-\log(c-1)/[c(c-2)]\ge3/(4c)$
+since $\log(c-1)\le(c-2)/4$.
+
+For $u\ge2$ the lower bound on $g_+$ decreases in $u$, since
+$\gamma[K(u+1)/K(u)]^2\ge\gamma[(2/3)(24/25)]^2>\eta$.
+Evaluate it at $8$, where $nK(8)>11$.
+For $1\le u<2$ use $\lambda\ge129/[2(1+2/22)]$. Thus $g_+\ge U'$ with
+\[
+ U'=\min\left\{11\left(\gamma\frac89\frac{30}{31}-\eta\right),
+ \frac{129}{2(1+2/22)}\left(\gamma\frac12\frac{23}{24}-\eta\right)\right\}.
+\]
+Write $r=e^{-U'}$ and $s=e^{-11(\gamma-\eta)}$.
+For index zero use $\ell>u/2$ and $\lambda u=k/(1+u/c)>90k/129$.
+The resulting bound $5k e^{-(\gamma-\eta)45k/129}/\sqrt{11}$
+decreases for $k\ge129$. For the other terms weaken $P=1.4$ to $7$
+and use $q+1$ at every lower displacement. The \cert{infinite} calculation gives
+\[
+ 7\left[\frac{r}{1-r^2}+\frac{2s}{(1-s^2)^2}\right]
+ +\frac{5\cdot129}{\sqrt{11}}e^{-45(\gamma-\eta)}<.921.
+\]
+This completes \eqref{eq:count} and proves Lemma~\ref{lem:counting}.
+\clearpage
+\section{Estimating the root sums}\label{sec:sections}
+
+We return to the sections in \eqref{eq:F} and \eqref{eq:R}. For large
+$c$ the two nearest roots can dominate all the others in absolute
+value. As $c$ decreases we have to sum over $q$ with the binomial
+signs intact. We first compare the terms of each section with its
+nearest pair. Then we compare the nearest pairs across sections.
+
+Write $r=X^{1/k}=e^{-w}$ and, for the section indexed by $0\le q<k$, put
+\[
+ d=k-q,\qquad y=q/k,\qquad s=k/d,\qquad
+ \xi_h=w+\frac{(2h+1)\pi\ii}{k},\qquad v_{q,h}=e^{-s\xi_h}.
+\]
+Let $T_{q,h}$ be the term for $v_{q,h}$ after removing
+$(-1)^q\binom nq$. In reverse, keep the prefactor in \eqref{eq:R}. Take $h\ge0$ with $2h+1\le d$ and give
+equality weight $1/2$. Thus the active sum is
+\[
+ \mathcal S=2\Re\sum_{q=0}^{k-1}(-1)^q\binom nq\sum_h{}'T_{q,h}.
+\]
+At a grid node $(-1)^\ell T_{0,0}=|T_{0,0}|$ by \eqref{eq:angle}
+and the reciprocal substitution. Each member of the principal pair already
+has the prescribed sign. We seek $(-1)^\ell\mathcal S>0$.
+
+Writing $R_d=|1-e^{-s\xi_0}|$, the nearest term has relative size
+\begin{equation}\label{eq:sec-first}
+ A_q=\binom nq\left|\frac{T_{q,0}}{T_{0,0}}\right|
+    =s\binom nq r^{Bsq}(R_k/R_d)^n.
+\end{equation}
+Since $n-q=cd+(c-1)q$, on reversal the extra factor
+$e^{-ck\xi_h}$ cancels at fixed $h$ and its modulus is independent
+of $h$. Since $|1-v_{q,h}|$ increases with $h$, the full section
+contributes at most $(d/2)A_q$ in modulus, in units of $2|T_{0,0}|$.
+
+\subsection{Small ranks at large ratio}
+
+\begin{lemma}\label{lem:lowrank}
+For $3\le k\le64$ and $c\ge22$, every interior node satisfies
+\eqref{eq:G}.
+\end{lemma}
+
+\begin{proof}
+Let $J_k$ be $0,1,2$ on ranks $3$--$4$, $5$--$9$, $10$--$64$,
+respectively. Lemma~\ref{lem:uncapped} settles the first $J_k$
+forward nodes. For all other nodes, the change of variables $Z=nr$
+lets us take a supremum over the whole unbounded range of $n$.
+Put $U=J_k+1$ forward and $U=1$ in reverse. Since
+$u\ge U$ and $r\ge u/(u+c)$,
+\[
+ Z\ge\max\{22kr,kU(1-r)\}.
+\]
+For each $(q,h)\ne(0,0)$ write $b=r^{s-1}$,
+$\beta=\pi/k$ and $\theta=(2h+1)\pi/d$. Then
+$|1-v_{q,h}|^2/R_k^2=1+rD_{q,h}/R_k^2$, where
+\begin{align*}
+ D_{q,h}
+ &=(1-b)[2-r(1+b)]+2[b(1-\cos\theta)-(1-\cos\beta)]\\
+ &=2b(\cos\beta-\cos\theta)+(1-b)[2\cos\beta-r(1+b)] .
+\end{align*}
+With $\binom nq\le n^q/q!$, the relative modulus at this angle
+is bounded by
+\[
+ \frac{s}{q!}r^{(Bs-1)q}Z^q e^{-gZ},\qquad
+ g=\frac{\log(1+rD_{q,h}/R_k^2)}{2r}.
+\]
+Halve this bound at $\theta=\pi$. We may lower $B$ to $21$ on reversal.
+
+The calculation \cert{lowrank} bisects
+$0\le r^{1/(k-1)}\le1$, enclosing $r$ and $b$ by their endpoint
+values $r_\pm,b_\pm$ with $b=1$ for $q=0$. Take the better lower
+bound $\Delta$ from the two formulas for $D_{q,h}$, bounding factors
+separately. In the second use $2\cos\beta-r_+(1+b_+)$ for the bracket
+and multiply it by $1-b_+$ if nonnegative, by $1-b_-$ otherwise.
+Require $\Delta>0$ and put
+\[
+ d_0=\frac{\Delta}{(1-r_-)^2+2r_+(1-\cos\beta)},\qquad
+ g_0=\frac{\log(1+r_+d_0)}{2r_+}\le g .
+\]
+For the last inequality, $\log(1+rd_0)/r=\int_0^1d_0/(1+trd_0)\dd t$
+decreases in $r$. Use the continuous limit at zero.
+Evaluate the prefactor at $r_+$ and maximize $Z^q e^{-g_0Z}$ at
+\[
+ Z_*=\max\{22kr_-,\, kU(1-r_+),\,q/g_0\}.
+\]
+Summing over all indicated pairs with their weights gives less than
+$0.999$ on every accepted interval. The calculation uses $1\,445$ intervals in total, covering
+$[0,1]$ in each rank and orientation. Even as $r\to0$ the lower
+bound for $Z$ retains $kU$.
+\end{proof}
+
+\subsection{Two bounds for the larger ranks}
+
+We now take $k\ge65$. The first bound measures what is lost in
+passing from one section to the next. Put $f(z)=z/(e^z-1)$ with
+$f(0)=1$. For $x\ge0$ and $|\theta|\le\pi/2$,
+\[
+ \Re f(x+\ii\theta)\ge\cos\theta\, f(x).
+\]
+In fact clearing denominators reduces this to
+\[
+ \frac{e^x-1}{x}\,\theta\cot(\theta/2)\ge1+2\cos\theta-e^{-x}.
+\]
+The factors are at least $1+x/2\ge(3-e^{-x})/2$ and
+$1+\cos\theta$, respectively. Their product exceeds the right
+side by at least $(1+e^{-x})(1-\cos\theta)/2$. Use limits at zero.
+
+The derivative of $\log|1-e^{-v\xi_0}|$ in $\log v$ is
+$\Re f(v\xi_0)$. For $d\ge2$ this is nonnegative up to $v=s$.
+Thus for $1\le\tau\le s$, $d\ge2$,
+\begin{equation}\label{eq:sec-gap}
+ \log(R_d/R_k)\ge\cos(\pi\tau/k)\,g_\tau(w),\qquad
+ g_\tau(w)=\log\frac{1-e^{-\tau w}}{1-e^{-w}}
+          =\int_1^\tau f(vw)\frac{\dd v}{v}.
+\end{equation}
+Here $g_\tau(0)=\log\tau$ and $g_\tau$ decreases in $w$ since $f$
+decreases on the positive axis. This comparison also holds for
+$d=1$ and $\tau\le4$, as $R_1=1+e^{-kw}\ge1\ge|1-e^{-\tau\xi_0}|$
+by $2\cos(\pi\tau/k)\ge1$. When $s\ge2$, the factorization at $v=2$
+gives $R_d/R_k\ge|1+e^{-\xi_0}|\ge1+r\cos(\pi/k)$.
+
+The second bound measures the loss at the other angles of one
+section. Set
+\[
+ \omega_d=\frac{4d^2}{n}
+ \left(\sinh^2(sw/2)+\sin^2\frac{\pi}{2d}\right)
+ \le\frac{4k}{c}\sinh^2(w/2)e^{(s-1)w}+\frac{\pi^2}{n}
+ \le\lambda e^{(s-1)w}+\frac{\pi^2}{n}.
+\]
+This uses $1-e^{-sw}\le s(1-e^{-w})$ and \eqref{eq:scale}.
+Taking squared moduli gives exactly
+\begin{equation}\label{eq:sec-angle}
+ \left|\frac{T_{q,h}}{T_{q,0}}\right|=
+ \left(1+\frac{4d^2\sin(h\pi/d)\sin((h+1)\pi/d)}
+                 {n\omega_d}\right)^{-n/2}.
+\end{equation}
+If $d\ge61$, the numerator is at least $38h(h+1)$ for $1\le h\le3$
+by $4\pi^2(1-(4\pi/61)^2/6)^2>38$ and $\sin x\ge x(1-x^2/6)$. Thereafter use $16(30/31)h(h+1)$
+by the chord bound on $[0,\pi/2]$. At the last angle for odd $d$,
+reflection replaces $h+1$ by $h$, losing a factor of only
+$(d-1)/(d+1)\ge30/31$.
+For $\omega\ge\omega_d$ let $a_0=38/(64\omega)$ and
+$a_1=16(30/31)/(64\omega)$. The sum of \eqref{eq:sec-angle}
+over $h\ge1$ is at most
+\[
+ \mathcal B(\omega)=\sum_{h=1}^3(1+a_0h(h+1))^{-32}
+ +(1+20a_1)^{-32}\left(1+\frac{1+20a_1}{310a_1}\right).
+\]
+Since $(1+x/n)^n$ increases with $n$, we may lower $n$ to
+$64$. For integer $h\ge4$, use $h(h+1)\ge20+10(h-4)$ and bound
+the resulting sum by its first term plus the integral.
+
+For $q>0$ take $0\le g\le\log(R_d/R_k)$. Using $\binom nq\le(ec/y)^q$
+and $B\ge1$, we can bound the whole section in the same units by
+\begin{equation}\label{eq:sec-base}
+ \frac{k}{2}\,b(y,w,c;g)^q,\qquad
+ b(y,w,c;g)=\frac{ec}{y}\exp\left(-\frac{w}{1-y}-\frac{cg}{y}\right).
+\end{equation}
+On a cell $[c_0,C]\times[y_0,y_1]\times[w_-,w_+]$, use
+$eC/y_0$ in front, $-w_-/(1-y_0)$ and $-c_0g/y_1$ in the exponent,
+and a uniform lower bound $g$ evaluated at $w_+$.
+
+\subsection{Absolute estimates at large ratio}
+
+\begin{lemma}\label{lem:sparse}
+If $k\ge65$, $c\ge22$, $ne^{-c}\le10^{-3}$ and $\lambda\le12$,
+then \eqref{eq:G} holds.
+\end{lemma}
+
+\begin{proof}
+First take $w\le8$. For $0<y\le1/16$ we have $d\ge61$. Since
+$y\le\log s\le16y/15$, \eqref{eq:sec-gap} with $\tau=s$
+gives $g_s(w)\ge y f(16w/15)$. Hence \eqref{eq:sec-first} and
+$\binom nq\le n^q/q!$ give $A_q\le\delta^q/q!$ for
+\[
+ \delta=n\exp\left(\frac{16}{15k}-w-cC_* f(16w/15)\right),
+ \qquad 0<C_*\le\cos(\pi/d).
+\]
+Take $C_*=.998$ for $k\le100c^3$ and $1-6/k^2$ otherwise.
+We show $\delta<0.45$ and, for $y>1/16$, $b<1/4$ in \eqref{eq:sec-base}.
+
+\topic{The bounded calculation}
+For $22\le c\le10^6$, the calculation \cert{sparse} uses ratio
+intervals $[c_0,C]$ with $C=\min\{10^6,\lceil103c_0\rceil/100\}$.
+For $\delta$ take $k\le100c^3$, $C_*=0.998$ and consecutive
+rank intervals $[k_0,k_1]$ starting at $65$ and ending at
+$k_1=\min\{\lceil1.1k_0\rceil,\lceil100C^3\rceil+1\}$. Use
+\[
+ n\le\min\{Ck_1,10^{-3}e^C\},\qquad
+ 0\le w\le\min\{8,2\operatorname{arsinh}\sqrt{3C/k_0}\}.
+\]
+The second bound follows from \eqref{eq:scale}. Skip ranks once
+$k_0c_0>10^{-3}e^C$. Bisect in $w$, taking $k_0,c_0,w_-$ in the
+exponent and $w_+$ inside $f$. The bound $\delta<0.45$ holds on
+$98\,464$ intervals.
+
+For $b$ use the same $w$ range with $k_0=65$ for \emph{all} ranks
+and $y$ intervals of width $1/128$ starting at $1/16$. Below
+$1/2$ use $g=0.995g_{1/(1-y_0)}(w_+)$, as $d\ge33$.
+From $1/2$ on use $g=\log(1+0.998e^{-w_+})$ by doubling.
+The bound $b<1/4$ holds on $58\,520$ intervals after bisection.
+
+\topic{Continuation in $c$ and $k$}
+For $c\ge10^6$ and $k\le100c^3$ we have $n\le100c^4$ and
+$f(128/15)>0.0016$. Thus
+$0.998\cdot0.0016c>\log(100c^4)+1$, first at $10^6$ and
+thereafter by differentiation. Hence $\delta<e^{-1+16/975}<0.45$.
+At $c\ge10^6$ for any $k\ge65$ and $y\ge1/16$, integrate only to
+$16/15$ in \eqref{eq:sec-gap}. The gap is at least
+$0.995 f(128/15)\log(16/15)>10^{-4}$.
+Hence $b\le16ec\,e^{-10^{-4}c}<1/4$ since the upper bound decreases.
+
+For $k\ge100c^3$ and any $c\ge22$ retain
+$C_*=1-6/k^2$ since $1-\cos(\pi/d)\le\pi^2/(2d^2)$ for the
+small sections. Now $w\le\sqrt{12c/k}<0.35/c$ and $f(v)\ge1-v$
+for $v\ge0$, so $c[1-C_*f(16w/15)]<0.38$.
+It follows that $\delta\le10^{-3}e^{0.4}<0.45$.
+
+\topic{Large $w$}
+For $w\ge8$ and $q>0$ put $P=ce^{-w}$, $v=wy/(1-y)$ and $U=P/y$.
+By \eqref{eq:scale}, $P\ge k(1-e^{-w})^2/12\ge k/13\ge5$.
+For $y\le1/2$ we may take $g=0.995e^{-w}(1-e^{-v})$
+by \eqref{eq:sec-gap} and $\log(1+x)\ge x/(1+x)$ for $x\ge0$.
+Then
+\[
+ b\le eU\exp[-v-0.995U(1-e^{-v})].
+\]
+For $v\le1$, $U(1-e^{-v})\ge(1-e^{-1})Pw$. Using $U\le Pk$
+gives $kb\le169eP^3e^{-4.96P}<0.01$.
+For $v\ge1$, $b\le Ue^{-0.62U}$. This is below $1/4$ since
+$U\ge10$, and for $y\le1/16$ even $kb<0.01$ since
+$U\ge16k/13$. For $y\ge1/2$ doubling gives
+$b\le eUe^{-v-0.99U}<1/4$ since $v\ge8$ and $U\ge5$.
+Thus at $w\ge8$ all sections with $0<y\le1/16$ together cost
+at most $\tfrac k2\sum_{q\ge1}(0.01/k)^q<0.006$.
+
+Finally $y>1/16$ implies $q\ge5$ and $k/2<8q$, so these sections
+cost at most $8\sum_{q\ge5}q4^{-q}=1/18$. In section zero
+$\omega_k<12.01$, and for $0<y\le1/16$, $w\le8$,
+$\omega_d\le12e^{8/15}+\pi^2/(22\cdot65)<21$.
+The total outside the principal pair is therefore less than
+\[
+ \mathcal B(12.01)+(1+\mathcal B(21))(e^{0.45}-1)+1/18
+ <0.775658,
+\]
+where the middle term also exceeds $0.006$. This proves the sign.
+\end{proof}
+
+\subsection{Signed binomial sums}
+
+\begin{lemma}\label{lem:zones}
+For $\lambda\le4$ and $129\le k\le k_{\max}$, \eqref{eq:G}
+holds in the following ranges. The last column gives strict lower
+bounds for the normalized sum in \eqref{eq:sec-signed}.
+\end{lemma}
+\begin{center}
+\small
+\begin{tabular}{@{}lcrrr@{}}
+\toprule
+$c$ & Side & $k_{\max}$ & Boxes & Lower bound\\
+\midrule
+$[6,7]$   & Reverse & 215 & 183 & $0.00834$\\
+$[7,8]$   & Both & 500 & 524 & $0.01095$\\
+$[8,10]$  & Both & $2\,800$ & $1\,305$ & $0.06037$\\
+$[10,22]$ & Both & $19\,800$ & $12\,514$ & $0.78348$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+At fixed $h$ the logarithm of $T_{q,h}/T_{0,h}$ has a tangent at
+$q=0$. Replacing the logarithm by this tangent turns the terms into
+a geometric progression. Its signed binomial sum $(1-p)^n$ can be
+exponentially smaller in modulus than $(1+|p|)^n$. We estimate the
+error relative to $|1-p|^n$.
+
+Keep $q\le k/4$ and $0\le h\le H$ for a cutoff $H\le6$
+specified below. These angles occur in every retained section since
+$d\ge3k/4$. Fix $\xi=\xi_h$ and set
+$J_s(z)=\log(z/(1-e^{-z}))$, on the branch with $J_s(0)=0$.
+By cancelling the root powers and the denominator factors,
+\[
+ \frac{T_{q,h}}{T_{0,h}}=e^{L(y)},\qquad
+ L(y)=(n-1)\log(1-y)-\frac{Bk\xi y}{1-y}
+             +n[J_s(\xi/(1-y))-J_s(\xi)].
+\]
+Set
+\[
+ p=p_h=e^{L'(0)/k}=\exp(1/k-B\xi-cf(\xi)),\qquad
+ F(x)=\exp\big[L(x/k)-xL'(0)/k\big].
+\]
+For integer $q\in[0,n]$ put $F_q=F(q)$ up to $k/4$ and $F_q=0$
+thereafter. With $\Delta F_q=F_{q+1}-F_q$, the exact identity is
+\begin{equation}\label{eq:sec-newton}
+ \sum_{q=0}^n\binom nq(-p)^q F_q
+ =(1-p)^n\sum_{a=0}^n\binom na
+       \left(\frac{-p}{1-p}\right)^a\Delta^a F_0
+ = (1-p)^n(1+\varepsilon_h).
+\end{equation}
+Expand $F_q=(1+\Delta)^q F_0$, interchange the finite sums and
+apply the binomial theorem. We bound all terms of order $a\ge1$.
+
+\topic{Parameters of one box}
+Write $c\in[c_0,C]$, $k\in[k_0,k_1]$ and $w\in[w_-,w_+]$.
+Set $N=c_0k_0$, $I=(2H+1)\pi/k_0$, $X_0=(w_+^2+I^2)^{1/2}<3$
+and $\rho=X_0^2/36$. The product for $\sinh$ gives
+\[
+ f(z)=1-z/2+2\sum_{\nu\ge1}\frac{z^2}{z^2+4\pi^2\nu^2},
+ \qquad |f''(z)|\le G=\frac{1+3\rho}{6(1-\rho)^3}
+ \quad (|z|\le X_0).
+\]
+For the bound, differentiate twice and sum
+$4(2\pi\nu)^{-2}(1+3\rho)/(1-\rho)^3$.
+Since $f'$ is real on the real axis,
+$\Re f(w+\ii\theta)\ge f(w_+)-GI^2/2$ for $0\le\theta\le I$.
+With $B_-=1$ forward and $c_0-1$ in reverse, put
+\[
+ P=\exp(1/k_0-B_-w_- -c_0 f(w_+)+CGI^2/2),\qquad
+ L_0=\frac{Ck_1P}{1-P},\qquad T=\frac{k_0}{C}.
+\]
+Every accepted box has $0<P<1$. Thus $|p|\le P$ throughout the
+vertical segment and the coefficient multiplying $\Delta^a F_0$
+inside the sum in \eqref{eq:sec-newton} has modulus at most $L_0^a/a!$.
+
+\topic{Curvature of the remainder}
+For $z=\xi/(1-y)$ and $\gamma=1-2B/c$ we have
+\begin{align}
+ \frac{(1-y)^2}{n}L''(y)
+   &=-1+1/n+\gamma z-z^2/4+\mathcal R(z),\label{eq:sec-curv}\\
+ |\mathcal R(z)|&\le
+ R(|z|),\qquad
+ R(v)=\frac{v^4}{1440}\left(\frac{10}{1-u_0}
+       +\frac{4u_0}{(1-u_0)^2}\right),\qquad u_0=v^2/36<1.\notag
+\end{align}
+To see this, apply $2z\partial_z+z^2\partial_z^2$ to
+$J_s(z)-z/2=-\sum_{\nu\ge1}\log(1+z^2/(2\pi\nu)^2)$.
+The quadratic term is $-z^2/4$. The coefficient of $z^{2j}$ has
+modulus $2(2j+1)\sum_{\nu\ge1}(2\pi\nu)^{-2j}$. For $j\ge2$ this
+sum over $\nu$ is at most $36^{2-j}/1440$, since
+$\sum_{\nu\ge1}(2\pi\nu)^{-4}=1/1440$.
+The resulting series gives $R$.
+
+For $|z-v|\le D_0$ about a real $v\ge0$, the polynomial
+$\gamma z-z^2/4$ varies by at most
+$D_0(|\gamma-v/2|+D_0/4)$. On each of eight equal subintervals
+$[l,b]$ of $0\le y\le1/4$, take $v$ the midpoint of
+$[w_-/(1-l),w_+/(1-b)]$ and $D_0$ its half length plus $I/(1-b)$.
+The calculation \cert{zones} checks
+\[
+ -1+1/N+\gamma v-v^2/4+D_0(|\gamma-v/2|+D_0/4)+R(v+D_0)<0.
+\]
+Thus $\Re L$ lies below its tangent, so $|F(x)|\le1$ on $[0,k/4]$.
+In particular $|\Delta^a F_0|\le2^a$ at every order, even across
+the cutoff.
+
+\topic{Low orders}
+Set $M=\min\{\lfloor k_0/4\rfloor,\lceil5L_0+10\rceil\}$,
+rounding the second entry upward, and $R_0=k_0/7$.
+For $1\le a\le M$ bound $T|(\log F)''|$ on $[0,a]$ by $C_r$
+and throughout the disks of radius $R_0$ about that interval by $C_d$.
+Here and below $\log F$ means the defining exponent.
+To compute these bounds use $Y=a/k_0$ and $Y=a/k_0+1/7$,
+respectively. For $|y|\le Y$ put
+\[
+ v=(w_-+w_+)/2,\qquad
+ |z-v|\le D_0=\frac{(w_+-w_-)/2+I+vY}{1-Y}.
+\]
+Use \eqref{eq:sec-curv} with numerator bounded by
+\[
+ |1-\gamma v+v^2/4|+1/N+D_0(|\gamma-v/2|+D_0/4)+R(v+D_0),
+\]
+divided by $(1-Y)^2$, since $Tn/k^2\le1$.
+All uses of $R$ require its argument below $6$, so these
+analytic disks avoid the singularities.
+
+By tangency, $|(\log F)'(x)|\le C_ra/T$ on $[0,a]$.
+The order-one term of \eqref{eq:sec-newton} has modulus at most
+$C_rL_0/(2T)$ by integrating twice and using
+$|e^z-1|\le|z|$ for $\Re z\le0$. For $2\le a\le M$ use
+\[
+ \Delta^a F_0=\int_{[0,1]^a} F^{(a)}(t_1+\cdots+t_a)\dd t_1\cdots\dd t_a .
+\]
+This follows by repeated integration since the sequence agrees
+with $F$ at all samples through $a$. At each center $x\in[0,a]$,
+Cauchy's estimate on $(\log F)''$ bounds the coefficients of
+$\log F(x+L_0z)-\log F(x)$ in modulus by
+\[
+ B_1=C_raL_0/T,\qquad
+ B_i=\frac{C_d L_0^2}{T\, i(i-1)}(L_0/R_0)^{i-2}\quad (i\ge2).
+\]
+Exponentiating and using $|F(x)|\le1$ bounds order $a$ by
+$[z^a]\exp(\sum_{i=1}^a B_i z^i)$, since the derivative factorial
+cancels the one in $L_0^a/a!$. At each order take the smaller of
+its bound and $(2L_0)^a/a!$. Add the geometric majorant
+\[
+ \frac{(2L_0)^{M+1}}{(M+1)!}\,\frac{1}{1-2L_0/(M+2)}
+\]
+for all higher orders, checking positivity of the denominator.
+Write $E$ for the resulting bound on $|\varepsilon_h|$.
+
+\topic{Phase and other angles}
+The same $G$ gives $|f'(\xi)+1/2|\le GX_0$.
+As $|B-c/2|=c/2-1$, the derivative of $\log p$ in $\xi$ has
+modulus at most $c(1/2+GX_0)$. Thus $n\log(1-p)$ changes by at most
+\[
+ \sigma_*=\frac{2\pi C^2P(1/2+GX_0)}{1-P}
+\]
+per step $2\pi\ii/k$. The logarithm is real at $\xi=w$ and
+$\xi_0$ is half a step away. Hence
+$|\Im(n\log(1-p_0))|\le\sigma_*/2$ and
+$|1-p_h|^n/|1-p_0|^n\le e^{h\sigma_*}$.
+
+To use \eqref{eq:sec-angle}, set
+$L_w=\min\{4,4k_1\sinh^2(w_+/2)/c_0\}$ and
+\[
+ D_h(K,V)=\left(1+
+ \frac{4\pi^2 h(h+1)(1-((h+1)\pi/K)^2/6)^2}{NV}\right)^{-N/2}.
+\]
+By \eqref{eq:scale}, $4k\sinh^2(w/2)/c\le L_w$ at the nodes
+under consideration. Applying $\sin x\ge x(1-x^2/6)$ with positive
+right side at the angles used gives
+\[
+ A=\sum_{h=1}^H e^{h\sigma_*}D_h(k_0,L_w+\pi^2/N)
+\]
+as an upper bound on the sum of the relative moduli of the other
+retained pairs before the errors $\varepsilon_h$.
+
+For $q\le k/4$ we have $s\le4/3$. All angles $h>H$ are bounded by
+the first omitted one in their section. The sum of nearest moduli
+through $k/4$ is at most $(1+P)^n$ in principal-pair units by
+$|F(q)|\le1$ for $h=0$. After division by $|1-p_0|^n$ it is at
+most $e^{2L_0}$, since $\log((1+P)/(1-P))\le2P/(1-P)$.
+Now $\omega_d\le L_we^{w_+/3}+\pi^2/N$. Thus the omitted angles
+contribute at most
+\[
+ U=k_1e^{2L_0}D_{H+1}(3k_0/4,L_we^{w_+/3}+\pi^2/N),
+\]
+counting at most $k_1$ angles per section.
+
+For $q>k/4$, use \eqref{eq:sec-base} with
+$g=\cos(4\pi/129)g_{\min\{4,s\}}(w)$ from \eqref{eq:sec-gap}.
+The radial calculation in \cert{zones} gives $b<b_*$ with $b_*=0.44$
+on $[6,9]$ and $b_*=0.30$ on $[9,22]$. It uses widths $1/8$ in $c$
+and $1/128$ in $y$ from $1/4$ to $1$, with
+$0\le w\le2\operatorname{arsinh}\sqrt{C/129}$, taking the lower
+$y$ in $s$ and the endpoints specified after \eqref{eq:sec-base}.
+Since $|1-p_0|^{-n}\le e^{L_0}$, the remaining sections contribute at most
+\[
+ V=\frac{k_1}{2}\frac{b_*^{\lfloor k_0/4\rfloor+1}}{1-b_*}e^{L_0}.
+\]
+
+\topic{The sign at a node}
+For $h=0$ the retained contribution is twice the real part of
+$T_{0,0}(1-p_0)^n(1+\varepsilon_0)$. Here we use the exact
+identity $(-1)^\ell T_{0,0}=|T_{0,0}|$ at the node. Taking real
+parts and using $\cos\theta\ge1-\theta^2/2$ gives
+\begin{equation}\label{eq:sec-signed}
+ \frac{(-1)^\ell\mathcal S}{2|T_{0,0}|\,|1-p_0|^n}
+ \ge1-\sigma_*^2/8-E-(1+E)A-U-V .
+\end{equation}
+Only the estimates on the right are evaluated on boxes. The phase
+identity and the bound $4k\sinh^2(w/2)/c\le4$ enter at grid nodes.
+
+The calculation \cert{zones} takes $c$ in closed eighths and
+successive rank intervals from $k_0=129$ to
+$k_1=\min\{k_{\max},\lceil1.08k_0\rceil\}$, restarting at $k_1$.
+At the nodes $\sinh^2(w/2)\le c/k$ by \eqref{eq:scale}, so it bisects
+$[0,2\operatorname{arsinh}\sqrt{C/k_0}]$ in $w$ until every test above holds. Take $H=3$ for $k_0<250$, $H=4$ for $250\le k_0<400$
+and $c_0<9$, and $H=6$ otherwise. The lower endpoints of the
+right side of \eqref{eq:sec-signed} exceed the entries in the
+table of Lemma~\ref{lem:zones}. This proves the lemma.\qed
+\clearpage
+\section{A single integral for all sections}\label{sec:pole}
+When $k$ is large compared with $n/k$ it helps to put the entire
+inclusion--exclusion sum into a rational kernel. Two facts make the resulting integral
+useful. Its nearest frequency has an exact reference phase, and its
+numerator is a polynomial of low enough degree to integrate all the
+way to infinity.
+
+Write $\rho=k/n=1/c$, $\alpha=1/2-\rho$, $d_i=(i-k)/n$ and
+\begin{equation}\label{eq:J}
+ K(s)=\prod_{i=0}^{n}(1+d_i s)^{-1},\qquad
+ J(v)=\alpha v+\log\frac{v}{2\sinh(v/2)},\qquad J(0)=0.
+\end{equation}
+Use the branch at zero and real values on the real axis. Let $T$ be
+the Taylor polynomial of $e^{nJ}$ through degree $n-2$. Put
+$b_h=(2h+1)\pi$, $z_h=a+\ii b_h$, $R_h=|z_h|$.
+
+\begin{proposition}\label{prop:integral}
+For $a\in\mathbb R$ and $-1/(1-\rho)<\sigma<c$,
+\begin{equation}\label{eq:pole}
+ S(e^{-a})=-\frac{e^a(n-1)!}{2\pi}
+ \sum_{h\in\ZZ}z_h^{-n}\!
+ \int_{\RR} K(\sigma+\ii y)T\!\left(\frac{z_h(\sigma+\ii y)}n\right)\dd y .
+\end{equation}
+The sum and integral converge absolutely.
+\end{proposition}
+
+\begin{proof}
+Write $d=n-1$, $F(X)=\prod_{i=1}^{d}(X+i-k)$. Shifting \eqref{eq:E} by
+one turns the upper binomial index into $(k-q)u+d-k$. Thus
+\[
+ P(u):=E(u-1)=\frac1{d!}\sum_{q<k}(-1)^q\binom nq F((k-q)u).
+\]
+In particular $P(0)=0$. For $a>0$ and integer $b\ge1$, periodize
+$\mathbf1_{u\ge0}u^b e^{-au+\ii\pi u}$ with period one.
+The periodization is continuous at zero. Its Fourier coefficients
+are $b!/z_h^{b+1}$ up to reindexing and are absolutely summable.
+Evaluating at zero for each power of $P$ gives
+\[
+ S(e^{-a})=-e^a\sum_{h\in\ZZ}z_h^{-n}
+               \sum_{p=0}^{n-2}(d-p)!\,[u^{d-p}]P(u)\,z_h^p.
+\]
+We compute the inner polynomial by two residues. First, at $v=0$,
+\[
+ \operatorname*{Res}\frac{e^{(X-k)v}}{(1-e^{-v})^n}\dd v
+ =[w^d](1+w)^{X-k+d}=F(X)/d!
+\]
+by $w=e^v-1$. Expanding the same integrand as $v^{-n}e^{Xv}e^{nJ(v)}$
+yields $[v^p]T=(d-p)![X^{d-p}]F/d!$ for $0\le p\le n-2$.
+
+Second, close the upward line $\Re s=\sigma$ to the right. At the pole
+$s=n/(k-q)$ each remaining factor $1+d_i s$ equals $(i-q)/(k-q)$.
+The contour is clockwise, giving
+\[
+ -\operatorname*{Res}_{s=n/(k-q)}K(s)=
+     (-1)^q\binom nq (k-q)^d/d!\qquad(0\le q<k).
+\]
+Inserting $(s/n)^p$ multiplies this by $(k-q)^{-p}$. With $s=\sigma+\ii y$,
+\[
+ \frac{d!}{2\pi}\int_{\RR}K(s)T(zs/n)\dd y
+ =\sum_{p=0}^{n-2}(d-p)!\,[u^{d-p}]P(u)\,z^p .
+\]
+Substitution proves \eqref{eq:pole}. There are $n$ nonconstant denominator
+factors. At degree $p$ both the line integral and the frequency sum
+decay with exponent $n-p\ge2$. This justifies closure and interchange.
+The series converges locally uniformly in $|\Im a|<\pi$, so continuation
+gives every real $a$.
+\end{proof}
+
+\clearpage
+\subsection{The sign and the saddle}
+Return to a grid node $a=-\log x_j$. The line parameter $\sigma$
+may vary in the whole pole gap. Write
+\[
+ \xi_i=\frac{d_i}{1+d_i\sigma},\qquad A_s=\sum_{i=0}^n\xi_i^2,\qquad
+ v=\frac{a\sigma}n,\qquad
+ B(y)=\frac{K(\sigma+\ii y)}{K(\sigma)}=\prod_i(1+\ii y\xi_i)^{-1}.
+\]
+Pair $h$ with $-h-1$ and change $y$ to $-y$ in one integral.
+The signed integral and the polynomial are related by
+\begin{equation}\label{eq:M}
+\begin{aligned}
+ M&=\frac{(-1)^{j+1}\sqrt{A_s}}{2}
+       \Re\sum_{h\ge0}\left(\frac{R_0}{z_h}\right)^n
+       \int_{\RR} B(y)e^{-nJ(v)}
+       T\!\left(\frac{z_h(\sigma+\ii y)}{n}\right)\dd y\\
+  &=\frac{\pi\sqrt{A_s}\,R_0^n}
+          {2 e^a(n-1)!\,K(\sigma)e^{nJ(v)}}\,(-1)^j S(x_j).
+\end{aligned}
+\end{equation}
+Every factor of $K(\sigma)$ is positive and $A_s>0$. Thus $M>0$ is
+equivalent to \eqref{eq:G} on \emph{every} admissible line.
+
+The line we would like to use passes through the first pole, at $s=c$.
+At that point the exponential whose truncation defines $T$ satisfies
+\begin{equation}\label{eq:phase}
+ \frac{\exp(nJ(cz_0/n))}{z_0^n}
+      =\frac{e^{-z_0}}{k^n(1-e^{-z_0/k})^n}
+      \quad\text{with sign }(-1)^{j+1}.
+\end{equation}
+The identity follows from \eqref{eq:J} and its sign from \eqref{eq:angle}.
+We use this value only as a reference. Inside the gap choose $\sigma$ to solve
+\begin{equation}\label{eq:saddle}
+                        \sum_i \xi_i=aJ'(a\sigma/n).
+\end{equation}
+Then the linear phase $-y\sum_i\xi_i$ of $B(y)$ cancels the term
+$ayJ'(v)$ coming from the exponential. The next two sections give
+different ways of controlling what remains.
+
+\subsection{Two bounds used on both contours}
+Euler's product $2\sinh(z/2)/z=\prod_{m\ge1}(1+z^2/(2\pi m)^2)$
+gives $J(x)\ge\alpha x-x^2/24$ for real $x$. Differentiating twice and
+summing the bounds $2(2\pi m)^{-2}(1+r^2/36)/(1-r^2/36)^2$ gives
+\begin{equation}\label{eq:hcur}
+ |J''(z)|\le H_J(r):=\frac{1+r^2/36}{12(1-r^2/36)^2}
+                \qquad(|z|\le r<6).
+\end{equation}
+For $R\ge R_0$, the first $h_0\ge0$ with $R_{h_0}\ge R$ satisfies
+$R_{h_0+l}^2\ge R^2+(2\pi l)^2$ for $l\ge0$. Thus, for $b\ge2$,
+\begin{equation}\label{eq:angular}
+ \sum_{\substack{h\ge0\\ R_h\ge R}}(R/R_h)^b
+ \le1+\int_0^\infty\frac{\dd x}{1+(2\pi x/R)^2}=1+R/4 .
+\end{equation}
+Apply this at degree $p$ of $T$ with $b=n-p$. It costs at most
+$(1+R/4)(R_0/R)^n$ times the absolute monomial evaluated at
+$R|\sigma+\ii y|/n$. This is the second use of the degree deficit of two.
+\clearpage
+\section{A density at its mean}\label{sec:density}
+
+The counting estimate has a useful consequence. When $c\ge8$ and
+$n\ge900c^2$, we have $k\ge7200$. Every remaining node satisfies
+$|t|\le2$ by \eqref{eq:scale}. At this width a single geometric
+estimate for the frequencies suffices. We can also retain the value
+of a density at its mean exactly, avoiding a normal approximation.
+
+\begin{lemma}\label{lem:density}
+If $c\ge8$, $n\ge900c^2$ and $|a|\le2\sqrt n$ at a grid node,
+then there is a saddle $\sigma\in(c-1/2,c)$ at which $M>.16$.
+\end{lemma}
+
+\begin{proof}
+Put $\nu=n/c^2\ge900$ and $\sqrt n\ge240$.
+By \eqref{eq:hcur}, $|J''|<.09$ on the disk of radius $1/5$.
+For real $|v|\le1/15$ this gives $|J'(v)|\le.506$ and $J(v)>-.034$.
+
+\topic{The saddle}
+At $s=c-1/2$ the increasing function $b/(1+sb)$ takes the value $-2$
+at $b=-1/c$. Its integral over $[-1/c,1-1/c]$ and a right sum give
+\[
+ \frac{s}{n}\sum_i\frac{d_i}{1+d_i s}
+ \ge 1-\frac{\log(1+2cs)}s-\frac{2s}n
+ > .34 >\frac{s}n\,|aJ'(as/n)|.
+\]
+Here $\log(1+2c^2)/(c-1/2)$ decreases for $c\ge8$ by differentiation,
+$2s/n<1/3000$ and $2c/\sqrt{n}\le1/15$. At $s\uparrow c$ the left side
+tends to $-\infty$. This proves existence in \eqref{eq:saddle}.
+At the saddle the positive slopes sum to at most $n$, and the signed
+sum has magnitude at most $1.012\sqrt{n}$. Hence $\sqrt{A_s}\le\sum_i|\xi_i|\le3n$.
+
+\topic{A positive constant}
+Separate the linear phase by putting
+\[
+ F(y)=B(y)\exp\!\left(\ii y\sum_i\xi_i\right),\qquad
+ L=\frac{\sqrt{A_s}}2\int_{\RR}F(y)\dd y .
+\]
+For independent exponential random variables $X_i$ of mean one,
+$F$ is the characteristic function of $\sum_i\xi_i(1-X_i)$.
+Omit the zero coefficient. The sum has mean zero, variance $A_s$ and
+a log-concave density $p$ by Lemma~\ref{lem:convolution}. The $n$ nonzero
+slopes make $F$ integrable. Fourier inversion at the mean gives
+$L=\pi\sqrt{A_s}\,p(0)$. Jensen's inequality and comparison with the
+Gaussian of equal variance, as in \eqref{eq:entropy-lower}, give
+\[
+ \log p(0)\ge\int p\log p\ge-\tfrac12\log(2\pi e A_s),
+ \qquad L\ge\sqrt{\pi/(2e)}>.75 .
+\]
+
+\topic{Decay away from the mean}
+Set $u=|y|/c$ and $g(u)=\tfrac14\log(1+u^2/2)$. We claim
+\begin{equation}\label{eq:decay}
+ |F(y)|\le(1+A_s y^2/2)^{-1/2}e^{-ng(u)} .
+\end{equation}
+For $i\ge\lceil n/2\rceil$, $d_i\ge3/8$ gives $1/(c+8/3)\le\xi_i\le1/c$.
+These factors yield the exponential since $(c+8/3)^2\le2c^2$.
+Their squared slopes sum to at most $(n/2+1)/c^2$. By the saddle
+equation the $k$ negative slopes have total magnitude at least
+$(3/8-1.012/30)n/c$. By Cauchy--Schwarz their squared sum is at least
+$c(3/8-1.012/30)^2 n/c^2>.9n/c^2$. Thus the complement of the chosen
+group carries at least half of $A_s$. Expanding $\prod(1+y^2\xi_i^2)$
+on the complement proves \eqref{eq:decay}.
+
+\clearpage
+\topic{Comparison at the centre}
+Mark the frequencies $R_h\le3\sqrt{n}$ by a prime and write
+\[
+ Z_h=e^{n[J(z_h\sigma/n)-J(v)]},\qquad W_h=(R_0/R_h)^n,\qquad
+ M_*=L(-1)^{j+1}\Re\sum_{h\ge0}'(R_0/z_h)^n Z_h .
+\]
+A vertical Taylor expansion about $v$ gives $|\log|Z_h||\le.00005 b_h^2$
+since $\sigma^2/n\le1/\nu$. For $h=0$ compare the phase with
+\eqref{eq:phase}. Expand vertically at both $a\sigma/n$ and $ac/n$.
+On $[\sigma,c]$ the derivative of $sJ'(as/n)$ has magnitude at most
+$1/2+2\cdot.09/15$. Each quadratic remainder costs at most
+$.09\pi^2/(2\nu)$. Hence the phase difference modulo $2\pi$ is at most
+\[
+ \pi(c-\sigma)(1/2+2\cdot.09/15)+.09\pi^2/\nu<.81 .
+\]
+For the retained frequencies, $\log x\ge1-1/x$ at $x=R_h^2/R_0^2$ yields
+\[
+ W_h|Z_h|e^{.01 b_h^2}
+ \le\exp\!\left(-\frac{b_h^2-\pi^2}{18}+.011 b_h^2\right)
+ \le1.12\cdot32^{-h}.
+\]
+The first term of the majorant is below $1.12$ and
+$8\pi^2(1/18-.011)>\log32$ bounds every successive ratio.
+Summing with weights $1$ and $b_h$ costs less than $1.2$ and $4$,
+respectively. The contribution with $h\ge1$ in units of $L$ is less
+than $1.12/31<.037$. Consequently
+\begin{equation}\label{eq:gain}
+ M_* > .75\bigl(.67\cdot.999-.037\bigr)>.47
+\end{equation}
+by $\cos(.81)>.67$ and $|Z_0|\ge e^{-.00005\pi^2}>.999$.
+
+\topic{Local error}
+For $|y|\le c$ the retained arguments of $T$ have modulus at most
+$3\sqrt2/30<1/7$. Temporarily replace $T$ there by $e^{nJ}$. Apart
+from $(R_0/z_h)^n$, the resulting integrand in \eqref{eq:M} is
+$Z_h F(y)e^\Delta$, where
+\[
+ \Delta=n[J(z_h(\sigma+\ii y)/n)-J(z_h\sigma/n)]-\ii yaJ'(v).
+\]
+The coefficient of $\ii y$ is
+$z_h[J'(z_h\sigma/n)-J'(v)]+\ii b_h J'(v)$. Its modulus is at most
+$b_h(.506+3\cdot.09/30)$. The remainder is at most $9\cdot.09 y^2/2$.
+Completing a square gives
+\[
+ |\Delta|\le .52 b_h|y|+.41y^2\le .01 b_h^2+7.2 y^2 .
+\]
+Concavity of $\log$ gives $g(u)\ge u^2/10$ for $0\le u\le1$, so
+$ng(u)\ge90y^2$ here. Apply $|e^\Delta-1|\le|\Delta|e^{|\Delta|}$
+and \eqref{eq:decay}. The zero of $\Delta$ cancels the factor $1/|y|$
+in $\sqrt{A_s}|F(y)|\le\sqrt2\, e^{-ng(u)}/|y|$. Using both angular
+sums, the error in replacing $e^\Delta$ by $1$ on both halves is at most
+\begin{equation}\label{eq:localerror}
+ \sqrt2\int_0^\infty (.52\cdot4+.41\cdot1.2 y)e^{-80y^2}\dd y<.30 .
+\end{equation}
+The exact factor $Z_h$ in $M_*$ is essential here. It makes the two
+integrands agree at $y=0$ before we take absolute values.
+
+\clearpage
+\topic{Returning to the finite polynomial}
+Write $P(x)=.034+x/2+x^2/20$. For $0\le x\le1$ the product for $\sinh$
+gives
+\[
+ e^{-nJ(v)}\sum_{q\ge0}\bigl|[z^q]e^{nJ(z)}\bigr|x^q
+ \le e^{nP(x)}.
+\]
+The absolute logarithmic series for the even part costs at most
+$x^2/[24(1-1/36)]$. This proves the bound by exponentiation.
+We estimate the missing terms on three intervals. Each bound below
+is pointwise before the factor $\sqrt{A_s}/2$ in \eqref{eq:M}.
+
+\smallskip\noindent
+\emph{For $0\le u\le1$}, the discarded Taylor tail at a retained frequency
+costs at most $7^{1-n}e^{nP(1)}<e^{-n}$ before multiplication by $W_h$.
+We have $\sum' W_h<1.2$ since $|Z_h|e^{.01 b_h^2}\ge1$.
+For $R_h>3\sqrt{n}$, sum the finite polynomial degree by degree using
+\eqref{eq:angular} at $R=3\sqrt{n}$. Since $R_0<2.1\sqrt{n}$, the total is at most
+\[
+ (1+3\sqrt{n}/4)(.7)^n e^{nP(1/7)}<(1+3\sqrt{n}/4)e^{-.2n}.
+\]
+
+\smallskip\noindent
+\emph{For $1\le u\le6$}, use \eqref{eq:angular} at $R_0$ for every
+frequency. Since $R_0|\sigma+\ii y|/n\le .07\sqrt{1+u^2}$, the bound
+including \eqref{eq:decay} is
+\[
+ (1+R_0/4)\exp\{n[P(.07\sqrt{1+u^2})-g(u)]\}
+ <(1+R_0/4)e^{-.01n}.
+\]
+The bracket is below $-.01$ at $1$ and decreases throughout the
+interval. Its first term has derivative at most $.042$, whereas
+$g'(u)=u/(2(2+u^2))\ge3/38$.
+
+\smallskip\noindent
+\emph{For $u\ge6$}, use AM--GM on the $n$ nonzero slopes to get
+\[
+ \prod_{i\ne k}|\xi_i|^{-1}
+ \le\frac{n^n}{k!(n-k)!}[1+(1+1/n)\alpha\sigma]^n\le(4c)^n ,
+\]
+using $\sum_i d_i=(n+1)\alpha$, $n^n/n!\le e^n$ and
+$\binom nk\le 2^n$. Thus $|B(y)|\le(4/u)^n$. Relative to $u=6$ each
+monomial grows by at most $(u/6)^{n-2}$. The absolute sum is at most
+$(1+R_0/4)e^{-.1n}(6/u)^2$ since $P(.07\sqrt{37})+\log(4/6)<-.1$.
+
+\topic{Total error}
+Using $c\le \sqrt{n}/30$ and $\int_6^\infty (6/u)^2\dd u=6$, these three
+pieces together cost at most
+\[
+ 3nc\,[1.2+1+3\sqrt{n}/4+11(1+R_0/4)]e^{-.01n}<100n^2e^{-.01n}.
+\]
+There is also the part of $M_*$ beyond $|y|=c$. By \eqref{eq:decay}
+and $ug'(u)\ge1/6$ there, it costs at most
+$1.2\sqrt2\cdot6e^{-.1n}/n$. Both bounds decrease and sum to less than
+$.001$ for $n\ge57\,600$. With \eqref{eq:gain} and \eqref{eq:localerror}
+we obtain $M>.47-.30-.001>.16$.
+\end{proof}
+
+\noindent
+The archive uses the wider condition $|t|\le4$. For $2<|t|\le4$,
+$\lambda\ge t^2>4$ puts the node in Lemma~\ref{lem:counting}.
+Then \eqref{eq:M} gives $M>0$ on any admissible line. This supplies
+the full sign assertion without extending the numerical lower bound.
+\clearpage
+\section{The contour at bounded ratios}\label{sec:compact}
+
+For $2\le c\le10$ we keep the sign of the nearest frequency on
+a short interval about the saddle and integrate an absolute bound
+everywhere else. Two features make this possible at
+arbitrarily large rank. Integral bounds replace sums over the $n$
+slopes, and the degree of $T$ leaves two powers of decay at infinity.
+
+\begin{lemma}\label{lem:compact}
+At each grid node with $k\ge k_0$ and $(c,t)$ in a row below, there
+exists a saddle for which $M$ exceeds the last entry. In particular
+\eqref{eq:G} holds. The box counts are those of the Arb program
+\cert{contour\_cover6.py}.
+\end{lemma}
+\begin{center}
+\small
+\begin{tabular}{@{}lcrcrr@{}}
+\toprule
+Tag & $c$ & $k_0$ & $t$ & Boxes & Lower bound\\
+\midrule
+low       & $[2,4]$   & 129 & $[-2.83,2.83]$ & 47 & $0.00039966$\\
+mid       & $[4,5.5]$ & 129 & $[-2.24,2.24]$ & 205 & $0.0096138$\\
+six       & $[5.5,6]$ & 129 & $[-2,2]$ & 255 & $0.0012838$\\
+forward   & $[6,7]$   & 129 & $[0,2]$ & 375 & $0.00094309$\\
+sixhalf   & $[6,6.5]$ & 142 & $[-2,2]$ & 1\,331 & $0.000334722$\\
+seven     & $[6.5,7]$ & 197 & $[-2,2]$ & 1\,228 & $0.000157264$\\
+sevenhalf & $[7,7.5]$ & 276 & $[-2,2]$ & 1\,096 & $0.0000849642$\\
+eight     & $[7.5,8]$ & 389 & $[-2,2]$ & 1\,004 & $0.0000403667$\\
+nine      & $[8,9]$   & 788 & $[-2,2]$ & 949 & $0.0000625503$\\
+ten       & $[9,10]$  & 1\,636 & $[-2,2]$ & 851 & $0.000108766$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+We prove the lemma by bounding \eqref{eq:M} uniformly on closed
+boxes in $(c,r,t)$, where
+\[
+ r=\sqrt{k_0/k}\in(0,1],\qquad N=n^{-1/2}=r/\sqrt{k_0c}.
+\]
+For $c\in[c_-,c_+]$, $r\in[r_-,r_+]$, take
+$N_-=r_-/\sqrt{k_0c_+}$, $N_+=r_+/\sqrt{k_0c_-}$ and
+$n_*=N_+^{-2}$. Numerical bounds for $N_\pm$ are rounded outwards
+and $n_*$ is rounded down, so $n\ge n_*$.
+Every node has $n\ge258$ by the table. Boxes with $r_-=0$
+require estimates uniform in all $n\ge n_*$.
+
+\subsection{Enclosing the saddle and the kernel}
+
+Write $f(b)=b/(1+b\sigma)$, $d_-=1-\rho\sigma$ and
+$d_+=1+(1-\rho)\sigma$. The coordinate
+$z=\log(d_+/d_-)$ runs increasingly through $\mathbb R$ on the
+pole-free interval. With $E=e^z-1$ we have
+\[
+ d_-=(1+\rho E)^{-1},\qquad \sigma=E d_-,\qquad d_+=e^z d_-.
+\]
+For fixed $z$, the integral $I=\int_{-\rho}^{1-\rho}f(b)\,db$
+equals $1/\sigma-z/\sigma^2$, or $\alpha$ at $\sigma=0$. For
+$z\ne0$ this is a quadratic in $\rho$ since $1/\sigma=\rho+1/E$.
+Put $f_-=f(-\rho)$, $f_+=f(1-\rho)$. For
+$\Delta=n^{-1}\sum_i f(d_i)-I$ we intersect the two bounds
+\[
+ \frac{f_-}{n}\le\Delta\le\frac{f_+}{n},\qquad
+ \left|\Delta-\frac{f_-+f_+}{2n}\right|
+ \le\frac{|d_-^{-2}-d_+^{-2}|}{8n^2}.
+\]
+The first uses monotonicity. For the second, the trapezoid error
+kernel is bounded by $1/(8n^2)$ on each mesh interval, and
+$\int |f''|=|d_-^{-2}-d_+^{-2}|$ because $f'$ is monotone.
+
+The residual of \eqref{eq:saddle} divided by $n$ is
+$I+\Delta-tN J'(tN\sigma)$. Start at $z=-2,10$ and move the
+endpoints out by steps of four as needed to certify positive and
+negative residuals respectively. Two separate 24-step bisections
+tighten these ends, moving each retained end only on proof of its
+sign. Continuity gives a saddle between them for every node.
+The extrema of $\sigma,d_\pm$ occur at corners in $(\rho,z)$
+by separate monotonicity. For the derivative evaluation we use
+\[
+ \left|J'(v)-\alpha+v/12-v^3/720\right|
+ \le \frac{2|v|^5}{1440\cdot36(1-|v|^2/36)},\qquad |v|<6.
+\]
+In the logarithmic derivative of the sinh product the
+sums of $(2\pi m)^{-2}$ and $(2\pi m)^{-4}$ are $1/24$ and
+$1/1440$, and the remaining series is bounded geometrically.
+
+On either side of the zero slope $d_k=0$, take $(w_0,d)$ equal to
+$(\rho,d_-)$ or $(1-\rho,d_+)$. The magnitudes of $\xi_i$
+are samples of $m(s)=w_0s/(1-s+sd)$ at spacing $1/(nw_0)$ on
+$[0,1]$. They increase, so that side's contribution to $A_s/n$
+lies between $I_2$ and $I_2+m(1)^2/n$, where
+\[
+ I_2=w_0\int_0^1m(s)^2\,ds
+ =w_0^3\frac{d-2\log d-1/d}{(d-1)^3}.
+\]
+At $d=1$ the value is $w_0^3/3$. For $|d-1|<10^{-4}$ bound the denominator inside the integral between
+$\min(1,d)$ and $\max(1,d)$ before squaring. For $d<1.5$ the
+second derivative of $m^2$ has the sign of $1-2(d-1)s\ge0$.
+The trapezoid bound then places the contribution between
+$I_2+m(1)^2/(2n)$ and this quantity plus $w_0/(4n^2d^3)$.
+Use smaller widths, smaller $1/n$ and larger $d$ for lower bounds, and
+conversely for upper bounds.
+
+Let $0<V\le A_s/n\le V_+$ be the resulting bounds, and let
+$X_\infty$ bound $\max_i|\xi_i|$ using the two endpoints.
+For $V_4\ge n^{-1}\sum_i\xi_i^4$, sum the upper rectangles for
+$w_0\int_0^1m^4$ on the mesh $s_j=1-(1-j/32)^3$ and add
+$m(1)^4/n$ on each side. With $L=\min(X_\infty,\sqrt{V_4/V})$,
+\[
+ \sum_i\xi_i^4\le L^2 A_s,\qquad
+ \sum_i|\xi_i|^3\le L A_s
+\]
+by Cauchy--Schwarz. Put $x=|y|\sqrt{A_s}$ and
+$K_y=|K(\sigma+\ii y)/K(\sigma)|$. Then
+\begin{equation}\label{eq:compact-k}
+ e^{-x^2/2}\le K_y=\prod_i(1+y^2\xi_i^2)^{-1/2}
+ \le (1+L^2y^2)^{-A_s/(2L^2)}.
+\end{equation}
+For the upper bound use Jensen with weights $\xi_i^2/A_s$ and the
+decreasing convex function
+$\ell(u)=\log(1+u)/u=\int_0^1(1+su)^{-1}ds$.
+
+For larger $|y|$ we also use $K_y\le e^{-nD_y}$, where
+\[
+ D_y=\sum_{\rm sides} w_0\Re\bigl[\mathcal L(d+iw_0|y|)-\mathcal L(d)\bigr],
+ \qquad \mathcal L(z)=\frac{z\log z-z+1}{z-1}.
+\]
+The right sum of $\tfrac12\log(1+y^2m^2)$ dominates its integral.
+In that integral use the least $w_0$ and the greatest $d$ on
+the box, then apply
+$\mathcal L(z)=\int_0^1\log(1+(z-1)s)\,ds$ in the right half-plane.
+For $|q|<1$ the series gives
+$|\mathcal L(1+q)-q/2|\le |q|^2/(6(1-|q|))$.
+We use this form when $|q|<10^{-3}$, including $q=0$.
+
+\subsection{The signed contribution}
+
+Let $\tau,S_0,J_1$ bound $|t|,|\sigma|,|J'(v)|$ from above,
+where $v=tN\sigma$. Let $H_J(r)$ denote the bound for $|J''|$
+in \eqref{eq:hcur}. Set
+\[
+ B=\max(\tau,1.1)+1.8,\quad
+ y_A=\max\left(\frac{1.6}{X_\infty},\frac{4.001}{\sqrt{n_* V}}\right),
+ \qquad \zeta_b(y)=bN_+\sqrt{S_0^2+y^2}.
+\]
+For $R_h\le B\sqrt n$ and $|y|\le y_A$ we temporarily replace
+$T$ by $e^{nJ}$, bounding the discarded terms below.
+Write $z_h(\sigma+\ii y)/n=v+\delta$, so
+\[
+ n\delta=-b_h y+\ii(ay+b_h\sigma),\qquad
+ |n[J(v+\delta)-J(v)-J'(v)\delta]|
+ \le nH_A|\delta|^2/2
+\]
+with $H_A=H_J(\zeta_B(y_A))$, on a disk checked to have radius
+$<5$. The phase $ayJ'(v)$ cancels $-y\sum_i\xi_i$ by the saddle
+equation. For $h=0$ compare the remaining linear phase
+$\pi\sigma J'(v)$ with the exactly aligned numerator in
+\eqref{eq:phase}. Expanding vertically at $u_0=ac/n$ and using
+$|J'(u_0)-J'(v)|\le H_0 |a|\,|c-\sigma|/n$ gives an error at most
+\[
+ \Phi=\pi|c-\sigma|\bigl(J_1+|u_0|H_0\bigr)
+       +H_0(\pi c)^2/(2n_*),\qquad
+ H_0=H_J(|u_0|+\pi c/n_*).
+\]
+Here $|\sigma|\le c$ and the reference radius is checked to be $<6$.
+The nonlinear phase from $K$ is at most
+$\min(\beta x^3/3,x^2/4)$ with $\beta=L/\sqrt{n_*V}$,
+since $u-\arctan u$ has derivative
+$u^2/(1+u^2)\le\min(u^2,|u|/2)$.
+
+Divide $0\le x\le4$ into 48 equal intervals $[l,u]$, all inside
+$|y|\le y_A$. On each put
+\begin{align*}
+ Q&=\frac{H_A}{2n_*}\left[
+ \left(\frac{\tau u}{\sqrt V}+\pi S_0\right)^2+
+ \frac{\pi^2u^2}{n_*V}\right],
+ &W&=\frac{\pi J_1u}{\sqrt{n_*V}}+Q,\\
+ C&=\cos\!\left(\min\{\pi,\Phi+Q+\min(\beta u^3/3,u^2/4)\}\right),
+ &A_l&=e^W(1+\beta^2l^2)^{-1/(2\beta^2)} .
+\end{align*}
+Here $Q$ bounds the Taylor error and $W$ bounds the change in log
+amplitude of the exponential. The cosine of the phase after the sign
+in \eqref{eq:M} is at least $C$, since cosine decreases on $[0,\pi]$.
+By \eqref{eq:compact-k} the amplitude lies between
+$e^{-u^2/2-W}$ and $A_l$, using that $\ell$ decreases.
+
+Let $[C_-,C_+]$ enclose $C$. For this interval in $x$ the signed
+contribution has lower bound
+\[
+ (u-l)\begin{cases}
+ C_- e^{-u^2/2-W},& C_->0,\\
+ -\max(|C_-|,|C_+|)A_l,& C_-\le0.
+ \end{cases}
+\]
+The second line includes every enclosure meeting zero. It remains
+valid if the actual cosine is positive, since then the contribution
+is nonnegative. Sum the 48 lower bounds to obtain $G_0$.
+The same estimates hold on both halves of the line, absorbing the
+factor $1/2$ in \eqref{eq:M} here and below.
+
+\subsection{Absolute bounds for the other frequencies}
+
+Call a frequency local if $R_h\le B\sqrt n$. For all $h$ let
+\[
+ R^2=\tau^2+\pi^2/n_*,\quad \omega =\frac{4\pi^2}{n_*R^2},\quad
+ (R_0/R_h)^n\le W_h=(1+\omega h(h+1))^{-n_*/2}.
+\]
+This follows from $R_0\le R\sqrt n$ and monotonicity of
+$(1+q/n)^n$ for $q\ge0$. To see that $\sum_{h\ge0}W_h<2$,
+replace $h(h+1)$ by $2+4(h-1)$ for $h\ge1$. The resulting
+first term plus integral bounds $\sum_{h\ge1}W_h$ and satisfies
+the checked inequality
+\[
+ (1+2\omega)^{-n_*/2}\left(1+\frac{1+2\omega}{4\omega (n_*/2-1)}\right)<1.
+\]
+For local $h$ we also have
+$(R_0/R_h)^n\le\exp[-(b_h^2-\pi^2)/(2B^2)]$ by
+$\log q\ge1-1/q$.
+
+On $|y|\le y_A$ the same Taylor inequality as before gives
+\begin{equation}\label{eq:compact-wave}
+ n\Re[J(v+\delta)-J(v)]\le P b_h |y|+\tfrac12 H_A B^2 y^2+\epsilon b_h^2,
+ \quad
+ P=J_1+H_A\tau S_0 N_+,\quad \epsilon=\frac{H_A S_0^2}{2n_*}.
+\end{equation}
+Here the quadratic term in $y$ uses $a^2+b_h^2\le n B^2$.
+Including $K_y$ by \eqref{eq:compact-k}, the modulus before its
+angular weight is bounded by
+\[
+ F_h(x)=\exp(\epsilon b_h^2+s_h x-gx^2/2),\qquad
+ s_h=\frac{P b_h}{\sqrt{n_*V}},\qquad
+ g=\ell(L^2 y_A^2)-\frac{H_A B^2}{n_*V}>0.
+\]
+For the nearest frequency beyond $x=4$, integrate the exponential
+of the tangent to $\log F_0$ at $4$. This gives $F_0(4)/(4g-s_0)$,
+requiring $4g>s_0$. When $N_->0$
+we can take the smaller of this and
+$F_0(4)(y_A\sqrt{V_+}/N_--4)$. Denote the resulting bound by $U_0$.
+For $1\le h\le3$ use
+$U_h=W_h\sqrt{2\pi/g}\exp(\epsilon b_h^2+s_h^2/(2g))$
+by completing the square and integrating on $\mathbb R$.
+All four frequencies are local since every node satisfies
+$B^2-\tau^2\ge7.2>(7\pi)^2/n$.
+
+For $h\ge4$ put
+\[
+ \eta=\tfrac12\bigl(1/(2B^2)-\epsilon\bigr)>0,\quad
+ g'=g-\frac{P^2}{2\eta n_*V}>0,\quad
+ A=\frac{\exp(\pi^2(\epsilon+\eta)-80\pi^2\eta)}
+          {1-\exp(-40\pi^2\eta)} .
+\]
+In \eqref{eq:compact-wave} bound $P b_h|y|$ by
+$\eta b_h^2+P^2y^2/(4\eta)$. The local angular bound now leaves
+$\exp(\pi^2(\epsilon+\eta)-4\pi^2\eta h(h+1))$.
+Successive ratios decrease, so $A$ bounds the sum.
+Thus the total absolute error for the local exponentials on this
+interval, excluding the signed part already counted, is at most
+\[
+ U=U_0+U_1+U_2+U_3+A\sqrt{\pi/(2g')}.
+\]
+
+\subsection{Returning to the polynomial}
+
+We need bounds for both the discarded Taylor tail and the absolute
+sum of the terms retained. The product for $\sinh$ and
+$\log(1+u)\le u$ give $J(v)\ge\alpha v-v^2/24$ for real $v$.
+Let $j_0$ be a lower bound on the latter expression. Write $p(\zeta)$ and $q(\zeta)$ for
+upper exponential rates, so with $T_j=[z^j]e^{nJ(z)}$ we require
+\[
+ e^{-nJ(v)}\sum_{j=0}^{n-2}|T_j|\zeta^j\le e^{np(\zeta)},\qquad
+ e^{-nJ(v)}\sum_{j\ge n-1}|T_j|\zeta^j\le e^{nq(\zeta)}.
+\]
+For $0<r<2\pi$ the logarithmic product gives the absolute series
+majorant $e^{nL_r}$ at $r$, with
+$L_r=\alpha r+\log(r/(2\sin(r/2)))$. Alternatively, Cauchy's
+inequality gives $|T_j|r^j\le e^{nC_r}$ with
+$C_r\ge\max_{|z|=r}\Re J(z)$. Thus, putting $u=\zeta/r$, minimize
+separately over the following bounds, using $u<1$ for the tail.
+\[
+\begin{array}{c@{\quad}ll}
+ &p(\zeta)+j_0 & q(\zeta)+j_0\\ \midrule
+ \text{series}& L_r+\log\max(1,u)& L_r+(1-1/n_*)\log u\\[2pt]
+ \text{circle}& C_r+\log\max(1,u)+\dfrac{\log n_*}{n_*}
+ & C_r+(1-1/n_*)\log u-\dfrac{\log(1-u)}{n_*}
+\end{array}
+\]
+For the finite sum use $u^j\le\max(1,u)^n$ for $j\le n-2$.
+For the tail use $u^j\le u^{n-1}$, or sum the geometric series
+in the second row. The extra factors $n$ and $1/(1-u)$ there give
+the displayed rates since $(\log n)/n$ decreases for $n\ge n_*>e$.
+In particular $p$ applies even when $\zeta$ exceeds the radius
+of convergence.
+
+To compute $C_r$, symmetry and $\alpha\ge0$ allow $s=\Re z/r\in[0,1]$.
+On each of 24 equal subintervals use the right endpoint for $\alpha r s$
+and bound
+\[
+ |2\sinh(z/2)|^2=2\bigl(\cosh(rs)-\cos(r\sqrt{1-s^2})\bigr)
+\]
+from below by evaluating $\cosh$ at the left endpoint and bounding
+$\cos$ on the entire interval. If positivity is uncertain, bound the
+logarithmic part by $L_r-\alpha r$. Take the largest upper end over
+the subintervals. The circles have radii $1.5,2,\ldots,4.5$ in steps
+of $0.5$. The series radii are $\min(\zeta,i)$ for $i=1,2,3,4$
+for $p$, and $2.5,3.5,4.5$ for $q$.
+
+For an interval $l\le |y|\le u$ put
+\begin{align*}
+ \mathcal P_b(u)&=(1+b\sqrt n/4)\exp\bigl(np(\zeta_b(u))\bigr),\\
+ \mathcal E(u)&=(R/B)^n\mathcal P_B(u),\\
+ \mathcal S(u)&=2\exp\bigl(np(\zeta_B(u))\bigr)+\mathcal E(u).
+\end{align*}
+Before multiplying by $K_y$, all frequencies together contribute at most
+$\mathcal P_R(u)$, by \eqref{eq:angular} applied at $R_0$ to each
+degree $j\le n-2$ with exponent $n-j$. For frequencies beyond
+$B\sqrt n$, apply it instead at $B\sqrt n$ and extract
+$(R_0/(B\sqrt n))^n$. This gives $\mathcal E(u)$.
+The local frequencies have total weight below two, giving
+$\mathcal S(u)$ as a second bound for all frequencies.
+
+On $0\le|y|\le y_A$ we have already treated the local exponentials.
+With $K_y\le1$ the remaining error here is at most
+\[
+ U_A=y_A\sqrt{nV_+}\left[2e^{nq(\zeta_B(y_A))}+\mathcal E(y_A)\right].
+\]
+For $y_A\le |y|\le Y$, with $Y$ specified below, divide into intervals
+$[l,u]$ ending at $\min(1.02l,Y)$ rounded upwards. Each costs at most
+\begin{equation}\label{eq:compact-band}
+ (u-l)\sqrt{nV_+}\,e^{-nD_l}
+ \min\{\mathcal P_R(u),\mathcal S(u),\mathcal A(u)\}.
+\end{equation}
+The third option uses \eqref{eq:compact-wave} at the new radius.
+Recompute $H_A=H_J(\zeta_B(u))$, $P,\epsilon,\eta,A$ there and put
+\begin{align*}
+ \mathcal A(u)={}&\mathcal E(u)+2e^{nq(\zeta_B(u))}\\
+ &+e^{H_A B^2u^2/2}
+ \left[\sum_{h=0}^{3}W_h e^{P b_hu+\epsilon b_h^2}
+                  +A e^{P^2u^2/(4\eta)}\right].
+\end{align*}
+Use this only if $\zeta_B(u)<4$, $q(\zeta_B(u))-D_l<0$ and
+$\eta>0$. The first two terms cover the exterior frequencies and
+the local truncation. The bracket uses the same square completion
+as on the central interval.
+
+\subsection{The infinite tail and the finite cover}
+
+Choose $m_0$ with $m_0^n\ge\prod_{i\ne k}|\xi_i|^{-1}$. Since
+$\prod_{i\ne k}|d_i|=k!(n-k)!/n^n$, the factorial bound
+$j!\ge(j/e)^j$ permits
+\[
+ m_0=e^{1-\rho\log\rho-(1-\rho)\log(1-\rho)}
+ \min\left\{1+(1+N^2)\alpha\sigma,\,
+ \exp\!\bigl(I_++N^2\log\max(d_-,d_+)\bigr)\right\}.
+\]
+The first alternative is AM--GM on the $n$ remaining factors
+$1+d_i\sigma$, using $\sum_i d_i=(n+1)\alpha$. For the second, $I_+$ is the upper sum on 32 equal
+intervals for $\int_{-\rho}^{1-\rho}\log(1+b\sigma)\,db$.
+Monotonicity gives the endpoint correction shown, since the omitted
+logarithm at $i=k$ is zero. Take upper bounds for both alternatives
+and set $Y=\max(2.4m_0,2y_A)$.
+
+Here the degree cutoff is essential. For $|y|\ge Y$, bounding each
+nonconstant denominator by the modulus of its imaginary part gives
+\[
+ K_y\le\prod_{i\ne k}\frac1{|\xi_i|\,|y|}
+ \le(m_0/|y|)^n,\qquad
+ \frac{|\sigma+\ii y|}{|\sigma+\ii Y|}\le\frac{|y|}{Y}.
+\]
+Before estimating any coefficient sum, compare each term of degree
+$j$ at $y$ with its absolute value at $Y$. It grows by at most
+$(|y|/Y)^j$, hence by at most $(|y|/Y)^{n-2}$. After multiplication
+by $K_y$ the integral costs at most
+\begin{equation}\label{eq:compact-tail}
+ \begin{aligned}
+ U_\infty
+ &=\sqrt{nV_+}\min\{\mathcal P_R(Y),\mathcal S(Y)\}
+ \int_Y^\infty (m_0/y)^n(y/Y)^{n-2}\,dy\\
+ &=Y\sqrt{nV_+}(m_0/Y)^n\min\{\mathcal P_R(Y),\mathcal S(Y)\}.
+ \end{aligned}
+\end{equation}
+Thus the rate estimates are needed only at $Y$. The majorant beyond
+it is a constant times $(Y/y)^2$ for every rank. Both the angular
+sum and the integral converge absolutely because $n-j\ge2$ in
+every monomial.
+
+To finish the calculation, expand the nonnegative bounds for
+$U_A$, \eqref{eq:compact-band} and \eqref{eq:compact-tail} into
+terms with size dependence $n^\nu e^{\kappa n}$, $\nu\in\{1/2,1\}$.
+For an upper rate $\kappa<0$ replace this factor by
+\[
+ \sup_{n\ge n_*}n^\nu e^{\kappa n}=
+ \begin{cases}
+ n_*^\nu e^{\kappa n_*}, & \kappa n_*<-\nu,\\
+ (\nu/(-e\kappa))^\nu, & \kappa n_*\ge-\nu .
+ \end{cases}
+\]
+This follows by differentiating the logarithm. An uncertain sign of
+$\kappa$ gives $+\infty$. Minimize only after bounding each alternative.
+For instance, with $\kappa=p(\zeta_R(Y))+\log(m_0/Y)$ the first option
+in \eqref{eq:compact-tail} is
+$Y\sqrt{V_+}\bigl(n^{1/2}e^{\kappa n}+(R/4)ne^{\kappa n}\bigr)$.
+The two suprema cover $r_-=0$ without evaluating $n$ at $r=0$.
+
+Writing $U_{\rm mid}$ for the sum of \eqref{eq:compact-band}, the
+bound on each box is now
+\[
+ M\ge G_0-U-U_A-U_{\rm mid}-U_\infty .
+\]
+The calculation also bounds $M$ above by replacing $G_0$ by
+$\sum (u-l)A_l$ and adding the errors. In \cert{rational6.py},
+the five quantities called \cert{near}, \cert{loss}, \cert{middle},
+\cert{trunc} and \cert{outer} are respectively $G_0$, $U$,
+$U_{\rm mid}+U_\infty$, and the two parts of $U_A$ with the factor
+two omitted from the first. For example, the smallest lower bound
+comes from the box with $k_0=389$ and
+\[
+ (c,r,t)\in[1011/128,253/32]\times[31/32,1]\times[-7/4,-3/2].
+\]
+Here $U_A<2\cdot10^{-547}$. Rounding the three other quantities
+outwards gives
+\[
+ M\ge 0.63755325477-0.56598806733-0.07152482073-2\cdot10^{-547}
+ >0.0000403667 .
+\]
+
+The program \cert{contour\_cover6.py} starts with ratio intervals
+of length $1/8$, $0\le r\le1$ and the indicated $t$ range. It
+accepts a box only with positive lower and finite upper bounds. Otherwise it
+bisects the coordinate with largest weighted width among
+$5\Delta c,\Delta r,\Delta t/4$. A failure at depth 23 would
+reject the calculation. The closed halves cover their parent,
+and the accepted boxes have the counts and strict lower bounds
+of Lemma~\ref{lem:compact}. This proves the lemma.\hfill$\square$
+\clearpage
+\section{The finite signs and the computations}\label{sec:checks}
+
+\begin{lemma}\label{lem:finite}
+For $3\le k\le128$ and $2k\le n<22k$, \eqref{eq:G} holds at every
+interior node.
+\end{lemma}
+
+\begin{proof}[Computer-assisted proof]
+For each pair, evaluate \eqref{eq:F} at $j=1,\ldots,D-1$, normalized by
+the positive quantity $B_j$ of \S\ref{sec:grid}. The number to be
+bounded below is
+\[
+       m_j=\frac{(-1)^j S(x_j)}{B_j}
+       =\frac{(-1)^j k}{2}\left(\frac{\sin\beta}{\sin(\theta+\beta)}\right)^n
+                      S(x_j).
+\]
+To describe a real arithmetic evaluation, fix $q$, put $d=k-q$,
+$R=r_j^{k/d}$ and $\varphi=(2h+1)\pi/d$ for $0<\varphi<\pi$.
+For $v=R e^{\ii\varphi}$ write $\gamma=-\arg(1-v)$. Since
+$R\sin\varphi>0$, we have
+\[
+ \gamma=\pi/2-\arctan\frac{1-R\cos\varphi}{R\sin\varphi},\qquad
+ A(\varphi)=\frac{\binom nq R^q}
+     {dB_j[(1-R\cos\varphi)^2+R^2\sin^2\varphi]^{n/2}} .
+\]
+The conjugate pair contributes $2(-1)^{j+q}A(\varphi)\cos(q\varphi+n\gamma)$.
+For odd $d$ add the real root $-R$ once, contributing $(-1)^j A(\pi)$.
+Since $A$ decreases with angle, the absolute contribution of any
+uncomputed tail is at most the number of remaining roots times the
+first omitted modulus. The preceding modulus also suffices.
+The MPFR program also drops whole sections together. For $x_j<1$ the ratio of
+successive values of $\binom nq x_j^{q/(k-q)}$ decreases in $q$. Once it is below
+one, all sections from $q$ on contribute at most
+$(k-q)\binom nq R^q/(B_jG^{n/2})$. Here $G=\sin^2(\pi/d)$, or
+$G=|1-Re^{\ii\pi/d}|^2$ if $R\le\cos(\pi/d)$, bounds $|1-v|^2$ below at all their
+roots. For $x_j>1$ use $R^{-1}$ and the exponent $n-q$ in place of $R$ and $q$.
+
+Enclose all operations with outward rounding, enlarging the interval
+by any tail bound. Increase the precision if needed. Accept a pair only
+if every lower endpoint is positive. The recorded results for the
+range of the lemma are as follows. The last column rounds down lower
+bounds for $\min_j m_j$ from the MPFR tables.
+\begin{center}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+$k$ & $n$ & Pairs & Interior signs & Lower bound\\
+\midrule
+$3$--$5$ & $[2k,22k)$ & $240$ & $8\,700$ & $.0528$\\
+$6$--$64$ & $[2k,22k)$ & $41\,300$ & $20\,875\,380$ & $1.49\cdot10^{-17}$\\
+$65$--$128$ & $[2k,13k)$ & $67\,936$ & $50\,325\,792$ & $1.31\cdot10^{-34}$\\
+$65$--$128$ & $[13k,22k)$ & $55\,584$ & $96\,223\,968$ & $.000128$\\
+\midrule
+\multicolumn{2}{@{}l}{Total} & $165\,060$ & $167\,433\,840$ &\\
+\bottomrule
+\end{tabular}
+\end{center}
+The counts are $\sum_{k=3}^{128}20k$ and
+$\sum_{k=3}^{128}\sum_{n=2k}^{22k-1}(D-1)$.
+The smallest recorded lower endpoint occurs at $(k,n,j)=(128,256,127)$,
+the example of \S\ref{sec:cancel}. The two implementations,
+\cert{gates/ball.py} (Arb) and \cert{verifier/engine2} (MPFR), both
+certify all required pairs. Both use \eqref{eq:F}.
+\end{proof}
+
+\topic{How to read an interval calculation}
+In \S\S\ref{sec:counting}, \ref{sec:sections} and \ref{sec:compact}
+the input is a closed box. Each operation encloses the image of its
+input intervals. A stated strict comparison must hold for the whole
+enclosure. If subdivision is needed, the closed children cover the
+parent. A sign that remains undecided cannot certify a box. The analytic
+inequalities establish that these comparisons suffice at every grid
+node in the box.
+
+\clearpage
+\section*{Guide to the accompanying files}\label{sec:files}
+\markboth{Guide to the accompanying files}{}
+\addcontentsline{toc}{section}{Guide to the accompanying files}
+\noindent
+This proof follows the
+\href{https://github.com/goodcarp/hypersimplex-real-rootedness}{hypersimplex release archive}, version 1.0.0.
+The letters are the parts of an earlier draft, still cited in the program
+comments. The middle column links to the corresponding arguments here. The short verifier
+names refer to subdirectories of \cert{computation/verifier/certs/}.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Label & This proof & Verification material\\
+\midrule
+A & \S\ref{sec:grid}\quad Grid and degree & \cert{FormulaFAll}, \cert{GridSign}, \cert{Degree.lean}\\
+C--E, K & \S\ref{sec:elementary}\quad Elementary bounds & \cert{HypersimplexCounting.lean}\\
+C--E & \S\ref{sec:counting}\quad Tilted counts & \cert{count-a}, \cert{count-b}, \cert{endpoint}\\
+F, G, K & \S\ref{sec:sections}\quad Root sums & \cert{sparse}, \cert{zones}, \cert{lowrank}\\
+B & \S\ref{sec:pole}\quad Integral identity & \cert{MIdentity.lean}\\
+H & \S\ref{sec:density}\quad Density comparison & \cert{density} for the wider estimate\\
+I, J & \S\ref{sec:compact}\quad Bounded ratios & \cert{contour}\\
+L, Z & \S\S\ref{sec:assembly}, \ref{sec:checks}\quad Cover and finite signs & \cert{join}, \cert{computation/check\_rows.py}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{What changed}
+Section~\ref{sec:elementary} uses the common rational comparison proved in
+the Lean counting module. Section~\ref{sec:density} proves the narrower
+density estimate directly. The archive's two density calculations
+establish constants for the older, wider argument.
+The accompanying \cert{check\_reading.py} checks the rational
+products of \S\ref{sec:elementary} and the scalar inequalities of
+\S\ref{sec:density}. The archived source \cert{PROOF-6.md} predates
+completion of the last $9\,801$ pairs. Both final sign tables include them.
+To reproduce the MPFR summary on page~\pageref{sec:checks}, run
+\mbox{\cert{python3 check\_reading.py -{}-archive REPO}} with the path to the archive in place of \cert{REPO}.
+
+\topic{Three places to check first}
+The phase identity in \eqref{eq:sec-signed} is used only at grid
+nodes. The local error \eqref{eq:localerror} keeps the factor $Z_h$ exact. In \eqref{eq:compact-tail} the degree cutoff leaves
+two powers of decay at infinity.
+
+\topic{Verification}
+From the archive root, \cert{./verify.sh} checks hashes, examples and
+both stored tables. The command \cert{./verify.sh signs 100} recomputes
+a sample and \cert{./verify.sh certificates} reruns the Rust interval
+programs. The 28 original interval calculations and the final coverage
+check can also be replayed by the Arb driver \cert{replay\_driver6.py}
+in \cert{computation/arb/work/}. Its records give
+the subdivision counts used here. The two implementations may subdivide
+differently. See \cert{REPRODUCE.md} for full regeneration of the signs.
+
+\topic{Formal scope}
+The Lean theorem \cert{capstone\_intervals\_after\_counting}
+derives the full interval conclusion from 20 supplied facts. Two of the
+original 22, \cert{lowCounting} and \cert{count65}, are proved in Lean.
+For example, the contour hypothesis asks for some admissible line with
+$M>0$ at each specified node. Lean proves the equivalence with the sign,
+checks coverage and deduces the zero locations. The other estimates and
+the sign computations remain mathematical inputs to that deduction.
+
+\topic{Context}
+The rank-two test goes back to
+\href{https://mathoverflow.net/a/395218}{Petrov}.
+For the general grid see
+\href{https://hal.science/hal-05747878v1}{Adiprasito and Zhang, \S3.4},
+and \href{https://doi.org/10.5281/zenodo.24647839}{Eriksson, Theorem 2.3}.
+Theorem~\ref{main} addresses the unit-cube case of the real-rootedness
+question of \href{https://doi.org/10.4153/S0008414X24000233}{Ferroni and McGinnis, Conjecture 5.12}.
+The short paper \emph{The zeros of hypersimplex $h^*$-polynomials} gives the history, two consequences and further references.
+
+\par\medskip\noindent\textbf{AI USE:}\enspace
+The authors disclose extensive use of unreleased agentic software, \mbox{TORMENT NEXUS} (courtesy ``Hell Labs''), with special thanks to OpenAI, Anthropic, and DeepMind for the use of their latest public models in the production of this research.
+
+\vfill
+\noindent\rule{2.5em}{.4pt}\par
+\noindent{\small Copyright 2026 Alexander Carpenter.
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0}.\par}
+\end{document}

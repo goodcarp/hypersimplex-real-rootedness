@@ -1,0 +1,1 @@
+signed boxes 6 7 129 215 reverse only True leaves 183 minimum [0.008349351580 +/- 5.30e-14]

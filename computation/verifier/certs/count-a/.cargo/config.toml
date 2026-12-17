@@ -1,0 +1,7 @@
+# Keep this crate within 6 threads: at most 6 build jobs, and at most 4 test
+# functions at a time (a test that runs a cover uses 1 or 2 worker threads).
+[build]
+jobs = 6
+
+[env]
+RUST_TEST_THREADS = { value = "4", force = false }

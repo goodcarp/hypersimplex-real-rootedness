@@ -1,0 +1,4 @@
+short route: 25 verified input transcripts; both orientations at every rank 129..19801 and the unbounded seams
+low rank: 62 rank certificates, c>=22; rank two exact, exception (n,k)=(4,2)
+machine files: 868 including one exception; 128485 including 455 overlap; 67936; 55584
+prospective strip: 55584 total, 0 missing; every other required pair present

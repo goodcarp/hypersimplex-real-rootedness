@@ -1,0 +1,652 @@
+% Compile with Tectonic or XeLaTeX (two passes). No external graphics or bibliography.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{microtype,booktabs,graphicx,array,xcolor,tikz}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\def\SignDOI{10.5281/zenodo.25316816}
+\def\LawsDOI{10.5281/zenodo.25317628}
+\newcommand{\deposit}[1]{\ifx#1\empty\else\space\href{https://doi.org/#1}{doi:\texttt{#1}}.\fi}
+\definecolor{sea}{HTML}{067769}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{soft}{HTML}{355164}
+\newcommand{\RR}{\mathbb R}\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\E}{\mathbb E}\DeclareMathOperator{\Var}{Var}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\where}[1]{\par\vfill\noindent\rule{2em}{.45pt}\par\nobreak\vspace{2pt}\noindent{\small #1\par}}
+\newcommand{\ch}[1]{\clearpage\section{#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\zen}[1]{\href{https://doi.org/10.5281/zenodo.#1}{Zenodo #1}}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Hyp}{\Delta_{k,n}}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parskip}{1.4pt}
+\raggedbottom
+\hypersetup{pdftitle={The zeros of hypersimplex h*-polynomials},pdfauthor={Alexander Carpenter}}
+\makeatletter
+% a note at the foot of page one, without a number
+\newcommand{\frontnote}[1]{\begingroup\def\@makefntext##1{\noindent##1}\gdef\@thefnmark{}\@footnotetext{#1}\endgroup}
+\makeatother
+\begin{document}
+\begin{center}
+{\small\scshape Research announcement\quad$\cdot$\quad Preprint\quad$\cdot$\quad\normalfont\small\href{https://doi.org/10.5281/zenodo.25316816}{doi:10.5281/zenodo.25316816}}\\[10pt]
+{\LARGE The zeros of hypersimplex $h^*$-polynomials}\\[9pt]
+{\large Alexander Carpenter}\\[4pt]
+\frontnote{\textsc{2020 Mathematics Subject Classification.}\enspace Primary 52B20; Secondary 05A15, 26C10, 65G30, 68V20.\\
+\textsc{Key words.}\enspace Ehrhart theory, hypersimplex, $h^*$-polynomial, real-rootedness, Lean, interval arithmetic.}%
+17 December 2026
+\end{center}
+\begin{abstract}
+\noindent We announce a computer-assisted proof that every hypersimplex has a real-rooted Ehrhart $h^*$-polynomial. Except for the double zero of the octahedron, each zero has an interval of its own, with endpoints given by a sine ratio. A root-of-unity filter suggests the intervals, though its first correction can overwhelm the principal pair. We show how to retain the cancellations. As the reduced rank grows, the logarithms of the zero magnitudes approach a Cauchy law. For reduced rank at least two, the standardized coefficient distribution approaches a normal law as the dimension grows.
+\end{abstract}
+\noindent
+Slice the unit cube where the coordinates sum to $k$. For integers $0<k<n$ put
+\[
+ \Delta_{k,n}=\{u\in[0,1]^n:\textstyle\sum_i u_i=k\},\qquad
+ \sum_{d\ge0}|d\Delta_{k,n}\cap\ZZ^n|\,z^d=\frac{H_{k,n}(z)}{(1-z)^n}.
+\]
+Here $H_{k,n}=h^*(\Delta_{k,n},z)$. For $k=0$ or $k=n$ the slice is a point, with series $1/(1-z)$ and numerator $1$. Complementing coordinates exchanges $k$ and $n-k$. From now on $k$ denotes the smaller of the two, the \emph{reduced rank}.
+For $k\ge2$ put $c=n/k$, $D=n-\lceil c\rceil$, and set
+\begin{equation}\label{grid}
+ x_0=0,\qquad
+ x_j=\left(\frac{\sin(\pi j/n)}{\sin(\pi j/n+\pi/k)}\right)^k
+ \quad(1\le j<D),\qquad x_D=+\infty .
+\end{equation}
+\begin{thm}[One zero per interval]\label{main}
+For $2\le k\le n/2$, except at $(k,n)=(2,4)$, the zeros of $H_{k,n}$ are simple and can be written $-\rho_1,\ldots,-\rho_D$ with
+\[
+                 x_{j-1}<\rho_j<x_j\qquad (1\le j\le D).
+\]
+The octahedron has $H_{2,4}(z)=(1+z)^2$. At rank one the slice is a unimodular simplex and $H=1$.
+\end{thm}
+\noindent
+For instance, $H_{3,6}(z)=1+14z+36z^2+14z^3+z^4$. The three tests
+$H_{3,6}(-1/8)=-879/4096$, $H_{3,6}(-1)=10$ and $H_{3,6}(-8)=-879$
+already account for all four zeros.
+\begin{center}\vspace{-3pt}
+\begin{tikzpicture}[x=2.12cm,y=1cm]
+\draw[<->,soft](-3.12,0)--(3.12,0);
+\foreach \x/\t in {-2.07944/{1/8},0/{1},2.07944/{8}}{
+\draw[ink] (\x,-.095)--(\x,.095) node[above=1pt]{$\t$};}
+\foreach \x in {-2.377713,-1.017188,1.017188,2.377713}{\fill[sea](\x,0) circle (2.6pt);}
+\node[below=4pt,soft,font=\small] at (0,0){Zero magnitudes of $H_{3,6}$ on a logarithmic scale. The ticks mark the tests.};
+\end{tikzpicture}
+\end{center}
+\noindent
+The middle test conceals the difficulty. Each term of the inclusion--exclusion formula in \S\ref{angles} selects a number of coordinate bounds. Grouping by that number gives
+\[
+                  H_{3,6}(-1)=43-48+15=10.
+\]
+The first correction reverses the sign. The last term restores it. How much must one add up before it is safe to estimate the rest?
+
+\ch{The question and the claim}\label{context}
+A hypersimplex is the base polytope of a uniform matroid. De Loera, Haws and K\"oppe \cite[Conj.~2(A)]{DHK} conjectured that the $h^*$-vector of every matroid base polytope is unimodal. The hypersimplex case is singled out in Braun's survey \cite[\S3.5]{Braun}. Ferroni \cite[Conj.~1.3]{Fer} proposed real-rootedness for matroids. Fu's counterexamples \cite{Fu} show that the distinction between uniform and general matroids matters even in rank two.
+
+For hypersimplices, Theorem~\ref{main} gives both assertions. Write
+$H(z)=H_{k,n}(z)=\sum_{i=0}^D h_i z^i=\prod_i(1+z/\rho_i)$, repeating the root in the exceptional case. All coefficients are positive. By Newton's inequalities,
+\[
+ \left(\frac{h_i}{\binom Di}\right)^2
+ \ge \frac{h_{i-1}}{\binom D{i-1}}\frac{h_{i+1}}{\binom D{i+1}}
+ \qquad(0<i<D).
+\]
+Equality requires all the $\rho_i$ to coincide. Thus the coefficients are ultra log-concave of order $D$, strictly so except for the octahedron. Even there the ordinary log-concavity is strict.
+
+\topic{Where the quantifiers change}
+Ferroni \cite[p.~256]{Fer} reports a computation through $n=200$. In rank two Petrov \cite{Pet} proved real-rootedness for hypersimplices, and Ferroni, Jochemko and Schr\"oter \cite[Thm.~1.3]{FJS} for sparse paving matroids. Adiprasito and Zhang \cite[Thms.~1.1 and 3.1]{AZ} treated rank three for all sizes and each fixed rank for sufficiently large size. The latter conclusion alone leaves open even the sequence $\Delta_{k,2k}$. Carptopus \cite{Car} studies eventual results for paving matroids, including a partial count of zeros when the rank grows.
+
+Eriksson \cite{Eri} treats sparse paving matroids in ranks three through five. Recent reports include Alexandersson's results for arbitrary bounds at levels three through six \cite{Alex} and a formalization for equal bounds through eighteen coordinates \cite{Kter}. Our argument uses its own small cases.
+
+For slices of a box, our claim concerns precisely the real-rootedness assertion of Ferroni and McGinnis \cite[Conj.~5.12]{FM} with every bound equal to one. Changing the bounds gives a different problem.
+
+\topic{What is proved here}
+We derive the identities, assemble the estimates and prove the distributional consequences. The long inequalities and interval computations enter as explicitly stated inputs from the accompanying proof \cite{proof}. The companion note \cite{Laws} proves the two limit laws without invoking Theorem~\ref{main}.
+
+The proof uses three ways to keep the cancellations. Near the ends of the grid we sum all corrections belonging to a single lattice count. At the other nodes the method depends on $k$ and $n/k$. When $k$ is large compared with $n/k$ we move the whole inclusion--exclusion sum under one integral. In between we sum a binomial expansion with its signs intact. The key to making these arguments meet is that all three test the same points.
+\where{The rank-two prototype is Petrov's argument \cite{Pet}. See also \cite{FJS}. For the general angle see \cite[\S3.4, eq.~(3.16)]{AZ} and \cite[Thm.~2.3]{Eri}. The contribution claimed here is strict alternation on the entire grid, uniformly in both parameters, apart from $(2,4)$.}
+
+\ch{Where the intervals come from}\label{angles}
+Put $m=\lceil c\rceil$. An interior lattice point of $d\Delta_{k,n}$ has coordinates between $1$ and $d-1$ and sum $kd$. The first possible dilation is $m$. At $m=2$ take all ones, and for $m\ge3$ raise $km-n$ of the ones to twos. By Ehrhart reciprocity the interior series has numerator $z^nH(1/z)$ over $(1-z)^n$. Thus $\deg H=D$, the leading coefficient is positive and $H(0)=1$.
+
+Write $E(d)=|d\Delta_{k,n}\cap\ZZ^n|$. Counting bounded compositions gives
+\[
+ E(d)=[v^{kd}](1+v+\cdots+v^d)^n
+ =\sum_{q=0}^{k-1}(-1)^q\binom nq\binom{(k-q)d+n-1-q}{n-1}.
+\]
+For $x>0$ let $S(x)=H(-x)/(1+x)^n$. The same formula gives
+\begin{equation}\label{section}
+ S(x)=\sum_{q=0}^{k-1}\frac{(-1)^q}{k-q}\binom nq
+             \sum_{v^{k-q}=-x}\frac{v^q}{(1-v)^n}.
+\end{equation}
+Average $v^q(1-v)^{-n}$ over the indicated roots. For $x<1$ precisely the powers divisible by $k-q$ survive, giving the $q$th section of the count series. The resulting symmetric rational function of the roots is rational in $x$. Continuation gives \eqref{section} for all $x>0$.
+
+Set $\theta=\pi j/n$, $\beta=\pi/k$ and $r_j=x_j^{1/k}$. Since $1\le j<D\le n-n/k$, we have $0<\theta<\theta+\beta<\pi$. So both sines in \eqref{grid} are positive. The two roots closest to $1$ in the zeroth section are $r_j\ee^{\pm\ii\beta}$. The identity
+\[
+ 1-r_j\ee^{-\ii\beta}
+       =\frac{\sin\beta}{\sin(\theta+\beta)}\ee^{\ii\theta}
+\]
+makes both terms real with sign $(-1)^j$ after taking the inverse $n$th power. The ratio defining $r_j$ has derivative $\sin\beta/\sin^2(\theta+\beta)>0$ in $\theta$. Thus all we need is
+\begin{equation}\label{G}
+                      (-1)^j S(x_j)>0 \qquad (1\le j<D).
+\end{equation}
+The signs at $0$ and $+\infty$ complete the alternation of $H(-x)$. One zero in each of $D$ disjoint intervals exhausts the degree.
+
+\topic{The octahedron}
+For $k=2$, $r_j=\tan\theta$. The pair gives $(-1)^j\cos^n\theta$. For $q=1$ we have $v=-x_j=-\tan^2\theta$, so the two minus signs give $+n\tan^2\theta\cos^{2n}\theta$. This correction opposes the pair only for odd $j$. Relative to the pair its magnitude is
+\[
+ ny(1-y)^{(n-2)/2}\le 2(1-2/n)^{(n-2)/2},\qquad y=\sin^2\theta.
+\]
+The maximum occurs at $2/n$. Writing $b=(n-2)/2$ makes the bound $2/(1+1/b)^b$, strictly decreasing from $1$ at $n=4$. In that case $(E(0),E(1),E(2))=(1,6,19)$ gives $(1+z)^2$.
+\where{For \eqref{section} see also \cite[(2.2)]{AZ} and \cite[Thm.~2.3(a)]{Eri}. The estimate for $k=2$ is Petrov's \cite{Pet}. Full derivations appear in \cite[\S1]{proof}. The proof below assumes $k\ge3$.}
+
+\ch{When the first correction wins}\label{ends}
+Set $x=1$ in \eqref{section} for $\Delta_{3,6}$. The cube roots of $-1$ contribute two unit terms and $1/64$. Each square root contributes $1/8$. Thus
+\[
+ H_{3,6}(-1)=\frac{64}{3}(2+1/64)-\frac{64\cdot6}{2}(1/8+1/8)+15=10.
+\]
+The obstruction grows without bound. Take $n=2k$, $j=k-1$, so that $x_j=1$. Divide the nearest pair in section $q=1$ by the nearest pair in section $q=0$. Substituting $1-\ee^{-\ii b}=2\ii\ee^{-\ii b/2}\sin(b/2)$ gives
+\begin{equation}\label{obstruction}
+ -\frac{2k^2}{k-1}
+ \left(\frac{\sin(\pi/(2k))}{\sin(\pi/(2k-2))}\right)^{2k}
+                  \sim -2k\ee^{-2}.
+\end{equation}
+For $k=128$ this is about $-34.65$. In the same units the \emph{entire} answer is positive, approximately $1.318\cdot10^{-34}$. Bounding all other terms in absolute value cannot prove this sign.
+
+\topic{First sum within a count}
+Near $x=0$ go back to the alternating series $\sum_i E(i)(-x)^i$. Near infinity use the reciprocal $H^\vee(z)=z^DH(1/z)$ at $-1/x$. Reciprocity identifies its counts with the interior counts at dilations $m+i$. Put $\delta=m-c$. In the table, $l$ is the index of the term to keep and $v_l=u$.
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+ & condition & $l$ & $v_i$ & $B$ & $X$\\ \midrule
+Forward & $2j+c\le n$ & $j$ & $i$ & $1$ & $x_j$\\
+Reverse & $2j+c> n$ & $D-j$ & $i+\delta$ & $c-1$ & $1/x_j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The corresponding count is $C(v)=[z^{kv}](1+\cdots+z^{v+B-1})^n$.
+On reversal, subtract one from each interior coordinate. This leaves target $k(m+i)-n=k(i+\delta)$, which explains why the fractional shift survives even at $i=0$. For $X<1$ a sufficient condition is
+\begin{equation}\label{count}
+          \sum_{i\ge0,\ i-l\ \mathrm{odd}} C(v_i)X^{i-l}<C(u).
+\end{equation}
+Multiply the active series by $(-1)^l X^{-l}$. The $i=l$ term gives $C(u)$, and all terms of the same parity help it. In reverse, $H^\vee(-X)=(-1)^D X^D H(-x_j)$ and $D+l\equiv j\pmod{2}$. We take a tie $X=1$ on the forward side and use the interior estimates.
+
+\topic{A common scale}
+Write $a=-\log x_j$, $t=a/\sqrt n$, $w=|a|/k$ and $\lambda=n/[u(u+c)]$. In reverse, $u=n-c-j$, so the angles $\pi u/n$ and $\pi(u+c)/n$ are $\pi-(\theta+\beta)$ and $\pi-\theta$, both in $(0,\pi)$. In either direction, decreasing $\sin s/s$ on that interval gives
+$\ee^w=\sin(\pi(u+c)/n)/\sin(\pi u/n)\le1+c/u$. Hence
+\begin{equation}\label{scale}
+ t^2=\frac{k^2}{n}w^2\le\frac{k^2}{n}\,4\sinh^2(w/2)
+                   \le\frac{k^2c^2}{nu(u+c)}=\lambda .
+\end{equation}
+So the nodes left after counting lie in a bounded range of $t$.
+\where{See \cite[\S\S1.1--1.2]{proof}. The numerical example can be checked from integer counts with \texttt{computation/\allowbreak examples/\allowbreak central.py} in the repository.}
+
+\ch{Why one count can suffice}\label{two}
+\topic{Exponential tilting}
+Choose a distribution so that the sum of the coordinates has the desired mean. Put $L=v+B$ for a physical index $v>0$, let $Y$ take the values $0,\ldots,L-1$ with probabilities proportional to $\ee^{-\theta i}$, and choose $\theta\ge0$ so that $\E Y=v/c$. This is possible since $(L-1)/2\ge v/c$ and the derivative of the mean in $\theta$ is $-\Var Y$. For independent copies,
+\begin{equation}\label{tilt}
+ C(v)=\ee^{n\phi(v)}\Pr\{Y_1+\cdots+Y_n=kv\},\qquad
+ \phi(v)=\log\frac{1-\ee^{-\theta L}}{1-\ee^{-\theta}}+\frac{\theta v}{c}.
+\end{equation}
+All tuples in the event are equiprobable. Take the limit at zero tilt and use $C(0)=1$ separately. At a counting index $L$ is integral in both directions, equal to $i+1$ or $i+m-1$.
+
+There is a reason for the particular scale in \eqref{scale}. Extend the expression for $\phi$ by minimizing over $\theta$ for real $v>0$. For $c>2$ write
+$\mu=(\ee^\theta-1)^{-1}$, $h=(\ee^{L\theta}-1)^{-1}$, $G=\mu(1+\mu)$, $U=h(1+h)$, $V=G-L^2U$ and $b=1/c+h$. The stationary equation is $\mu-Lh=v/c$. Differentiating it and using $\phi'=\theta b$ gives
+\[
+ -\phi''=\frac{(b-\theta LU)^2}{V}+\theta^2 U
+          =\frac{b^2}{G}+\frac{UG}{V}\left(\theta-\frac{Lb}{G}\right)^2 .
+\]
+Here $V>0$ by $\sinh(L\theta/2)>L\sinh(\theta/2)$. The extension allows nonintegral $L$. For real $L\ge2$ and $x\ge0$ the second derivative is at least $L(L-1)$, so
+\[
+ (1+x)^L\ge1+Lx+\tfrac12 L(L-1)x^2 .
+\]
+Set $x=(c-2)/v$ and $\theta_0=\log(1+x)$. Since $L-1\ge v$, the bound gives $Lh(\theta_0)\le 2v/[c(c-2)]$. Thus $\mu(\theta_0)-Lh(\theta_0)\ge v/c$, so $\theta\ge\theta_0$. Since $b\ge1/c$ and $\mu\le v/(c-2)$, dropping the square gives
+\[
+            -n\phi''(v)\ge (1-2/c)^2\,\frac{n}{v(v+c)} \qquad(c>2,\ L\ge2).
+\]
+For $c=2$ one has $\phi=\log(v+1)$ exactly.
+
+\topic{Counting estimate}\label{countest}
+The detailed comparison in Lemma~3 of \cite{proof} gives \eqref{count} for $k\ge129$ if $l\le2$ or $\lambda\ge\lambda_0$, where
+\[
+ \lambda_0=
+ \begin{cases}
+ 8&2\le c<4,\\
+ 5&4\le c<11/2,\\
+ 4&c\ge11/2 .
+ \end{cases}
+\]
+For $65\le k\le128$ and $c\ge22$ the corresponding cutoff is $12$, again including $l\le2$. The estimate for $k\ge129$ uses both the position of the maximum of $\phi(v_i)+i\log X/n$ and bounds on the point probabilities in \eqref{tilt}. Curvature alone would permit the largest term to have the wrong parity.
+
+For example, if the ratios to the central term at distances $h$ on either side are bounded by $Ar^h$ and $Bs^h$ with $0<r,s<1$, the opposing mass costs at most $Ar/(1-r^2)+Bs/(1-s^2)$. The point of a sharp estimate at the mean is to keep the prefactors small enough for this sum to be less than one.
+\where{The estimates on the location of the maximum are in \cite[\S\S4.3 and 4.5]{proof}. For the point masses and sums over odd displacements see \cite[\S\S4.4--4.5]{proof}, and for the cutoff $12$ see \cite[Lem.~2]{proof}.}
+
+\ch{Keeping the binomial signs}\label{sum}
+Away from the ends, the powers of $X$ need no longer force a single count to dominate. Return to the sections in \eqref{section}. For the reciprocal polynomial the same substitution $v\mapsto1/v$ gives
+\[
+ \frac{H^\vee(-X)}{(1+X)^n}=(-1)^{D+n}X^{-m}
+ \sum_{q<k}\frac{(-1)^q}{k-q}\binom nq
+               \sum_{v^{k-q}=-X}\frac{v^{n-q}}{(1-v)^n}.
+\]
+Here $q$ starts at zero. Factor the term at $q=0$ out of each retained angular frequency. With $\zeta=w+(2h+1)\pi\ii/k$ and $y=q/k$, the root at that frequency is $\exp(-\zeta/(1-y))$. Apart from the signed binomial coefficient, the ratio to the zeroth term is $\exp L(y)$, where
+\[
+ \begin{aligned}
+ J_s(z)&=\log\!\left(\frac{z}{1-\ee^{-z}}\right),\\
+ L(y)&=(n-1)\log(1-y)-B k\zeta\,\frac{y}{1-y}
+         +n\big[J_s(\zeta/(1-y))-J_s(\zeta)\big].
+ \end{aligned}
+\]
+Use the branch continued from $J_s(0)=0$. The value of $B$ is as in \S\ref{ends}, since $n-q=c(k-q)+(c-1)q$. The factor $\exp(-ck\zeta)$ on reversal cancels at fixed $h$.
+
+\topic{Sum the tangent exactly}
+Let $p=\exp(L'(0)/k)$ and put $f(q)=\exp L(q/k)/p^q$ for $0\le q\le\lfloor k/4\rfloor$, with $f(q)=0$ thereafter. For $\Delta f(q)=f(q+1)-f(q)$,
+\begin{equation}\label{newton}
+ \sum_{q=0}^n\binom nq(-p)^q f(q)
+ = (1-p)^n\sum_{r=0}^n\binom nr
+        \left(\frac{-p}{1-p}\right)^r\Delta^r f(0).
+\end{equation}
+Expand $f(q)=(1+\Delta)^q f(0)$ and exchange finite sums. The inner sum is the binomial theorem. In the range used, $|p|<1$. To see what this buys, take the untruncated model $f\equiv1$. The triangle inequality costs $(1+|p|)^n$, whereas the signed sum has modulus $|1-p|^n$. Even for small positive $p$ the quotient is exponential in $n$.
+
+The $r=0$ term on the right of \eqref{newton} retains the small complex number $(1-p)^n$ with its phase. Higher differences of the smooth part are controlled by integrating its derivatives over unit cubes. At orders crossing the cutoff the estimates use the finite sequence itself. The discarded sections and angular frequencies are charged separately. Only at a grid node do we identify the rotation of the principal pair with multiplication by $(-1)^j$ in the original orientation.
+
+\topic{Section estimates}
+Lemma~7 of \cite{proof} gives \eqref{G} on the four signed ranges of \S\ref{cover} when $\lambda\le4$. The two-sided estimates include $w=0$. The retained frequencies $\zeta=(2h+1)\pi\ii/k$ are then nonzero, and for $1\le\tau\le4$ the radial quotient $(1-\ee^{-\tau w})/(1-\ee^{-w})$ takes its continuous value $\tau$ \cite[(5.2)]{proof}. In the sparse range $k\ge65$, $c\ge22$, $n\ee^{-c}\le10^{-3}$, $\lambda\le12$, Lemma~6 of \cite{proof} bounds the total absolute contribution outside the principal pair by less than its magnitude.
+\where{For \eqref{newton} see \cite[(5.5)]{proof}. The high differences, two omitted tails and final signed comparison are treated in \cite[\S5.4]{proof}. The sparse estimate is in \cite[\S5.3]{proof}.}
+
+\ch{One integral for the whole sum}\label{contour}
+When $k$ is large compared with $n/k$ we need another way to keep the signs. We give the exact identity behind the longest part of the proof. Write $d=n-1$, $z_h=a+(2h+1)\pi\ii$ and set
+\[
+ K(s)=\prod_{i=0}^n(1+d_i s)^{-1},\quad d_i=(i-k)/n,\qquad
+ J(v)=\left(\tfrac12-\tfrac1c\right)v+\log\frac{v}{2\sinh(v/2)}.
+\]
+Take $J(0)=0$ and let $T$ be the Taylor polynomial of $\exp(nJ)$ through degree $n-2$.
+
+\begin{prop}\label{pole}
+For real $a$ and $-n/(n-k)<\sigma<c$,
+\begin{equation}\label{integral}
+ S(\ee^{-a})=-\frac{\ee^a d!}{2\pi}
+ \sum_{h\in\ZZ}\frac{1}{z_h^n}
+ \int_{\RR} K(\sigma+\ii y)\,
+ T\!\left(\frac{z_h(\sigma+\ii y)}n\right)\dd y .
+\end{equation}
+Both the integral and the sum converge absolutely.
+\end{prop}
+\begin{proof}
+Put $P(u)=E(u-1)$, $F(X)=\prod_{i=1}^{d}(X+i-k)$. Inclusion--exclusion becomes
+\[
+ P(u)=\frac1{d!}\sum_{q<k}(-1)^q\binom nq F((k-q)u).
+\]
+In particular $P(0)=0$. For $a>0$ periodize $\mathbf1_{u\ge0}u^b\ee^{-au+\pi\ii u}$ with period one. Since $b\ge1$, the periodization is continuous at zero, and its Fourier coefficients $b!/z_h^{b+1}$, up to reindexing, are absolutely summable. Evaluating at zero and shifting the count by one yields
+\[
+ S(\ee^{-a})=-\ee^a\sum_{h\in\ZZ}z_h^{-n}
+       \sum_{p=0}^{n-2}(d-p)!\,[u^{d-p}]P(u)\,z_h^p .
+\]
+The inner polynomial has a convenient residue representation. The residue at $v=0$ of $\ee^{(X-k)v}(1-\ee^{-v})^{-n}$ is $F(X)/d!$ by $w=\ee^v-1$. Expanding instead as $v^{-n}\ee^{Xv}\exp(nJ(v))$ gives
+\[
+ [v^p]T(v)=\frac{(d-p)!}{d!}[X^{d-p}]F(X).
+\]
+Close the line $\Re s=\sigma$ to the right. The contour runs clockwise, so we use
+\[
+ -\operatorname*{Res}_{s=n/(k-q)}K(s)=(-1)^q\binom nq\frac{(k-q)^d}{d!}
+ \qquad(0\le q<k).
+\] Multiplication by $(s/n)^p$ inserts $(k-q)^{-p}$. Comparing coefficients gives \eqref{integral}.
+
+There are $n$ nonconstant factors in the denominator. At degree $p$ both tails have exponent $n-p\ge2$. This justifies closure and interchange, and gives local uniform convergence for $|\Im a|<\pi$. Continuation proves the identity for every real $a$.
+\end{proof}
+\where{A nonzero term of degree $n-1$ would leave harmonic tails both on the line and in the sum. Its coefficient vanishes because $F(0)=0$. Compare \cite[Prop.~8]{proof}.}
+
+\ch{A density in place of a normal approximation}\label{saddle}
+The nearest conjugate pair in Proposition~\ref{pole}, equation~\eqref{integral}, recovers the angle that suggested the grid. At $a=-\log x_j$ we have
+\begin{equation}\label{phase}
+ \frac{\exp(nJ(z_0/k))}{z_0^n}
+       =\frac{\ee^{-z_0}}{k^n(1-\ee^{-z_0/k})^n},
+        \qquad\text{of sign }(-1)^{j+1}.
+\end{equation}
+The right side defines the exponential expression by continuation. The argument $z_0/k$ corresponds formally to $s=c$, exactly a pole of $K$. The density argument below chooses a line close to the pole, still inside the gap.
+
+Put $v=a\sigma/n$, $\xi_i=d_i/(1+d_i\sigma)$, $A=\sum_i\xi_i^2$ and $R_h=|z_h|$. Choose a real saddle in the gap by requiring
+\begin{equation}\label{saddleq}
+                  \sum_i\xi_i=aJ'(v).
+\end{equation}
+This cancels the linear phase of $K(s)\exp(nJ(as/n))$ at $s=\sigma$. Pairing conjugates in the integral formula~\eqref{integral} and dividing out positive factors shows that \eqref{G} is equivalent to $M>0$, where
+\begin{equation}\label{M}
+ M=\frac{(-1)^{j+1}\sqrt A}{2}\Re
+ \sum_{h\ge0}\left(\frac{R_0}{z_h}\right)^n
+ \int_{\RR}\frac{K(\sigma+\ii y)}{K(\sigma)}
+        \frac{T(z_h(\sigma+\ii y)/n)}{\exp(nJ(v))}\dd y .
+\end{equation}
+
+\topic{Keep the exact density}
+If a few slopes carry much of $A$, a Gaussian approximation needs justification. Instead observe that
+\[
+ \Phi(y)=\ee^{\ii y\sum_i\xi_i}\prod_i(1+\ii y\xi_i)^{-1}
+\]
+is the characteristic function of $\sum_i\xi_i(1-Y_i)$ for independent mean-one exponential variables. The $n\ge6$ nonzero slopes give $\Phi(y)=O(|y|^{-n})$ at infinity. Thus the density $p$ is continuous and Fourier inversion holds at zero. It is log-concave by convolution, with mean zero and variance $A$. Fourier inversion, Jensen's inequality for $\log p$, and the entropy bound at fixed variance yield
+\[
+ \log p(0)\ge\int p\log p\ge-\tfrac12\log(2\pi\ee A),\qquad
+ L=\frac{\sqrt A}2\int_{\RR}\Phi(y)\dd y=\pi\sqrt A\,p(0)
+           \ge\sqrt{\frac{\pi}{2\ee}}.
+\]
+The entropy bound follows by integrating $\log(g/p)\le g/p-1$ against $p$ for the centred Gaussian density $g$ of variance $A$.
+
+\topic{Density estimate}
+For $c\ge8$, $n\ge900c^2$ and $|t|\le2$, Lemma~9 of \cite{proof} gives a saddle with $c-\tfrac12<\sigma<c$ and $M>0.16$. Here $L$ multiplies the signed sum of the frequencies $R_h\le3\sqrt n$ after freezing $\exp(nJ)$ at $z_h\sigma/n$. The proof bounds the variation and returns to the polynomial $T$ outside the local range. The lower estimate before the last tails is bounded below by
+\[
+ \sqrt{\frac{\pi}{2\ee}}\left(\cos(0.81)\,\ee^{-0.00005\pi^2}-0.037\right)-0.30
+ >0.19 .
+\]
+The remaining costs total less than $0.001$.
+\where{For the comparison see \cite[(7.1)--(7.3)]{proof}. The far integral and the other tails follow there.}
+
+\ch{How a finite calculation reaches infinite rank}\label{boxes}
+Fix a band $c_0\le c\le c_1$, a rank floor $k_0$ and a range of $t$. In place of $k$ use $b=\sqrt{k_0/k}$. Then
+\[
+       0<b\le1,\qquad \frac1{\sqrt n}=\frac b{\sqrt{k_0c}}.
+\]
+A calculation on closed boxes in $(c,b,t)$, including $b=0$, can bound all ranks above $k_0$. The inequalities have to make sense right up to this face. It is the \emph{bounds} that extend to the face. A hypersimplex there is never required.
+
+For instance, to bracket the saddle let $f(x)=x/(1+\sigma x)$ and $\alpha=1/c$. Since $f$ increases, right and left sums give
+\[
+ \frac{f(-\alpha)}n\le
+ \frac1n\sum_{i=0}^n f(d_i)-\int_{-\alpha}^{1-\alpha} f(x)\dd x
+ \le\frac{f(1-\alpha)}n.
+\]
+The integral is $\sigma^{-1}-\sigma^{-2}\log[(1+(1-\alpha)\sigma)/(1-\alpha\sigma)]$, with value $1/2-\alpha$ at zero. This controls a sum with arbitrarily many terms. Bounding the residual of \eqref{saddleq} with opposite signs at the ends of a bracket gives a saddle inside. Uniqueness is unnecessary.
+
+\topic{Contour estimate}
+At the physical grid nodes in each row, Lemma~10 of \cite{proof} gives a saddle with $M$ greater than the last column. The displayed lower bounds refer to the original ball-arithmetic calculation. They are rounded down.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrcr@{}}
+\toprule
+Range of $c$ & $k_0$ & $t$ range & Accepted boxes & Lower bound\\ \midrule
+$[2,4]$       &129 & $[-2.83,2.83]$&47&0.00039966\\
+$[4,5.5]$     &129 & $[-2.24,2.24]$&205&0.00961380\\
+$[5.5,6]$     &129 & $[-2,2]$&255&0.00128380\\
+$[6,7]$       &129 & $[0,2]$&375&0.00094309\\
+$[6,6.5]$     &142 & $[-2,2]$&1,331&0.00033472\\
+$[6.5,7]$     &197 & $[-2,2]$&1,228&0.00015726\\
+$[7,7.5]$     &276 & $[-2,2]$&1,096&0.00008496\\
+$[7.5,8]$     &389 & $[-2,2]$&1,004&0.00004036\\
+$[8,9]$       &788 & $[-2,2]$&949&0.00006255\\
+$[9,10]$      &1,636 & $[-2,2]$&851&0.00010876\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the smallest margin, on $[7.5,8]$, round the gain down and the losses up. In the units of \eqref{M} the central contribution less the nearby and remaining integral bounds gives
+\[
+ 0.637553254-0.565988068-0.071524821=0.000040365 .
+\]
+The two further errors together cost less than $10^{-540}$, leaving $M>0.00004036$.
+\where{The cover is the table of \cite[Lem.~10]{proof}. See \cite[\S8.2]{proof} for the central lower sum, \cite[(8.4)]{proof} for the final tail and the end of \cite[\S8.5]{proof} for the subtraction and the subdivision.}
+
+\ch{Putting the ranges together}\label{cover}
+\begin{proof}[{Proof of Theorem~\ref{main} using the estimates of \cite{proof}}]
+By \S\ref{angles} it suffices to prove \eqref{G} for \mbox{$k\ge3$}. First remove the nodes covered by counting in \S\ref{two}. In this section lemma numbers are those of \cite{proof}.
+
+\begin{center}
+\begin{tikzpicture}[x=.535cm,y=.437cm,font=\footnotesize,ink]
+% Heights are logarithms of k/3. Integer strips meet at the next rank.
+\pgfmathsetmacro{\low}{ln(65/3)}
+\pgfmathsetmacro{\mid}{ln(129/3)}
+\pgfmathsetmacro{\six}{ln(197/3)}
+\pgfmathsetmacro{\seven}{ln(389/3)}
+\pgfmathsetmacro{\eight}{ln(1636/3)}
+\def\ceiling{10.85}
+\definecolor{count}{HTML}{D6E6F3}
+\definecolor{signed}{HTML}{F7DEA8}
+\definecolor{cont}{HTML}{B7DFD7}
+\definecolor{dense}{HTML}{D8CDEA}
+\definecolor{sparse}{HTML}{F1C9B9}
+\definecolor{few}{HTML}{E6EBCE}
+\fill[count] (2,0) rectangle (22,\mid);
+\fill[few] (22,0) rectangle (28,\low);
+\fill[sparse] (22,\low) rectangle (28,\ceiling);
+\fill[cont] (2,\mid) rectangle (10,\ceiling);
+\fill[signed] (6,\mid)--(6,\six)--(7,\six)--(7,\seven)--(8,\seven)--(8,\eight)--(10,\eight)--(10,\ceiling)--(22,\ceiling)--(22,\mid)--cycle;
+\fill[dense] plot[domain=10:28,samples=45](\x,{ln(300*\x)})--(28,\ceiling)--(10,\ceiling)--cycle;
+\begin{scope}[line width=.48pt,draw=ink!84]
+\draw (2,\mid)--(22,\mid) (22,0)--(22,{ln(6600)}) (22,\low)--(28,\low);
+\draw (6,\mid)--(6,\six)--(7,\six)--(7,\seven)--(8,\seven)--(8,\eight)--(10,\eight)--(10,\ceiling);
+\draw plot[domain=10:28,samples=45](\x,{ln(300*\x)});
+\draw (2,\ceiling)--(28,\ceiling)--(28,0);
+\draw[->] (2,0)--(28.7,0) node[right]{$c$};
+\draw[->] (2,0)--(2,11.42) node[above]{$k$};
+\end{scope}
+\foreach \x in {2,6,7,8,10,22}{\draw (\x,0)--++(0,-.16) node[below,inner sep=2pt]{$\x$};}
+\foreach \n in {3,65,129,389,1636,9000}{\draw (2,{ln(\n/3)})--++(-.12,0)node[left,inner sep=2pt]{$\n$};}
+\node at (12,1.88){\textbf{11}\quad Finite tables};
+\node at (25,1.54){\textbf{5}\enspace Low ranks};
+\node[align=center] at (5.7,8.17){\textbf{10}\\Contour};
+\node at (15.45,5.97){\textbf{7}\quad Signed sections};
+\node[align=center] at (25,5.95){\textbf{6}\\Sparse};
+\node at (19,9.78){\textbf{9}\quad Density};
+\node[rotate=6.9] at (14.3,7.61){$k=900c$};
+\draw[thin,ink] (5.2,5.09)--(6.5,{(\mid+\six)/2});
+\fill[ink] (6.5,{(\mid+\six)/2}) circle(1.2pt);
+\node[left,inner sep=1pt] at (5.2,5.09){$\ast$};
+\end{tikzpicture}
+\par\smallskip
+\begin{minipage}{.94\linewidth}\small
+One choice of estimate after counting (Lemmas 2 and 3). Each region shows the number of its lemma. The rank axis is logarithmic. At $\ast$ use Lemma~10 forward and Lemma~7 in reverse. The ranges continue upwards and to the right.
+\end{minipage}
+\end{center}
+
+\topic{Ranks through 128}
+For $3\le k\le128$ and $2k\le n<22k$, the tables of Lemma~11 cover all $D-1$ interior nodes of each of $20\sum_{k=3}^{128}k=165\,060$ pairs. For $c\ge22$ and $3\le k\le64$, Lemma~5 uses \eqref{count} at the first $J_k$ forward indices and absolute section estimates elsewhere. Here $J_k=0,1,2$ for ranks $3$--$4$, $5$--$9$, $10$--$64$, respectively. For $65\le k\le128$ and $c\ge22$, the remaining nodes have $\lambda<12$ and $n\ee^{-c}\le128\cdot22\ee^{-22}<10^{-3}$. Lemma~6 applies.
+
+\topic{Ranks from 129}
+By \eqref{scale} the remaining nodes have $|t|<\sqrt{\lambda_0}$, hence $|t|<2.83$, $2.24$ or $2$ on the respective bands. The first three contour rows settle $2\le c\le6$. For $6\le c\le22$, all signed ranges below start at $k=129$.
+\begin{center}
+\small
+\begin{tabular}{@{}llrl@{}}
+\toprule
+$c$ & Side & Signed sections through & Other estimate from\\ \midrule
+$[6,7]$ & forward & --- & contour at $129$\\
+$[6,7]$ & reverse & $215$ & contour at $197$\\
+$[7,8]$ & both & $500$ & contour at $389$\\
+$[8,10]$ & both & $2\,800$ & contour at $1\,636$\\
+$[10,22]$ & both & $19\,800$ & density at $19\,800$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column uses the largest threshold in each row. For example the two floors on $[7,8]$ are $276$ and $389$, both below $500$. On $[6,7]$ a tie $t=0$ belongs to the forward contour. The two-sided rows of Lemma~7 also include ties.
+
+For $c\ge10$ use density whenever $k\ge900c$, equivalently $n\ge900c^2$. Below that line Lemma~7 suffices up to $c=22$, since $900c\le19\,800$ there. For $c\ge22$ below the line,
+$n\ee^{-c}<900c^2\ee^{-c}<10^{-3}$, since $c^2\ee^{-c}$ decreases for $c>2$. Lemma~6 gives the last sign.
+\end{proof}
+\where{The same cover is in \cite[\S2]{proof}. For an integer check of these overlaps see \texttt{computation/\allowbreak verifier/\allowbreak certs/\allowbreak join}.}
+
+\ch{The zeros on a logarithmic scale}\label{limits}
+The intervals contain more information than real-rootedness. They turn the problem of counting zeros into one of measuring an angle. For $x>0$ set
+\[
+ q_k(x)=-\frac1\pi\arg(1-x^{1/k}\ee^{\pi\ii/k}),\quad
+ N(x)=\#\{i:\rho_i\le x\},\quad L_k=1-1/k.
+\]
+Count zeros with multiplicity and take the principal argument. Then $q_k$ increases from $0$ to $L_k$. By \S\ref{angles},
+$q_k(x_j)=j/n$ for $1\le j<D$ and $nL_k=D+\delta$, $0\le\delta<1$.
+
+\begin{cor}\label{dist}
+For all $2\le k\le n/2$,
+\begin{equation}\label{discrepancy}
+             \sup_{x>0}|N(x)-nq_k(x)|\le 1+\delta<2 .
+\end{equation}
+Consequently the empirical distribution of the magnitudes tends to $q_k/L_k$ for fixed $k$ as $n\to\infty$. If $k\to\infty$, the logarithms of the magnitudes converge in distribution to the centred Cauchy law of scale $\pi$. More precisely,
+\[
+ \sup_{y\in\RR}\left|\frac{N(\ee^y)}D-
+      \left(\frac12+\frac1\pi\arctan\frac y\pi\right)\right|
+       \le\frac{\lceil n/k\rceil+1}{n}.
+\]
+\end{cor}
+\begin{proof}
+In the coordinate $nq_k$, each of the first $D-1$ intervals has length one. The last has length $1+\delta$. There is one jump in each. Thus $-(1+\delta)\le N(x)-nq_k(x)\le1$, which proves \eqref{discrepancy}. For $(k,n)=(2,4)$ the discrepancy decreases from $0$ to $-1$ as $x$ approaches $1$ from below, jumps to $N(1)-4q_2(1)=1$, then decreases to $0$.
+\begin{center}
+\begin{tikzpicture}[x=1.23cm,y=1cm]
+\draw[soft] (0,0)--(10.4,0);
+\foreach \x in {0,...,9}{\draw[ink] (\x,-.09)--(\x,.09) node[below=5pt,font=\scriptsize]{$\x$};}
+\draw[ink](10.4,-.09)--(10.4,.09)node[below=5pt,font=\scriptsize]{$10.4$};
+\foreach \x in {.728175,1.500725,2.442656,3.403092,4.376743,5.355690,6.338712,7.324614,8.329325,9.380305}
+{\fill[sea](\x,0) circle (2.35pt);}
+\node[soft,font=\small] at (5.2,.45){The ten zeros of $H_{5,13}$ in the coordinate $13q_5$.};
+\end{tikzpicture}
+\end{center}
+For the Cauchy law let $F$ be the displayed distribution function. Given \emph{any} $x>0$, write $u=q_k(x)$. The same triangle as in \S\ref{angles} gives $x^{1/k}=\sin(\pi u)/\sin(\pi(u+1/k))$. The mean value theorem gives
+\[
+ \log x=k\big[\log\sin(\pi u)-\log\sin(\pi(u+1/k))\big]
+       =-\pi\cot(\pi s),\qquad u<s<u+1/k .
+\]
+Thus $F(\log x)=s$. Put $r=N(x)$. Combining
+\[
+ -(1+\delta)\le r-nu\le1,\qquad
+ 0\le r/D-r/n\le m/n,\qquad 0<n(s-u)<c
+\]
+gives $-(1+\delta+c)/n\le r/D-s\le(1+m)/n$. Since $\delta+c=m$, the bounds agree in magnitude. The error is at most $1/k+2/n$, so the limit holds however fast $n/k$ grows.
+\end{proof}
+\where{For fixed rank the limit already follows from the bulk signs in \cite[\S3.4]{AZ} and the rank-two argument in \cite{Pet,FJS}. For the Eulerian log-Cauchy law of Sobolev and Sirazhdinov see Melotti \cite{Mel}.}
+
+\ch{The coefficients count turns around a circle}\label{wind}
+Place the blocks of an ordered partition of $[n]$ clockwise on a circle of circumference $k$, up to rotation. The gap after a block $B$ is an integer in $[1,|B|-1]$, and the gaps sum to $k$. Travel from the block of $1$ to that of $2$, then to that of $3$, and so on, returning finally to $1$. Always travel clockwise, taking distance zero within a block. The total distance divided by $k$ is the winding number $W$. For a uniformly chosen such decorated partition, Kim's theorem \cite{Kim}, conjectured by Early \cite{Early}, gives $\E z^W=H(z)/H(1)$.
+
+\begin{cor}\label{normal}
+Uniformly for $2\le k\le n/2$,
+\[
+ \left|\E W-\frac n2(1-1/k)\right|<2,\qquad
+ \left|\Var W-\frac n{12}(1-1/k^2)\right|<1 .
+\]
+As $n\to\infty$, $(W-\E W)/\sqrt{\Var W}$ converges in law to a standard normal, for any choice of the reduced rank in this range.
+\end{cor}
+\begin{proof}
+The factorization
+\[
+       \E z^W=\prod_{i=1}^D\frac{\rho_i+z}{1+\rho_i}
+\]
+identifies $W$ in law with a sum of independent Bernoulli variables of parameters $1/(1+\rho_i)$. To evaluate the mean and variance, the function behind the sine grid is especially convenient. On the slit plane $\mathbb C\setminus(-\infty,0]$ take the principal root and put
+\[
+      Q(z)=\frac{1-z}{1-z^{1/k}}=\sum_{r=0}^{k-1}z^{r/k},
+      \qquad
+      \frac{Q'(z)}{Q(z)}=\int_0^\infty\frac{\dd q_k(x)}{z+x}.
+\]
+For the second identity apply Cauchy's formula to $Q'/Q$ around the slit. The apparent singularity of $Q$ at $1$ is removable, and $Q$ has no zeros off the slit. Thus $Q'/Q$ is analytic there, is $O(|z|^{-1})$ at infinity and $O(|z|^{1/k-1})$ at zero. On the upper bank $\arg Q(-x+\ii0)=\pi q_k(x)$, so the imaginary part of $Q'/Q$ is $-\pi q'_k(x)$. The lower value is its conjugate, proving the formula.
+
+Multiply by $z=\ee^s$. At $s=0$, the first two derivatives of $\log Q(\ee^s)$ are the mean and variance of a uniform pick from $0,1/k,\ldots,(k-1)/k$. Equivalently,
+\[
+ \int_0^\infty\frac{\dd q_k(x)}{1+x}=\frac{1-1/k}2,\qquad
+ \int_0^\infty\frac{x\,\dd q_k(x)}{(1+x)^2}=\frac{1-1/k^2}{12}.
+\]
+Replacing $n\dd q_k$ by $\dd N$ costs less than twice the total variation of each integrand by \eqref{discrepancy} and Stieltjes integration by parts. The boundary terms vanish since $N(0)=q_k(0)=0$ by extension and both integrands vanish at infinity. The variations are $1$ and $1/2$. Thus $\Var W\ge n/16-1$. The centred summands are bounded by one, so Lindeberg's condition holds.
+\end{proof}
+The same factorization gives Berry--Esseen error $O(n^{-1/2})$ and a local normal approximation with absolute error $O(n^{-1})$ per coefficient probability \cite[(24)--(25)]{Pit}.
+\where{For general $h^*$-distributions see \cite{BHM}. Our companion \cite{Laws} proves both rates and $0\le\E W-\frac n2(1-1/k)\le1/3$ without assuming real-rootedness of $H$. It also proves both zero limits without the all-rank sign estimates.}
+
+\ch{What the calculations establish}\label{verification}
+The short proof depends on the estimates of \cite{proof}. Their role is precise. For instance, checking a box requires a lower bound for $M$ valid at \emph{every} node of the box, followed by outward-rounded arithmetic on that bound. A record of the second step leaves the first step to be read.
+
+\topic{Formal deduction}
+The Lean 4 theorem \texttt{Hypersimplex.Capstone.capstone\_intervals} proves Theorem~\ref{main} assuming \texttt{Supplied}. In the nonexceptional range it gives all $D$ simple zeros $-\rho_j$ with $x_{j-1}<\rho_j<x_j$ for $1\le j\le D$, including $x_D=+\infty$. The original \texttt{capstone} gives the root count and simplicity. The extension retains the locations from the alternating-sign argument. Rank one and rank two, including the octahedron, require no supplied estimates. The $22$ inputs cover $21$ possibly overlapping domains.
+\begin{center}
+\small
+\begin{tabular}{@{}p{2.55in}cp{1.9in}@{}}
+\toprule
+Input & Number & In \cite{proof}\\ \midrule
+Small-rank counts and sections & 2 & Lemmas 2, 5\\
+Finite sign tables & 2 & Lemma 11\\
+Counting in the two rank ranges & 2 & Lemmas 2, 3\\
+Absolute section estimate & 1 & Lemma 6\\
+Signed section estimates & 4 & Lemma 7\\
+Density estimate & 1 & Lemma 9 and its remark\\
+Bounded ratio contour estimates & 10 & Lemma 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+At each node in its domain, \texttt{prismLow} asks for some $\sigma$ in the pole gap with $M>0$. Lean proves that for each admissible $\sigma$ this is equivalent to \eqref{G}. It verifies coverage and deduces the signs for $k\ge3$ via \texttt{capstone\_signG}. In all, $17$ inputs are equivalent to \eqref{G} on their domains. The other five imply it, and a later module proves two of them, leaving $20$. The analytic estimates, finite sign tables and Corollaries~\ref{dist}--\ref{normal} remain outside the formalization.
+
+\topic{Arithmetic}
+The 29 original records comprise 28 interval calculations and a final check of their results, the sign tables and coverage. Two of the 28 belong to an earlier, wider density estimate and are no longer needed. The original programs use Arb. The nine Rust programs use MPFR intervals. Their 37 reference records include alternative calculations and the final check. The two sign engines use \eqref{section} and agree on all $252\,418$ certification flags. Only the octahedron fails strict alternation. The $165\,060$ required pairs account for $167\,433\,840$ interior signs.
+
+\topic{Where to check first}
+Three especially useful places to test the argument are the rotation at grid nodes in \cite[(5.7)]{proof}, the local error at the saddle in \cite[(7.3)]{proof}, and the integral at large $|y|$ in \cite[(8.4)]{proof}. The compact check of the tables reads recorded results. Regenerating every sign is a separate computation. The work awaits independent mathematical review.
+
+\par\medskip\noindent\textbf{AI USE:}\enspace
+The authors disclose extensive use of unreleased agentic software, \mbox{TORMENT NEXUS} (courtesy ``Hell Labs''), with special thanks to OpenAI, Anthropic, and DeepMind for the use of their latest public models in the production of this research.
+\where{Run \texttt{./verify.sh lean} for Lean and \texttt{python3 check\_grid.py 3 6} for the opening example.}
+
+\clearpage
+\phantomsection\addcontentsline{toc}{section}{References}
+\begingroup\small
+\begin{thebibliography}{BHM}
+\raggedright\setlength{\itemsep}{2.8pt}
+\bibitem[AZ]{AZ} K. Adiprasito and M. Zhang.
+\emph{Eventual unimodality of the hypersimplex}. Preprint, 2026.
+\href{https://hal.science/hal-05747878v1}{HAL 05747878v1}.
+
+\bibitem[Alex]{Alex} P. Alexandersson.
+\href{https://github.com/PerAlexandersson/RealRooted/issues/2744}{\emph{Real-rootedness of $h^*$-polynomials of hypercube slices}}.
+RealRooted issue 2744, discussion and progress report of 8 December 2026.
+
+\bibitem[Bra]{Braun} B. Braun. Unimodality problems in Ehrhart theory.
+In \emph{Recent Trends in Combinatorics}, 687--711. Springer, 2016. \arxiv{1505.07377}.
+
+\bibitem[BHM]{BHM} B. Braun, M. Hlavacek, C. J. Meza, S. Morales and A. R. Vindas-Mel\'endez.
+\emph{Ehrhart $h^*$-distributions}. Preprint, 2026. \arxiv{2607.15886}.
+
+\bibitem[Car]{Car} Carptopus.
+\emph{Eventual negative real-rootedness for fixed-rank paving matroid base polytopes and a growing-rank root-density theorem}.
+Preprint, 2026. \zen{23210477}.
+
+\bibitem[Ca]{Laws} A. Carpenter.
+\emph{Two limit laws for the hypersimplex}. Companion note, 17 December 2026.\deposit{\LawsDOI}
+
+\bibitem[DHK]{DHK} J. A. De Loera, D. C. Haws and M. K\"oppe.
+Ehrhart polynomials of matroid polytopes and polymatroids.
+\emph{Discrete Comput. Geom.} \textbf{42} (2009), 670--702. \arxiv{0710.4346}.
+
+\bibitem[Ear]{Early} N. Early.
+\emph{Conjectures for Ehrhart $h^*$-vectors of hypersimplices and dilated simplices}.
+Preprint, 2017. \arxiv{1710.09507}.
+
+\bibitem[Eri]{Eri} L. Eriksson.
+\emph{Unconditional real-rootedness of Ehrhart $h^*$-polynomials for higher hypersimplices $\Delta_{3,n}$, $\Delta_{4,n}$, $\Delta_{5,n}$ and rank-$k$ sparse paving matroids}.
+Preprint, 2026. \zen{24647839}.
+
+\bibitem[Fer]{Fer} L. Ferroni.
+\href{https://doi.org/10.1007/s00454-021-00313-4}{On the Ehrhart polynomial of minimal matroids}.
+\emph{Discrete Comput. Geom.} \textbf{68} (2022), 255--273.
+
+\bibitem[FJS]{FJS} L. Ferroni, K. Jochemko and B. Schr\"oter.
+Ehrhart polynomials of rank two matroids.
+\emph{Adv. Appl. Math.} \textbf{141} (2022), 102410. \arxiv{2106.08183}.
+
+\bibitem[FM]{FM} L. Ferroni and D. McGinnis.
+\href{https://doi.org/10.4153/S0008414X24000233}{Lattice points in slices of prisms}.
+\emph{Canad. J. Math.} \textbf{77} (2025), 1013--1040.
+
+\bibitem[Fu]{Fu} H. Fu.
+\emph{Real-rootedness and ultra log-concavity of rank-two matroid Ehrhart $h^*$-polynomials}.
+Preprint, 2026. \arxiv{2609.37439v2}.
+
+\bibitem[Kim]{Kim} D. Kim.
+A combinatorial formula for the Ehrhart $h^*$-vector of the hypersimplex.
+\emph{J. Combin. Theory Ser. A} \textbf{173} (2020), 105213. \arxiv{1810.02255}.
+
+\bibitem[Kte]{Kter} kter1.
+\href{https://github.com/kter1/real-rooted-cube-slices}{\emph{real-rooted-cube-slices}}.
+Lean repository, version 2.0.0, 12 December 2026. \zen{25136525}.
+
+\bibitem[Mel]{Mel} P. Melotti.
+\href{https://doi.org/10.1214/25-ECP738}{Distribution of the roots of Eulerian polynomials}. \emph{Electron. Commun. Probab.} \textbf{30} (2025), 1--7. \arxiv{2507.15908}.
+
+\bibitem[Pet]{Pet} F. Petrov. Answer to \emph{Real rootedness of a polynomial with binomial coefficients}, a question of L. Ferroni.
+MathOverflow, 13 June 2021. \href{https://mathoverflow.net/a/395218}{mathoverflow.net/a/395218}.
+
+\bibitem[Pit]{Pit} J. Pitman. \href{https://www.stat.berkeley.edu/~pitman/453.pdf}{Probabilistic bounds on the coefficients of polynomials with only real zeros}. \emph{J. Combin. Theory Ser. A} \textbf{77} (1997), 279--303.
+
+\bibitem[S]{proof} A. Carpenter. \emph{Locating the zeros of hypersimplex $h^*$-polynomials}.
+Complete proof, with programs and data, 17 December 2026, 31 pp. \href{https://github.com/goodcarp/hypersimplex-real-rootedness}{\texttt{github.com/goodcarp/hypersimplex-real-rootedness}}.\deposit{\SignDOI}
+\end{thebibliography}
+\endgroup
+\end{document}

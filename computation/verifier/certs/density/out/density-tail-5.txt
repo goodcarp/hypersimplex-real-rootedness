@@ -1,0 +1,62 @@
+certificate density-tail-5 (re-establishes the author's density-tail-5.txt (density_tail6.py); blind re-implementation on ivl/MPFR)
+precision: 128 bits (outward rounding; the author's run: Arb at 104 bits)
+domain: the single corner (d, n, c) = (900, 57600, 8), as in the copy (H.1, H.24); the extension to c >= 8, d >= 900 is by the monotone directions of H.24 (by hand, in no program)
+imports: the density-5 chain was recomputed in this process; its 24 gates and 17 guards passed
+imports (checks): the chain's band cover and wave index cover checks passed, and its reference check (the density-5 chain): 41 gate and guard records (keys, order, relations, thresholds) and 60 noted quantities match tests/ref/corner_refs.txt; each of the 142 values and thresholds meets its stored 60-digit reference (generated from the copy's formulas by tests/ref/gen_corner_refs.py), and 142 of 142 contain the reference value itself: PASSED
+gate   1 'real Todd floor': 2/sqrt(900) + 16/(24*900) = [6.74074074074074074074074074074074074e-2,6.74074074074074074074074074074074075e-2] < .068   margin >= 5.9259259259259259259e-4
+guard  2 'jabs guard': r = 1 = [1.00000000000000000000000000000000000e+0,1.00000000000000000000000000000000000e+0] > 0   margin >= 1.0000000000000000000e+0
+guard  3 'jabs guard': r = 1 = [1.00000000000000000000000000000000000e+0,1.00000000000000000000000000000000000e+0] < 2 pi   margin >= 5.2831853071795864769e+0
+gate   4 'Taylor discard': rate_T = maj(1) + (1-1/57600) log(6 sqrt5/30) = [-1.94685479576469124008829539872646417e-1,-1.94685479576469124008829539872646416e-1] < -.19468   margin >= 5.4795764691240088295e-6
+guard  5 'jabs guard': r = 6 sqrt(5)/30 = [4.47213595499957939281834733746255247e-1,4.47213595499957939281834733746255248e-1] > 0   margin >= 4.4721359549995793928e-1
+guard  6 'jabs guard': r = 6 sqrt(5)/30 = [4.47213595499957939281834733746255247e-1,4.47213595499957939281834733746255248e-1] < 2 pi   margin >= 5.8359717116796285376e+0
+gate   7 'outer poles': rate_E = maj(6 sqrt5/30) + log(4.001/6) = [-1.05261075123030272679133373815237504e-1,-1.05261075123030272679133373815237503e-1] < -.10526   margin >= 1.0751230302726791333e-6
+guard  8 'jabs guard': r = 4.001 sqrt(37)/30 = [8.11237762790772565856257888835115677e-1,8.11237762790772565856257888835115678e-1] > 0   margin >= 8.1123776279077256585e-1
+guard  9 'jabs guard': r = 4.001 sqrt(37)/30 = [8.11237762790772565856257888835115677e-1,8.11237762790772565856257888835115678e-1] < 2 pi   margin >= 5.4719475443888139110e+0
+gate  10 'reciprocal tail': rate_F = maj(4.001 sqrt37/30) + log(2.51/6) = [-3.70284747806724355053267538370325636e-1,-3.70284747806724355053267538370325635e-1] < -.1   margin >= 2.7028474780672435505e-1
+gate  11 'factorial product': e^(1+ent(1/8)) (1/8 + (1+1/57600)/2) = [2.47633692228974893213226968244847336e+0,2.47633692228974893213226968244847337e+0] < 2.51   margin >= 3.3663077710251067867e-2
+gate  12 'inner quadratic': G(1) = log(1+1/1.8)/4 = [1.10458188069759807933023597764076222e-1,1.10458188069759807933023597764076223e-1] > 1/10   margin >= 1.0458188069759807933e-2
+gate  13 'second interval': E_out = 900 G(2)/4 - 14 = [5.18165079615768237470939626665733860e+1,5.18165079615768237470939626665733861e+1] > 47   margin >= 4.8165079615768237470e+0
+gate  14 'second interval error': E_2^up = [1.88949603643909705988638983825893361e-1442,1.88949603643909705988638983825893376e-1442] < 1e-75   margin >= 9.9999999999999999999e-76
+gate  15 'remote sum': 1000 * 57600^3 * exp(-.001*57600) = [1.84461311730523044446324160045337521e-8,1.84461311730523044446324160045337522e-8] < .0001   margin >= 9.9981553868826947695e-5
+gate  16 'M upper': pi sqrt2 (e^(e0 pi^2) + S_oth) + E_1 + E_2 + .0001 = [5.26203139411567154400153120208457356e+0,5.26203139411567154400153120208457366e+0] < 6   margin >= 7.3796860588432845599e-1
+gate  17 'saddle': qt(8) = log(129)/7.5 = [6.47974987248222948649078366702449698e-1,6.47974987248222948649078366702449699e-1] < .66   margin >= 1.2025012751777051350e-2
+gate  18 'saddle residual': .34 - 2/(900*8) - 4(.512)/30 = [2.71455555555555555555555555555555555e-1,2.71455555555555555555555555555555556e-1] > 0   margin >= 2.7145555555555555555e-1
+gate  19 'saddle monotonicity': 900/90 (against 16 * .09 = 1.44) = [1.00000000000000000000000000000000000e+1,1.00000000000000000000000000000000000e+1] > 16*.09   margin >= 8.5599999999999999999e+0
+gate  20 'variance group': (1+1/3)^2 = [1.77777777777777777777777777777777777e+0,1.77777777777777777777777777777777778e+0] < 1.8   margin >= 2.2222222222222222222e-2
+gate  21 'variance group': .001 * 57600 = [5.75999999999999999999999999999999999e+1,5.76000000000000000000000000000000001e+1] > 1   margin >= 5.6599999999999999999e+1
+gate  22 'wave radius': pi^2 = [9.86960440108935861883449099987615113e+0,9.86960440108935861883449099987615114e+0] < .008001*57600   margin >= 4.5098799559891064138e+2
+gate  23 'comparison tail': v G'(v) at v = U: 4/(2(1.8+4)) = [3.44827586206896551724137931034482758e-1,3.44827586206896551724137931034482759e-1] > .01   margin >= 3.3482758620689655172e-1
+gate  24 'comparison tail': sqrt2 * 1.1/.01 = [1.55563491861040455368185759663066788e+2,1.55563491861040455368185759663066789e+2] < 200   margin >= 4.4436508138959544631e+1
+gate  25 'raw and center weights': 1 + S_oth^up = [1.08735718173982921906338407967736112e+0,1.08735718173982921906338407967736115e+0] < 2   margin >= 9.1264281826017078093e-1
+gate  26 'raw and center weights': e^(e0 pi^2) + S_oth^up = [1.08785078374127889224570514356924143e+0,1.08785078374127889224570514356924146e+0] < 1.1   margin >= 1.2149216258721107754e-2
+gate  27 'complete lower bound': G(2) = log(1+4/1.8)/4 = [2.92517813162563661098195389629215049e-1,2.92517813162563661098195389629215050e-1] > .08   margin >= 2.1251781316256366109e-1
+gate  28 'complete lower bound': margin - E_2^up - .0001 = [2.08330665981116693430442055745013069e-2,2.08330665981116693430442055745013368e-2] > .019   margin >= 1.8330665981116693430e-3
+gate  29 'remote prefactor divided by n^2': prefactor/n^2 at n = 57600 = [1.30691666666666666666666666666666666e+0,1.30691666666666666666666666666666667e+0] < 3   margin >= 1.6930833333333333333e+0
+values:
+  rho_loc = 6 sqrt5/30 = [4.47213595499957939281834733746255247e-1,4.47213595499957939281834733746255248e-1]
+  rho_Y = 4.001 sqrt37/30 = [8.11237762790772565856257888835115677e-1,8.11237762790772565856257888835115678e-1]
+  floor 2/30 + 16/21600 = [6.74074074074074074074074074074074074e-2,6.74074074074074074074074074074074075e-2]
+  m_fac/c bound = [2.47633692228974893213226968244847336e+0,2.47633692228974893213226968244847337e+0]
+  G(1) = [1.10458188069759807933023597764076222e-1,1.10458188069759807933023597764076223e-1]   G(2) = [2.92517813162563661098195389629215049e-1,2.92517813162563661098195389629215050e-1]
+  E_out = [5.18165079615768237470939626665733860e+1,5.18165079615768237470939626665733861e+1]
+  E_2^up = [1.88949603643e-1442,1.88949603644e-1442]
+  remote 1000 n^3 e^(-.001n) at n=57600 = [1.84461311730e-8,1.84461311731e-8]
+  M upper = [5.26203139411567154400153120208457356e+0,5.26203139411567154400153120208457366e+0]
+  qt(8) = [6.47974987248222948649078366702449698e-1,6.47974987248222948649078366702449699e-1]
+  saddle residual = [2.71455555555555555555555555555555555e-1,2.71455555555555555555555555555555556e-1]
+  v G'(v) at U = [3.44827586206896551724137931034482758e-1,3.44827586206896551724137931034482759e-1]
+  sqrt2 * 1.1/.01 = [1.55563491861040455368185759663066788e+2,1.55563491861040455368185759663066789e+2]
+  e^(e0 pi^2) + S_oth = [1.08785078374127889224570514356924143e+0,1.08785078374127889224570514356924146e+0]
+  final lower bound margin - E_2 - .0001 = [2.08330665981116693430442055745013069e-2,2.08330665981116693430442055745013368e-2]
+  remote prefactor / n^2 = [1.30691666666666666666666666666666666e+0,1.30691666666666666666666666666666667e+0]
+transcript line (the author's format; mine as midpoint +/- radius of my interval):
+density scalar upper rates, Taylor exterior and reciprocal [-1.9468547957646912400882953987265e-1 +/- 1.77e-38] [-1.0526107512303027267913337381524e-1 +/- 2.21e-38] [-3.7028474780672435505326753837033e-1 +/- 3.53e-38]
+reference check (density-tail-5): 29 gate and guard records (keys, order, relations, thresholds) and 17 noted quantities match tests/ref/corner_refs.txt; each of the 75 values and thresholds meets its stored 60-digit reference (generated from the copy's formulas by tests/ref/gen_corner_refs.py), and 75 of 75 contain the reference value itself: PASSED
+closing check against the statement of the domain (src/domain.rs): the corner (d, n, c) = (900, 57600, 8), the 8 stated bands (each evaluated once, G and the radius at the record's own points), the 3 stated wave sums, and the constants inside the formulas (of the recomputed density-5 chain); the radii at U and Y, the saddle residual, and the final bounds gated as > .019 and < 6: PASSED
+cells: 1 (the corner; no subdivision). Depth 0.
+inequalities certified: 23 gates of the copy + 6 domain guards of hcur/jabs
+least absolute margin: 9.9999999999999999999e-76 (gate 'second interval error', E_2^up < 1e-75)
+least relative margin (margin/|threshold|): 1.02139752068e-5 (gate 'outer poles', rate_E = maj(6 sqrt5/30) + log(4.001/6) < -.10526)
+seconds: 0.0133
+cross-precision check: the certificate also closes, with every gate and check, at 104, 128, 256 bits, and at 104 and 128 bits every checked value and threshold (434 in all) contains its reference value itself: PASSED
+RESULT unit=density certificate=density-tail-5 status=CLOSED cells=1 depth=0 least=9.9999999999999999999e-76 prec=128 domain="the single corner (d, n, c) = (900, 57600, 8), with U = 2, Y = 6, H_J = .09, e0 = .09/1800, the density-5 chain recomputed in this process (24 gates, 17 guards, its cover and reference checks passed); the 23 gates: 2/sqrt(900) + 16/(24*900) < .068; rate_T = maj(1) + (1-1/57600) log(6 sqrt5/30) < -.19468; rate_E = maj(6 sqrt5/30) + log(4.001/6) < -.10526; rate_F = maj(4.001 sqrt37/30) + log(2.51/6) < -.1; e^(1+ent(1/8)) (1/8 + (1+1/57600)/2) < 2.51; G(1) = log(1+1/1.8)/4 > 1/10; E_out = 900 G(2)/4 - 14 > 47; E_2^up < 1e-75; 1000 * 57600^3 * exp(-.001*57600) < .0001; pi sqrt2 (e^(e0 pi^2) + S_oth) + E_1 + E_2 + .0001 < 6; qt(8) = log(129)/7.5 < .66; .34 - 2/(900*8) - 4(.512)/30 > 0; 900/90 (against 16 * .09 = 1.44) > 16*.09; (1+1/3)^2 < 1.8; .001 * 57600 > 1; pi^2 < .008001*57600; v G'(v) at v = U: 4/(2(1.8+4)) > .01; sqrt2 * 1.1/.01 < 200; 1 + S_oth^up < 2; e^(e0 pi^2) + S_oth^up < 1.1; G(2) = log(1+4/1.8)/4 > .08; margin - E_2^up - .0001 > .019; prefactor/n^2 at n = 57600 < 3; 6 guards: 0 < r < 2 pi for jabs at r = 1, 6 sqrt5/30 and 4.001 sqrt37/30; so at the corner the certified lower bound of M exceeds .019 and its certified upper bound is below 6; the extension to every c >= 8, n >= 900 c^2 (with |a| <= 4 sqrt n) is the hand argument of the copy's step H.24, which this program does not check; the step from these corner inequalities to bounds on M is the hand analysis of the copy's steps H.1 to H.23, which this program does not check either"

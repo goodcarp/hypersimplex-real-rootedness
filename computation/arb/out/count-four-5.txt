@@ -1,0 +1,8 @@
+mean probability lower in sd units [0.388090284355061451483013545 +/- 7.08e-28] prefactor upper [1.34122546047869594978931208 +/- 4.98e-27]
+large-index fraction [0.7775656105136707493653020445 +/- 4.84e-29]
+variance rectangles False 137
+gradient rectangles False 7765
+variance rectangles True 11
+gradient rectangles True 18690
+secants False 516
+secants True 1286

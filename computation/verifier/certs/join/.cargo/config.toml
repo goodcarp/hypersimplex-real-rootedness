@@ -1,0 +1,7 @@
+# At most 6 threads for compiling and for tests (the machine is shared). A value given on the
+# command line (cargo build -j N, cargo test -- --test-threads N) or in the environment wins.
+[build]
+jobs = 6
+
+[env]
+RUST_TEST_THREADS = { value = "6", force = false }

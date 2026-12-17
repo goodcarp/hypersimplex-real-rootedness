@@ -1,0 +1,17 @@
+ratio cell 2 17/8 leaves 1
+ratio cell 17/8 9/4 leaves 1
+ratio cell 9/4 19/8 leaves 1
+ratio cell 19/8 5/2 leaves 1
+ratio cell 5/2 21/8 leaves 1
+ratio cell 21/8 11/4 leaves 1
+ratio cell 11/4 23/8 leaves 1
+ratio cell 23/8 3 leaves 1
+ratio cell 3 25/8 leaves 2
+ratio cell 25/8 13/4 leaves 2
+ratio cell 13/4 27/8 leaves 4
+ratio cell 27/8 7/2 leaves 5
+ratio cell 7/2 29/8 leaves 6
+ratio cell 29/8 15/4 leaves 6
+ratio cell 15/4 31/8 leaves 7
+ratio cell 31/8 4 leaves 7
+ratio 2 4 ranks >= 129 scaled radii -283/100 283/100 cells 47 depth 4 least lower [0.000399666196 +/- 7.22e-14] greatest upper [2.36028579 +/- 6.40e-10]

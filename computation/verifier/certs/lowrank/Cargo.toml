@@ -1,0 +1,21 @@
+[package]
+name = "lowrank"
+version = "0.2.0"
+edition = "2021"
+description = "Blind re-implementation of the low-rank certificates (part K, K.11 and K.14 to K.25) on the ivl MPFR interval layer"
+publish = false
+
+[lib]
+name = "lowrank"
+path = "src/lib.rs"
+
+[[bin]]
+name = "lowrank"
+path = "src/main.rs"
+
+# Only the interval layer; no third-party crates, no dev-dependencies.
+[dependencies]
+ivl = { path = "../../ivl" }
+
+[profile.release]
+overflow-checks = true

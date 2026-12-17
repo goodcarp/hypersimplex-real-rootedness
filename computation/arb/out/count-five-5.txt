@@ -1,0 +1,9 @@
+mean lower [0.378956611688796907237300370 +/- 6.41e-28] ratio upper [1.52616876704279375453591501 +/- 3.12e-27]
+large budget [0.8517628197745533334226831344 +/- 2.85e-29]
+variance rectangles False 172
+gradient rectangles False 1423
+small-index secants False 480
+variance rectangles True 23
+gradient rectangles True 2220
+small-index secants True 744
+control curvature three fails the large-index budget

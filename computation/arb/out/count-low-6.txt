@@ -1,0 +1,4 @@
+point-mass upper in sd units [0.419107339260124453008308361 +/- 4.49e-28] count ratio prefactor [3.00193499886461062282885896 +/- 2.21e-27]
+large-index fraction [0.8523891512950656940344788170 +/- 2.65e-29]
+gradient, secants, first two False 3005 674 192
+gradient, secants, first two True 15199 1097 1069

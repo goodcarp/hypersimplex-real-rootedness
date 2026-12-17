@@ -1,0 +1,36 @@
+zones radial -- radial base of the large sections (copy step G.17, (G.17.1))
+statement: b_rad < r_rad on every closed cell of c x omega x w, c in the band in eighths,
+           omega in [1/4,1] in 128ths, w in [0, W_zone(129,c_b)] = [0, 2 asinh sqrt(c_b/129)]
+           by closed bisection of w, refusal (stop) at w-width not above 1/10000
+precision 96 bits (ivl over MPFR 4.2.2), outward rounding
+time limit 3600.000 s for this certificate (refusal when reached)
+band [6,9]: (c,omega) cells 2304, accepted w-cells 2304, bisections 0, deepest w-cell depth 0
+  greatest upper endpoint of the bound 3.925228593073998e-1  (threshold r_rad = 11/25 = .44)
+  its ball [3.925228593073997e-1,3.925228593073998e-1]
+  at c in [48/8,49/8], omega in [32/128,33/128], w-cell depth 0
+  least margin r_rad - bound over the band (lower endpoint, rounded down) 4.747714069260025968444e-2
+  cover check (exact rational arithmetic, coordinates c, omega, w-hat = w/W_zone(129,c_b)), domain [6,9] x [1/4,1] x [0,1]:
+  (1) 2304 accepted cells, each inside the domain; pairwise interior-disjoint (109440 pairs with overlapping first coordinates compared);
+      sum of their measures 9/4 = measure of the domain 9/4 (3 x 3/4 x 1)
+  (2) 24 c-cells tile the range; in each of the 24 (orientation, cell) pairs the omega-cells tile the range
+      (96 to 96 per pair); in each of the 2304 groups the w-hat cells tile [0,1]
+  cover check PASSED
+  stated constants checked: r_rad 11/25 also in the high charge on every c-cell; cos(4 pi/129) and W_zone(129,c_b) on 24 c-cells
+  cell-set digest (FNV-1a 64 of the sorted cell list) 3f434f2da199c9ad
+band [9,22]: (c,omega) cells 9984, accepted w-cells 9984, bisections 0, deepest w-cell depth 0
+  greatest upper endpoint of the bound 6.979488494644949e-2  (threshold r_rad = 3/10 = .30)
+  its ball [6.979488494644948e-2,6.979488494644949e-2]
+  at c in [72/8,73/8], omega in [32/128,33/128], w-cell depth 0
+  least margin r_rad - bound over the band (lower endpoint, rounded down) 2.302051150535505106639e-1
+  cover check (exact rational arithmetic, coordinates c, omega, w-hat = w/W_zone(129,c_b)), domain [9,22] x [1/4,1] x [0,1]:
+  (1) 9984 accepted cells, each inside the domain; pairwise interior-disjoint (474240 pairs with overlapping first coordinates compared);
+      sum of their measures 39/4 = measure of the domain 39/4 (13 x 3/4 x 1)
+  (2) 104 c-cells tile the range; in each of the 104 (orientation, cell) pairs the omega-cells tile the range
+      (96 to 96 per pair); in each of the 9984 groups the w-hat cells tile [0,1]
+  cover check PASSED
+  stated constants checked: r_rad 3/10 also in the high charge on every c-cell; cos(4 pi/129) and W_zone(129,c_b) on 104 c-cells
+  cell-set digest (FNV-1a 64 of the sorted cell list) 9050f19cc082e42d
+seconds 1.59
+radial 6 9 2304 [3.92522859307e-1,3.92522859308e-1]
+radial 9 22 9984 [6.97948849464e-2,6.97948849465e-2]
+RESULT unit=zones certificate=radial status=CLOSED cells=12288 depth=0 least=0.04747714069260025968444 prec=96 domain="ratio c in [6,9] with r_rad=11/25 and c in [9,22] with r_rad=3/10; omega in [1/4,1]; w in [0, W_zone(129,c_b)] = [0, 2 asinh sqrt(c_b/129)] on each eighth [c_a,c_b] of c; the right side of (G.17.1), with cos(4 pi/129), is below the r_rad of its band on every cell; least = the smaller of the two band margins, each r_rad minus the greatest upper endpoint of the bound over that band; here the margin of the band [6,9]; not checked by this program (copy G.17): that this covers b_rad at every rank k>=129"

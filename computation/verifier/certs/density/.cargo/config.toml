@@ -1,0 +1,7 @@
+# Thread limits for builds and tests of this crate (the program itself uses
+# one worker thread per certificate, one certificate at a time).
+[build]
+jobs = 3
+
+[env]
+RUST_TEST_THREADS = { value = "3", force = false }

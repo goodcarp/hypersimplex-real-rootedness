@@ -1,0 +1,7 @@
+# At most 3 compiler jobs and 3 test threads (each test that runs the
+# program adds one worker thread), so that a run stays within 6 threads.
+[build]
+jobs = 3
+
+[env]
+RUST_TEST_THREADS = "3"

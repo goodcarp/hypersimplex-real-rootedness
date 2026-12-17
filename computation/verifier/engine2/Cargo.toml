@@ -1,0 +1,21 @@
+[package]
+name = "engine2"
+version = "0.2.0"
+edition = "2021"
+# File::try_lock (src/output.rs) is stable since Rust 1.89.
+rust-version = "1.89"
+description = "Second engine for the hypersimplex sign certificates (grid condition (G)), on the ivl interval layer"
+publish = false
+
+[[bin]]
+name = "engine2"
+path = "src/main.rs"
+
+# One dependency, the interval layer, by path. No third-party crates; nothing
+# is downloaded. Build with: cargo build --offline --release
+[dependencies]
+ivl = { path = "../ivl" }
+
+[profile.release]
+# Integer overflow in the program's own bookkeeping becomes a panic, not a wrap.
+overflow-checks = true

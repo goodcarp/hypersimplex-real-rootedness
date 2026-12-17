@@ -1,0 +1,6 @@
+# At most 6 threads: cargo's build jobs and the test harness.
+[build]
+jobs = 6
+
+[env]
+RUST_TEST_THREADS = "6"

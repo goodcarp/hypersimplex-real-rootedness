@@ -1,0 +1,770 @@
+# lowrank low-24-45: ranks 24 to 45 (blind re-implementation of part K, K.11 and K.14 to K.25)
+# arithmetic: ivl outward MPFR intervals, precision 96 bits; depth limit 22; D2 end choice: interval test C >= 0; threads 3
+# gates: S_i > 0, lost < 1, P_up < 1, Q_down < 1, every bud < 99/100; every accepted cell up(Sum_0+Sum_+) < lo(999/1000)
+# summary line: rank k c>= 22 forward-count J_k count-max [lo,hi] forward <cells> <depth> <worst up> reverse <cells> <depth> <worst up>
+# thresholds held by the program: a cell is accepted when up(Sum_0+Sum_+) < lo([9.98999999999999999999999999991e-1,9.99000000000000000000000000005e-1]) (cell::SUM_THRESHOLD = 999/1000); a budget passes when up(bud) < lo([9.89999999999999999999999999991e-1,9.90000000000000000000000000005e-1]) (count::COUNT_THRESHOLD = 99/100); the closing checks rebuild 999/1000 and 99/100 from the statement of the domain (domain.rs)
+# time limit for this certificate: 3600 s
+rank 24 c>= 22 forward-count 2 count-max [1.368230157e-2,1.368230158e-2] forward 12 7 6.467936326e-1 reverse 8 7 6.467936326e-1
+  count k=24 i=1 n=22k=528: S_i=[9.96878694181e-1,9.96878694182e-1] > 0 | P_up=[1.17646990889e-4,1.17646990890e-4] < 1 | Q_down=[8.07675760659e-10,8.07675760660e-10] < 1 | L_cap=[2.84567365046e+0,2.84567365047e+0] | bud=[3.34826631488e-4,3.34826631489e-4] < 99/100 CERTIFIED (margin >= 9.89665e-1)
+  count k=24 i=2 n=22k=528: S_i=[9.96601375894e-1,9.96601375895e-1] > 0 | P_up=[7.89792017759e-3,7.89792017760e-3] < 1 | Q_down=[1.51665037974e-3,1.51665037975e-3] < 1 | lost=[3.07152532588e-1,3.07152532589e-1] < 1 | L_cap=[1.44331912438e+0,1.44331912439e+0] | bud=[1.36823015746e-2,1.36823015747e-2] < 99/100 CERTIFIED (margin >= 9.76317e-1)
+  forward (U_min=3, eta=1): cells 12, greatest depth 7, evaluated 23, splits 11 (refused 7, sum not below .999 4), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 6.4679363257878505666e-1 < 999/1000 on [127/128,1] (margin >= 3.52206e-1)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 2.81460e+0; greatest failing lower end over refusals -5.59577e-4 (straddling or undefined: 0); least lo(D_low) 1.37229e-3 and least g 1.52352e-2 over the roots of accepted cells
+  forward cover check (exact rationals): 12 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=24 [0,1/2] depth 1 Sum_0=[7.71475806180e-3,7.71475806181e-3] Sum_+=[1.36346103769e-13,1.36346103770e-13] up(total)=7.71475806195e-3 < 0.999
+    cell fwd k=24 [1/2,3/4] depth 2 Sum_0=[7.76940226447e-3,7.76940226448e-3] Sum_+=[1.09750227224e-6,1.09750227225e-6] up(total)=7.77049976676e-3 < 0.999
+    cell fwd k=24 [3/4,7/8] depth 3 Sum_0=[9.72332335644e-3,9.72332335645e-3] Sum_+=[1.88202718866e-2,1.88202718867e-2] up(total)=2.85435952431e-2 < 0.999
+    cell fwd k=24 [7/8,29/32] depth 5 Sum_0=[8.67453479098e-3,8.67453479099e-3] Sum_+=[1.80320487570e-1,1.80320487571e-1] up(total)=1.88995022362e-1 < 0.999
+    cell fwd k=24 [29/32,59/64] depth 6 Sum_0=[6.44849982383e-3,6.44849982384e-3] Sum_+=[4.90872766719e-1,4.90872766720e-1] up(total)=4.97321266544e-1 < 0.999
+    cell fwd k=24 [59/64,15/16] depth 6 Sum_0=[5.66975974399e-4,5.66975974400e-4] Sum_+=[3.97115947246e-1,3.97115947247e-1] up(total)=3.97682923222e-1 < 0.999
+    cell fwd k=24 [15/16,61/64] depth 6 Sum_0=[2.45289624098e-6,2.45289624099e-6] Sum_+=[2.55085812113e-1,2.55085812114e-1] up(total)=2.55088265010e-1 < 0.999
+    cell fwd k=24 [61/64,31/32] depth 6 Sum_0=[2.84910914512e-11,2.84910914513e-11] Sum_+=[3.33100727705e-1,3.33100727706e-1] up(total)=3.33100727735e-1 < 0.999
+    cell fwd k=24 [31/32,125/128] depth 7 Sum_0=[2.38020441997e-24,2.38020441998e-24] Sum_+=[2.09157110933e-2,2.09157110934e-2] up(total)=2.09157110934e-2 < 0.999
+    cell fwd k=24 [125/128,63/64] depth 7 Sum_0=[2.44129784506e-39,2.44129784507e-39] Sum_+=[5.58314553681e-2,5.58314553682e-2] up(total)=5.58314553682e-2 < 0.999
+    cell fwd k=24 [63/64,127/128] depth 7 Sum_0=[9.94874714749e-70,9.94874714750e-70] Sum_+=[4.90909999367e-1,4.90909999368e-1] up(total)=4.90909999368e-1 < 0.999
+    cell fwd k=24 [127/128,1] depth 7 Sum_0=[1.52088485753e-134,1.52088485754e-134] Sum_+=[6.46793632578e-1,6.46793632579e-1] up(total)=6.46793632579e-1 < 0.999
+  reverse (U_min=1, eta=21): cells 8, greatest depth 7, evaluated 15, splits 7 (refused 7, sum not below .999 0), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 6.4679363257878505666e-1 < 999/1000 on [127/128,1] (margin >= 3.52206e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum none; greatest failing lower end over refusals -5.59577e-4 (straddling or undefined: 0); least lo(D_low) 1.37229e-3 and least g 1.52352e-2 over the roots of accepted cells
+  reverse cover check (exact rationals): 8 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=24 [0,1/2] depth 1 Sum_0=[2.06307250669e-1,2.06307250670e-1] Sum_+=[3.14063546464e-148,3.14063546465e-148] up(total)=2.06307250670e-1 < 0.999
+    cell rev k=24 [1/2,3/4] depth 2 Sum_0=[2.06841182686e-1,2.06841182687e-1] Sum_+=[7.91099195434e-62,7.91099195435e-62] up(total)=2.06841182687e-1 < 0.999
+    cell rev k=24 [3/4,7/8] depth 3 Sum_0=[2.24706816456e-1,2.24706816457e-1] Sum_+=[2.65247779901e-28,2.65247779902e-28] up(total)=2.24706816457e-1 < 0.999
+    cell rev k=24 [7/8,15/16] depth 4 Sum_0=[1.74811532272e-1,1.74811532273e-1] Sum_+=[2.76765192348e-13,2.76765192349e-13] up(total)=1.74811532274e-1 < 0.999
+    cell rev k=24 [15/16,31/32] depth 5 Sum_0=[3.15532180798e-6,3.15532180799e-6] Sum_+=[1.08916132630e-6,1.08916132631e-6] up(total)=4.24448313430e-6 < 0.999
+    cell rev k=24 [31/32,63/64] depth 6 Sum_0=[1.11307745820e-23,1.11307745821e-23] Sum_+=[1.05136019229e-3,1.05136019230e-3] up(total)=1.05136019230e-3 < 0.999
+    cell rev k=24 [63/64,127/128] depth 7 Sum_0=[9.94874714749e-70,9.94874714750e-70] Sum_+=[1.01115309643e-2,1.01115309644e-2] up(total)=1.01115309644e-2 < 0.999
+    cell rev k=24 [127/128,1] depth 7 Sum_0=[1.52088485753e-134,1.52088485754e-134] Sum_+=[6.46793632578e-1,6.46793632579e-1] up(total)=6.46793632579e-1 < 0.999
+  rank 24 seconds 1.80
+rank 25 c>= 22 forward-count 2 count-max [1.125549012e-2,1.125549013e-2] forward 13 8 6.871961954e-1 reverse 9 8 2.413259167e-1
+  count k=25 i=1 n=22k=550: S_i=[9.97123404557e-1,9.97123404558e-1] > 0 | P_up=[8.14301645449e-5,8.14301645450e-5] < 1 | Q_down=[3.09975658101e-10,3.09975658102e-10] < 1 | L_cap=[2.97805382467e+0,2.97805382468e+0] | bud=[2.42524084791e-4,2.42524084792e-4] < 99/100 CERTIFIED (margin >= 9.89757e-1)
+  count k=25 i=2 n=22k=550: S_i=[9.96867828024e-1,9.96867828025e-1] > 0 | P_up=[6.47178763543e-3,6.47178763544e-3] < 1 | Q_down=[1.13979614600e-3,1.13979614601e-3] < 1 | lost=[3.19883791778e-1,3.19883791779e-1] < 1 | L_cap=[1.47033696287e+0,1.47033696288e+0] | bud=[1.12554901237e-2,1.12554901238e-2] < 99/100 CERTIFIED (margin >= 9.78744e-1)
+  forward (U_min=3, eta=1): cells 13, greatest depth 8, evaluated 25, splits 12 (refused 7, sum not below .999 5), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 6.8719619535912704473e-1 < 999/1000 on [63/64,127/128] (margin >= 3.11803e-1)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 6.46507e-1; greatest failing lower end over refusals -2.08449e-4 (straddling or undefined: 0); least lo(D_low) 1.27284e-3 and least g 1.72623e-2 over the roots of accepted cells
+  forward cover check (exact rationals): 13 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=25 [0,1/2] depth 1 Sum_0=[9.32320070155e-3,9.32320070156e-3] Sum_+=[3.26077390348e-14,3.26077390349e-14] up(total)=9.32320070160e-3 < 0.999
+    cell fwd k=25 [1/2,3/4] depth 2 Sum_0=[9.37047438980e-3,9.37047438981e-3] Sum_+=[5.35339466005e-7,5.35339466006e-7] up(total)=9.37100972928e-3 < 0.999
+    cell fwd k=25 [3/4,7/8] depth 3 Sum_0=[1.13299104784e-2,1.13299104785e-2] Sum_+=[1.26532888552e-2,1.26532888553e-2] up(total)=2.39831993338e-2 < 0.999
+    cell fwd k=25 [7/8,29/32] depth 5 Sum_0=[1.04183494112e-2,1.04183494113e-2] Sum_+=[1.37281314085e-1,1.37281314086e-1] up(total)=1.47699663497e-1 < 0.999
+    cell fwd k=25 [29/32,59/64] depth 6 Sum_0=[8.03336725101e-3,8.03336725102e-3] Sum_+=[3.94518419709e-1,3.94518419710e-1] up(total)=4.02551786961e-1 < 0.999
+    cell fwd k=25 [59/64,15/16] depth 6 Sum_0=[1.55667836627e-3,1.55667836628e-3] Sum_+=[5.18096635920e-1,5.18096635921e-1] up(total)=5.19653314287e-1 < 0.999
+    cell fwd k=25 [15/16,61/64] depth 6 Sum_0=[1.23691680624e-5,1.23691680625e-5] Sum_+=[3.19482124463e-1,3.19482124464e-1] up(total)=3.19494493632e-1 < 0.999
+    cell fwd k=25 [61/64,31/32] depth 6 Sum_0=[4.60361545294e-10,4.60361545295e-10] Sum_+=[3.97756223702e-1,3.97756223703e-1] up(total)=3.97756224163e-1 < 0.999
+    cell fwd k=25 [31/32,125/128] depth 7 Sum_0=[5.83170236453e-22,5.83170236454e-22] Sum_+=[2.51744920310e-2,2.51744920311e-2] up(total)=2.51744920311e-2 < 0.999
+    cell fwd k=25 [125/128,63/64] depth 7 Sum_0=[6.18815239744e-36,6.18815239745e-36] Sum_+=[6.71195031291e-2,6.71195031292e-2] up(total)=6.71195031292e-2 < 0.999
+    cell fwd k=25 [63/64,127/128] depth 7 Sum_0=[3.14313082322e-65,3.14313082323e-65] Sum_+=[6.87196195359e-1,6.87196195360e-1] up(total)=6.87196195360e-1 < 0.999
+    cell fwd k=25 [127/128,255/256] depth 8 Sum_0=[1.10070921988e-139,1.10070921989e-139] Sum_+=[1.94569546994e-2,1.94569546995e-2] up(total)=1.94569546995e-2 < 0.999
+    cell fwd k=25 [255/256,1] depth 8 Sum_0=[9.77940496882e-200,9.77940496883e-200] Sum_+=[1.13507209153e-3,1.13507209154e-3] up(total)=1.13507209154e-3 < 0.999
+  reverse (U_min=1, eta=21): cells 9, greatest depth 8, evaluated 17, splits 8 (refused 7, sum not below .999 1), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 2.4132591664650660125e-1 < 999/1000 on [7/8,15/16] (margin >= 7.57674e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 6.46507e-1; greatest failing lower end over refusals -2.08449e-4 (straddling or undefined: 0); least lo(D_low) 1.27284e-3 and least g 1.72623e-2 over the roots of accepted cells
+  reverse cover check (exact rationals): 9 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=25 [0,1/2] depth 1 Sum_0=[2.20883719380e-1,2.20883719381e-1] Sum_+=[1.96312811880e-154,1.96312811881e-154] up(total)=2.20883719381e-1 < 0.999
+    cell rev k=25 [1/2,3/4] depth 2 Sum_0=[2.21297233661e-1,2.21297233662e-1] Sum_+=[2.05608888172e-64,2.05608888173e-64] up(total)=2.21297233662e-1 < 0.999
+    cell rev k=25 [3/4,7/8] depth 3 Sum_0=[2.37522901828e-1,2.37522901829e-1] Sum_+=[1.67793720945e-29,1.67793720946e-29] up(total)=2.37522901829e-1 < 0.999
+    cell rev k=25 [7/8,15/16] depth 4 Sum_0=[2.41325916646e-1,2.41325916647e-1] Sum_+=[8.17966460626e-14,8.17966460627e-14] up(total)=2.41325916647e-1 < 0.999
+    cell rev k=25 [15/16,31/32] depth 5 Sum_0=[1.50911310407e-5,1.50911310408e-5] Sum_+=[6.28268761137e-7,6.28268761138e-7] up(total)=1.57193998020e-5 < 0.999
+    cell rev k=25 [31/32,63/64] depth 6 Sum_0=[2.09051465383e-21,2.09051465384e-21] Sum_+=[8.69623364034e-4,8.69623364035e-4] up(total)=8.69623364035e-4 < 0.999
+    cell rev k=25 [63/64,127/128] depth 7 Sum_0=[3.14313082322e-65,3.14313082323e-65] Sum_+=[1.15589656654e-2,1.15589656655e-2] up(total)=1.15589656655e-2 < 0.999
+    cell rev k=25 [127/128,255/256] depth 8 Sum_0=[1.10070921988e-139,1.10070921989e-139] Sum_+=[2.73806339673e-3,2.73806339674e-3] up(total)=2.73806339674e-3 < 0.999
+    cell rev k=25 [255/256,1] depth 8 Sum_0=[9.77940496882e-200,9.77940496883e-200] Sum_+=[1.13507209153e-3,1.13507209154e-3] up(total)=1.13507209154e-3 < 0.999
+  rank 25 seconds 2.31
+rank 26 c>= 22 forward-count 2 count-max [9.275195315e-3,9.275195316e-3] forward 13 8 9.318189858e-1 reverse 9 8 3.072593120e-1
+  count k=26 i=1 n=22k=572: S_i=[9.97340425811e-1,9.97340425812e-1] > 0 | P_up=[5.63758476595e-5,5.63758476596e-5] < 1 | Q_down=[1.18870767236e-10,1.18870767237e-10] < 1 | L_cap=[3.11659230461e+0,3.11659230462e+0] | bud=[1.75710809278e-4,1.75710809279e-4] < 99/100 CERTIFIED (margin >= 9.89824e-1)
+  count k=26 i=2 n=22k=572: S_i=[9.97104130940e-1,9.97104130941e-1] > 0 | P_up=[5.30452585403e-3,5.30452585404e-3] < 1 | Q_down=[8.56577337149e-4,8.56577337150e-4] < 1 | lost=[3.32615068114e-1,3.32615068115e-1] < 1 | L_cap=[1.49838564256e+0,1.49838564257e+0] | bud=[9.27519531596e-3,9.27519531597e-3] < 99/100 CERTIFIED (margin >= 9.80724e-1)
+  forward (U_min=3, eta=1): cells 13, greatest depth 8, evaluated 25, splits 12 (refused 7, sum not below .999 5), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 9.3181898576841787131e-1 < 999/1000 on [63/64,127/128] (margin >= 6.71810e-2)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 1.93819e+0; greatest failing lower end over refusals -8.79537e-5 (straddling or undefined: 0); least lo(D_low) 1.12674e-3 and least g 1.62690e-2 over the roots of accepted cells
+  forward cover check (exact rationals): 13 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=26 [0,1/2] depth 1 Sum_0=[1.11104982596e-2,1.11104982597e-2] Sum_+=[7.78068125819e-15,7.78068125820e-15] up(total)=1.11104982597e-2 < 0.999
+    cell fwd k=26 [1/2,3/4] depth 2 Sum_0=[1.11509240983e-2,1.11509240984e-2] Sum_+=[2.61452473909e-7,2.61452473910e-7] up(total)=1.11511855508e-2 < 0.999
+    cell fwd k=26 [3/4,7/8] depth 3 Sum_0=[1.30958755940e-2,1.30958755941e-2] Sum_+=[8.52955862678e-3,8.52955862679e-3] up(total)=2.16254342209e-2 < 0.999
+    cell fwd k=26 [7/8,29/32] depth 5 Sum_0=[1.23368286913e-2,1.23368286914e-2] Sum_+=[1.04490155724e-1,1.04490155725e-1] up(total)=1.16826984416e-1 < 0.999
+    cell fwd k=26 [29/32,59/64] depth 6 Sum_0=[9.82478459928e-3,9.82478459929e-3] Sum_+=[3.17208939632e-1,3.17208939633e-1] up(total)=3.27033724232e-1 < 0.999
+    cell fwd k=26 [59/64,15/16] depth 6 Sum_0=[3.66087654995e-3,3.66087654996e-3] Sum_+=[6.73877010464e-1,6.73877010465e-1] up(total)=6.77537887015e-1 < 0.999
+    cell fwd k=26 [15/16,61/64] depth 6 Sum_0=[4.93613719785e-5,4.93613719786e-5] Sum_+=[3.98496242398e-1,3.98496242399e-1] up(total)=3.98545603770e-1 < 0.999
+    cell fwd k=26 [61/64,31/32] depth 6 Sum_0=[5.14454363631e-9,5.14454363632e-9] Sum_+=[4.73015184012e-1,4.73015184013e-1] up(total)=4.73015189158e-1 < 0.999
+    cell fwd k=26 [31/32,125/128] depth 7 Sum_0=[7.73453876962e-20,7.73453876963e-20] Sum_+=[3.00271385825e-2,3.00271385826e-2] up(total)=3.00271385826e-2 < 0.999
+    cell fwd k=26 [125/128,63/64] depth 7 Sum_0=[7.94870988458e-33,7.94870988459e-33] Sum_+=[7.94147621991e-2,7.94147621992e-2] up(total)=7.94147621992e-2 < 0.999
+    cell fwd k=26 [63/64,127/128] depth 7 Sum_0=[6.85223095934e-61,6.85223095935e-61] Sum_+=[9.31818985768e-1,9.31818985769e-1] up(total)=9.31818985769e-1 < 0.999
+    cell fwd k=26 [127/128,255/256] depth 8 Sum_0=[3.94925173865e-136,3.94925173866e-136] Sum_+=[3.40960527213e-2,3.40960527214e-2] up(total)=3.40960527214e-2 < 0.999
+    cell fwd k=26 [255/256,1] depth 8 Sum_0=[9.50293854702e-202,9.50293854703e-202] Sum_+=[2.55087900280e-3,2.55087900281e-3] up(total)=2.55087900281e-3 < 0.999
+  reverse (U_min=1, eta=21): cells 9, greatest depth 8, evaluated 17, splits 8 (refused 7, sum not below .999 1), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 3.0725931192090602392e-1 < 999/1000 on [7/8,15/16] (margin >= 6.91740e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 6.74514e+13; greatest failing lower end over refusals -8.79537e-5 (straddling or undefined: 0); least lo(D_low) 1.12674e-3 and least g 1.62690e-2 over the roots of accepted cells
+  reverse cover check (exact rationals): 9 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=26 [0,1/2] depth 1 Sum_0=[2.35439829141e-1,2.35439829142e-1] Sum_+=[1.22356065958e-160,1.22356065959e-160] up(total)=2.35439829142e-1 < 0.999
+    cell rev k=26 [1/2,3/4] depth 2 Sum_0=[2.35759444102e-1,2.35759444103e-1] Sum_+=[5.33781048833e-67,5.33781048834e-67] up(total)=2.35759444103e-1 < 0.999
+    cell rev k=26 [3/4,7/8] depth 3 Sum_0=[2.50455912614e-1,2.50455912615e-1] Sum_+=[1.06026338586e-30,1.06026338587e-30] up(total)=2.50455912615e-1 < 0.999
+    cell rev k=26 [7/8,15/16] depth 4 Sum_0=[3.07259311920e-1,3.07259311921e-1] Sum_+=[2.38023719236e-14,2.38023719237e-14] up(total)=3.07259311921e-1 < 0.999
+    cell rev k=26 [15/16,31/32] depth 5 Sum_0=[5.78086969371e-5,5.78086969372e-5] Sum_+=[3.60432072587e-7,3.60432072588e-7] up(total)=5.81691290098e-5 < 0.999
+    cell rev k=26 [31/32,63/64] depth 6 Sum_0=[2.22797753126e-19,2.22797753127e-19] Sum_+=[7.09802272965e-4,7.09802272966e-4] up(total)=7.09802272966e-4 < 0.999
+    cell rev k=26 [63/64,127/128] depth 7 Sum_0=[6.85223095934e-61,6.85223095935e-61] Sum_+=[1.26993342882e-2,1.26993342883e-2] up(total)=1.26993342883e-2 < 0.999
+    cell rev k=26 [127/128,255/256] depth 8 Sum_0=[3.94925173865e-136,3.94925173866e-136] Sum_+=[4.42175458015e-3,4.42175458016e-3] up(total)=4.42175458016e-3 < 0.999
+    cell rev k=26 [255/256,1] depth 8 Sum_0=[9.50293854702e-202,9.50293854703e-202] Sum_+=[2.55087900280e-3,2.55087900281e-3] up(total)=2.55087900281e-3 < 0.999
+  rank 26 seconds 2.62
+rank 27 c>= 22 forward-count 2 count-max [7.655831537e-3,7.655831538e-3] forward 14 8 8.831407769e-1 reverse 9 8 3.199477805e-1
+  count k=27 i=1 n=22k=594: S_i=[9.97533783056e-1,9.97533783057e-1] > 0 | P_up=[3.90384536541e-5,3.90384536542e-5] < 1 | Q_down=[4.55517651406e-11,4.55517651407e-11] < 1 | L_cap=[3.26157557330e+0,3.26157557331e+0] | bud=[1.27331986266e-4,1.27331986267e-4] < 99/100 CERTIFIED (margin >= 9.89872e-1)
+  count k=27 i=2 n=22k=594: S_i=[9.97314667373e-1,9.97314667374e-1] > 0 | P_up=[4.34877859586e-3,4.34877859587e-3] < 1 | Q_down=[6.43730256114e-4,6.43730256115e-4] < 1 | lost=[3.45346359684e-1,3.45346359685e-1] < 1 | L_cap=[1.52752530256e+0,1.52752530257e+0] | bud=[7.65583153741e-3,7.65583153742e-3] < 99/100 CERTIFIED (margin >= 9.82344e-1)
+  forward (U_min=3, eta=1): cells 14, greatest depth 8, evaluated 27, splits 13 (refused 7, sum not below .999 6), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 8.8314077686523872116e-1 < 999/1000 on [59/64,15/16] (margin >= 1.15859e-1)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 2.32018e-1; greatest failing lower end over refusals -6.58554e-5 (straddling or undefined: 0); least lo(D_low) 1.00200e-3 and least g 1.87879e-2 over the roots of accepted cells
+  forward cover check (exact rationals): 14 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=27 [0,1/2] depth 1 Sum_0=[1.30758439571e-2,1.30758439572e-2] Sum_+=[1.85264789741e-15,1.85264789742e-15] up(total)=1.30758439572e-2 < 0.999
+    cell fwd k=27 [1/2,3/4] depth 2 Sum_0=[1.31100570966e-2,1.31100570967e-2] Sum_+=[1.27794095035e-7,1.27794095036e-7] up(total)=1.31101848908e-2 < 0.999
+    cell fwd k=27 [3/4,7/8] depth 3 Sum_0=[1.50227444316e-2,1.50227444317e-2] Sum_+=[5.76529583095e-3,5.76529583096e-3] up(total)=2.07880402627e-2 < 0.999
+    cell fwd k=27 [7/8,29/32] depth 5 Sum_0=[1.44260699268e-2,1.44260699269e-2] Sum_+=[7.95082915031e-2,7.95082915032e-2] up(total)=9.39343614300e-2 < 0.999
+    cell fwd k=27 [29/32,59/64] depth 6 Sum_0=[1.18201594197e-2,1.18201594198e-2] Sum_+=[2.55138888542e-1,2.55138888543e-1] up(total)=2.66959047963e-1 < 0.999
+    cell fwd k=27 [59/64,15/16] depth 6 Sum_0=[7.57465682396e-3,7.57465682397e-3] Sum_+=[8.75566120041e-1,8.75566120042e-1] up(total)=8.83140776866e-1 < 0.999
+    cell fwd k=27 [15/16,61/64] depth 6 Sum_0=[1.61945775303e-4,1.61945775304e-4] Sum_+=[4.95527025257e-1,4.95527025258e-1] up(total)=4.95688971034e-1 < 0.999
+    cell fwd k=27 [61/64,31/32] depth 6 Sum_0=[4.19419325858e-8,4.19419325859e-8] Sum_+=[5.60829277155e-1,5.60829277156e-1] up(total)=5.60829319098e-1 < 0.999
+    cell fwd k=27 [31/32,125/128] depth 7 Sum_0=[5.92190950398e-18,5.92190950399e-18] Sum_+=[3.55443742242e-2,3.55443742243e-2] up(total)=3.55443742243e-2 < 0.999
+    cell fwd k=27 [125/128,63/64] depth 7 Sum_0=[5.33655950766e-30,5.33655950767e-30] Sum_+=[9.27513485135e-2,9.27513485136e-2] up(total)=9.27513485136e-2 < 0.999
+    cell fwd k=27 [63/64,253/256] depth 8 Sum_0=[2.07740390430e-58,2.07740390431e-58] Sum_+=[5.15159444728e-3,5.15159444729e-3] up(total)=5.15159444729e-3 < 0.999
+    cell fwd k=27 [253/256,127/128] depth 8 Sum_0=[4.22887771480e-86,4.22887771481e-86] Sum_+=[1.53611398001e-2,1.53611398002e-2] up(total)=1.53611398002e-2 < 0.999
+    cell fwd k=27 [127/128,255/256] depth 8 Sum_0=[3.56631668991e-132,3.56631668992e-132] Sum_+=[5.66930081196e-2,5.66930081197e-2] up(total)=5.66930081197e-2 < 0.999
+    cell fwd k=27 [255/256,1] depth 8 Sum_0=[4.40650989256e-203,4.40650989257e-203] Sum_+=[5.67427786361e-3,5.67427786362e-3] up(total)=5.67427786362e-3 < 0.999
+  reverse (U_min=1, eta=21): cells 9, greatest depth 8, evaluated 17, splits 8 (refused 7, sum not below .999 1), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 3.1994778040963717562e-1 < 999/1000 on [7/8,15/16] (margin >= 6.79052e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 1.12678e+31; greatest failing lower end over refusals -6.58554e-5 (straddling or undefined: 0); least lo(D_low) 1.00200e-3 and least g 1.54155e-2 over the roots of accepted cells
+  reverse cover check (exact rationals): 9 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=27 [0,1/2] depth 1 Sum_0=[2.49958525692e-1,2.49958525693e-1] Sum_+=[7.60567749121e-167,7.60567749122e-167] up(total)=2.49958525693e-1 < 0.999
+    cell rev k=27 [1/2,3/4] depth 2 Sum_0=[2.50205125705e-1,2.50205125706e-1] Sum_+=[1.38414191630e-69,1.38414191631e-69] up(total)=2.50205125706e-1 < 0.999
+    cell rev k=27 [3/4,7/8] depth 3 Sum_0=[2.63484696481e-1,2.63484696482e-1] Sum_+=[6.69382076895e-32,6.69382076896e-32] up(total)=2.63484696482e-1 < 0.999
+    cell rev k=27 [7/8,15/16] depth 4 Sum_0=[3.19947780409e-1,3.19947780410e-1] Sum_+=[6.50827243032e-15,6.50827243033e-15] up(total)=3.19947780410e-1 < 0.999
+    cell rev k=27 [15/16,31/32] depth 5 Sum_0=[1.83717984368e-4,1.83717984369e-4] Sum_+=[2.05786849281e-7,2.05786849282e-7] up(total)=1.83923771218e-4 < 0.999
+    cell rev k=27 [31/32,63/64] depth 6 Sum_0=[1.42540803005e-17,1.42540803006e-17] Sum_+=[5.73134051728e-4,5.73134051729e-4] up(total)=5.73134051729e-4 < 0.999
+    cell rev k=27 [63/64,127/128] depth 7 Sum_0=[9.48702472293e-57,9.48702472294e-57] Sum_+=[1.34972711244e-2,1.34972711245e-2] up(total)=1.34972711245e-2 < 0.999
+    cell rev k=27 [127/128,255/256] depth 8 Sum_0=[3.56631668991e-132,3.56631668992e-132] Sum_+=[6.76124840913e-3,6.76124840914e-3] up(total)=6.76124840914e-3 < 0.999
+    cell rev k=27 [255/256,1] depth 8 Sum_0=[4.40650989256e-203,4.40650989257e-203] Sum_+=[5.67427786361e-3,5.67427786362e-3] up(total)=5.67427786362e-3 < 0.999
+  rank 27 seconds 2.91
+rank 28 c>= 22 forward-count 2 count-max [6.328991628e-3,6.328991629e-3] forward 15 8 6.635750626e-1 reverse 9 8 3.324892400e-1
+  count k=28 i=1 n=22k=616: S_i=[9.97706795725e-1,9.97706795726e-1] > 0 | P_up=[2.70379649309e-5,2.70379649310e-5] < 1 | Q_down=[1.74437948191e-11,1.74437948192e-11] < 1 | L_cap=[3.41330344094e+0,3.41330344095e+0] | bud=[9.22913336439e-5,9.22913336440e-5] < 99/100 CERTIFIED (margin >= 9.89907e-1)
+  count k=28 i=2 n=22k=616: S_i=[9.97503051677e-1,9.97503051678e-1] > 0 | P_up=[3.56595484304e-3,3.56595484305e-3] < 1 | Q_down=[4.83770554089e-4,4.83770554090e-4] < 1 | lost=[3.58077664854e-1,3.58077664855e-1] < 1 | L_cap=[1.55782085347e+0,1.55782085348e+0] | bud=[6.32899162864e-3,6.32899162865e-3] < 99/100 CERTIFIED (margin >= 9.83671e-1)
+  forward (U_min=3, eta=1): cells 15, greatest depth 8, evaluated 29, splits 14 (refused 7, sum not below .999 7), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 6.6357506255465885147e-1 < 999/1000 on [61/64,31/32] (margin >= 3.35424e-1)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 9.26169e-2; greatest failing lower end over refusals -7.89611e-5 (straddling or undefined: 0); least lo(D_low) 8.94878e-4 and least g 1.74086e-2 over the roots of accepted cells
+  forward cover check (exact rationals): 15 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=28 [0,1/2] depth 1 Sum_0=[1.52170249028e-2,1.52170249029e-2] Sum_+=[4.40251653974e-16,4.40251653975e-16] up(total)=1.52170249029e-2 < 0.999
+    cell fwd k=28 [1/2,3/4] depth 2 Sum_0=[1.52457119033e-2,1.52457119034e-2] Sum_+=[6.24937637681e-8,6.24937637682e-8] up(total)=1.52457743972e-2 < 0.999
+    cell fwd k=28 [3/4,7/8] depth 3 Sum_0=[1.71108119284e-2,1.71108119285e-2] Sum_+=[3.90749942986e-3,3.90749942987e-3] up(total)=2.10183113584e-2 < 0.999
+    cell fwd k=28 [7/8,29/32] depth 5 Sum_0=[1.66813049175e-2,1.66813049176e-2] Sum_+=[6.04796599865e-2,6.04796599866e-2] up(total)=7.71609649041e-2 < 0.999
+    cell fwd k=28 [29/32,59/64] depth 6 Sum_0=[1.40146383920e-2,1.40146383921e-2] Sum_+=[2.05266649380e-1,2.05266649381e-1] up(total)=2.19281287773e-1 < 0.999
+    cell fwd k=28 [59/64,119/128] depth 7 Sum_0=[1.10123105462e-2,1.10123105463e-2] Sum_+=[3.31231580384e-1,3.31231580385e-1] up(total)=3.42243890931e-1 < 0.999
+    cell fwd k=28 [119/128,15/16] depth 7 Sum_0=[3.31933268488e-3,3.31933268489e-3] Sum_+=[2.42013058746e-1,2.42013058747e-1] up(total)=2.45332391432e-1 < 0.999
+    cell fwd k=28 [15/16,61/64] depth 6 Sum_0=[4.50730462813e-4,4.50730462814e-4] Sum_+=[6.14927292099e-1,6.14927292100e-1] up(total)=6.15378022562e-1 < 0.999
+    cell fwd k=28 [61/64,31/32] depth 6 Sum_0=[2.61111136540e-7,2.61111136541e-7] Sum_+=[6.63574801443e-1,6.63574801444e-1] up(total)=6.63575062555e-1 < 0.999
+    cell fwd k=28 [31/32,125/128] depth 7 Sum_0=[2.78234861472e-16,2.78234861473e-16] Sum_+=[4.18056755848e-2,4.18056755849e-2] up(total)=4.18056755849e-2 < 0.999
+    cell fwd k=28 [125/128,63/64] depth 7 Sum_0=[1.95020493568e-27,1.95020493569e-27] Sum_+=[1.07182432492e-1,1.07182432493e-1] up(total)=1.07182432493e-1 < 0.999
+    cell fwd k=28 [63/64,253/256] depth 8 Sum_0=[2.74589035165e-54,2.74589035166e-54] Sum_+=[6.14677612132e-3,6.14677612133e-3] up(total)=6.14677612133e-3 < 0.999
+    cell fwd k=28 [253/256,127/128] depth 8 Sum_0=[2.62504544992e-81,2.62504544993e-81] Sum_+=[1.94949187578e-2,1.94949187579e-2] up(total)=1.94949187579e-2 < 0.999
+    cell fwd k=28 [127/128,255/256] depth 8 Sum_0=[6.61068885435e-128,6.61068885436e-128] Sum_+=[8.98452192267e-2,8.98452192268e-2] up(total)=8.98452192268e-2 < 0.999
+    cell fwd k=28 [255/256,1] depth 8 Sum_0=[9.33088449032e-204,9.33088449033e-204] Sum_+=[1.24134473704e-2,1.24134473705e-2] up(total)=1.24134473705e-2 < 0.999
+  reverse (U_min=1, eta=21): cells 9, greatest depth 8, evaluated 17, splits 8 (refused 7, sum not below .999 1), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 3.3248923991515649979e-1 < 999/1000 on [7/8,15/16] (margin >= 6.66510e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 2.36987e+60; greatest failing lower end over refusals -7.89611e-5 (straddling or undefined: 0); least lo(D_low) 8.94878e-4 and least g 1.46770e-2 over the roots of accepted cells
+  reverse cover check (exact rationals): 9 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=28 [0,1/2] depth 1 Sum_0=[2.64426074518e-1,2.64426074519e-1] Sum_+=[4.71591954425e-173,4.71591954426e-173] up(total)=2.64426074519e-1 < 0.999
+    cell rev k=28 [1/2,3/4] depth 2 Sum_0=[2.64616038592e-1,2.64616038593e-1] Sum_+=[3.58499377369e-72,3.58499377370e-72] up(total)=2.64616038593e-1 < 0.999
+    cell rev k=28 [3/4,7/8] depth 3 Sum_0=[2.76589856369e-1,2.76589856370e-1] Sum_+=[4.22318615338e-33,4.22318615339e-33] up(total)=2.76589856370e-1 < 0.999
+    cell rev k=28 [7/8,15/16] depth 4 Sum_0=[3.32489239915e-1,3.32489239916e-1] Sum_+=[1.77290367720e-15,1.77290367721e-15] up(total)=3.32489239916e-1 < 0.999
+    cell rev k=28 [15/16,31/32] depth 5 Sum_0=[4.98755904093e-4,4.98755904094e-4] Sum_+=[1.16999245416e-7,1.16999245417e-7] up(total)=4.98872903340e-4 < 0.999
+    cell rev k=28 [31/32,63/64] depth 6 Sum_0=[5.77923159900e-16,5.77923159901e-16] Sum_+=[4.58704128774e-4,4.58704128775e-4] up(total)=4.58704128776e-4 < 0.999
+    cell rev k=28 [63/64,127/128] depth 7 Sum_0=[7.90970298973e-53,7.90970298974e-53] Sum_+=[1.39536281937e-2,1.39536281938e-2] up(total)=1.39536281938e-2 < 0.999
+    cell rev k=28 [127/128,255/256] depth 8 Sum_0=[6.61068885435e-128,6.61068885436e-128] Sum_+=[9.82542591758e-3,9.82542591759e-3] up(total)=9.82542591759e-3 < 0.999
+    cell rev k=28 [255/256,1] depth 8 Sum_0=[9.33088449032e-204,9.33088449033e-204] Sum_+=[1.24134473704e-2,1.24134473705e-2] up(total)=1.24134473705e-2 < 0.999
+  rank 28 seconds 3.17
+rank 29 c>= 22 forward-count 2 count-max [5.239816001e-3,5.239816002e-3] forward 14 8 9.086237201e-1 reverse 9 8 3.448929062e-1
+  count k=29 i=1 n=22k=638: S_i=[9.97862220985e-1,9.97862220986e-1] > 0 | P_up=[1.87296110895e-5,1.87296110896e-5] < 1 | Q_down=[6.67579336604e-12,6.67579336605e-12] < 1 | L_cap=[3.57208966487e+0,3.57208966488e+0] | bud=[6.69051271534e-5,6.69051271535e-5] < 99/100 CERTIFIED (margin >= 9.89933e-1)
+  count k=29 i=2 n=22k=638: S_i=[9.97672285987e-1,9.97672285988e-1] > 0 | P_up=[2.92457704582e-3,2.92457704583e-3] < 1 | Q_down=[3.63557656079e-4,3.63557656080e-4] < 1 | lost=[3.70808982212e-1,3.70808982213e-1] < 1 | L_cap=[1.58934245996e+0,1.58934245997e+0] | bud=[5.23981600112e-3,5.23981600113e-3] < 99/100 CERTIFIED (margin >= 9.84760e-1)
+  forward (U_min=3, eta=1): cells 14, greatest depth 8, evaluated 27, splits 13 (refused 8, sum not below .999 5), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 9.0862372000414977125e-1 < 999/1000 on [59/64,15/16] (margin >= 9.03762e-2)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 5.31203e-1; greatest failing lower end over refusals -9.79014e-5 (straddling or undefined: 0); least lo(D_low) 8.02371e-4 and least g 1.62020e-2 over the roots of accepted cells
+  forward cover check (exact rationals): 14 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=29 [0,1/2] depth 1 Sum_0=[1.75306341242e-2,1.75306341243e-2] Sum_+=[1.04422011020e-16,1.04422011021e-16] up(total)=1.75306341243e-2 < 0.999
+    cell fwd k=29 [1/2,3/4] depth 2 Sum_0=[1.75544871099e-2,1.75544871100e-2] Sum_+=[3.05671789612e-8,3.05671789613e-8] up(total)=1.75545176772e-2 < 0.999
+    cell fwd k=29 [3/4,7/8] depth 3 Sum_0=[1.93592206231e-2,1.93592206232e-2] Sum_+=[2.65553842591e-3,2.65553842592e-3] up(total)=2.20147590492e-2 < 0.999
+    cell fwd k=29 [7/8,29/32] depth 5 Sum_0=[1.90971467146e-2,1.90971467147e-2] Sum_+=[4.59901562576e-2,4.59901562577e-2] up(total)=6.50873029723e-2 < 0.999
+    cell fwd k=29 [29/32,59/64] depth 6 Sum_0=[1.64016248393e-2,1.64016248394e-2] Sum_+=[1.65166522357e-1,1.65166522358e-1] up(total)=1.81568147197e-1 < 0.999
+    cell fwd k=29 [59/64,15/16] depth 6 Sum_0=[1.58060670621e-2,1.58060670622e-2] Sum_+=[8.92817652941e-1,8.92817652942e-1] up(total)=9.08623720005e-1 < 0.999
+    cell fwd k=29 [15/16,61/64] depth 6 Sum_0=[1.09211506381e-3,1.09211506382e-3] Sum_+=[7.62356784161e-1,7.62356784162e-1] up(total)=7.63448899225e-1 < 0.999
+    cell fwd k=29 [61/64,31/32] depth 6 Sum_0=[1.29042367688e-6,1.29042367689e-6] Sum_+=[7.84159985318e-1,7.84159985319e-1] up(total)=7.84161275743e-1 < 0.999
+    cell fwd k=29 [31/32,125/128] depth 7 Sum_0=[8.48773795918e-15,8.48773795919e-15] Sum_+=[4.89000126780e-2,4.89000126781e-2] up(total)=4.89000126782e-2 < 0.999
+    cell fwd k=29 [125/128,63/64] depth 7 Sum_0=[4.06019991863e-25,4.06019991864e-25] Sum_+=[1.22778614844e-1,1.22778614845e-1] up(total)=1.22778614845e-1 < 0.999
+    cell fwd k=29 [63/64,253/256] depth 8 Sum_0=[2.02370516635e-50,2.02370516636e-50] Sum_+=[7.23316849449e-3,7.23316849450e-3] up(total)=7.23316849450e-3 < 0.999
+    cell fwd k=29 [253/256,127/128] depth 8 Sum_0=[1.23617004401e-76,1.23617004402e-76] Sum_+=[2.41255549844e-2,2.41255549845e-2] up(total)=2.41255549845e-2 < 0.999
+    cell fwd k=29 [127/128,255/256] depth 8 Sum_0=[2.08443671333e-123,2.08443671334e-123] Sum_+=[1.36385299687e-1,1.36385299688e-1] up(total)=1.36385299688e-1 < 0.999
+    cell fwd k=29 [255/256,1] depth 8 Sum_0=[8.49283672960e-204,8.49283672961e-204] Sum_+=[2.65765953109e-2,2.65765953110e-2] up(total)=2.65765953110e-2 < 0.999
+  reverse (U_min=1, eta=21): cells 9, greatest depth 8, evaluated 17, splits 8 (refused 8, sum not below .999 0), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 3.4489290617281129954e-1 < 999/1000 on [7/8,15/16] (margin >= 6.54107e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum none; greatest failing lower end over refusals -9.79014e-5 (straddling or undefined: 0); least lo(D_low) 8.02371e-4 and least g 1.40334e-2 over the roots of accepted cells
+  reverse cover check (exact rationals): 9 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=29 [0,1/2] depth 1 Sum_0=[2.78831461946e-1,2.78831461947e-1] Sum_+=[2.91731583545e-179,2.91731583546e-179] up(total)=2.78831461947e-1 < 0.999
+    cell rev k=29 [1/2,3/4] depth 2 Sum_0=[2.78977589899e-1,2.78977589900e-1] Sum_+=[9.27442690995e-75,9.27442690996e-75] up(total)=2.78977589900e-1 < 0.999
+    cell rev k=29 [3/4,7/8] depth 3 Sum_0=[2.89753661186e-1,2.89753661187e-1] Sum_+=[2.66302838483e-34,2.66302838484e-34] up(total)=2.89753661187e-1 < 0.999
+    cell rev k=29 [7/8,15/16] depth 4 Sum_0=[3.44892906172e-1,3.44892906173e-1] Sum_+=[4.81301305709e-16,4.81301305710e-16] up(total)=3.44892906173e-1 < 0.999
+    cell rev k=29 [15/16,31/32] depth 5 Sum_0=[1.18505472175e-3,1.18505472176e-3] Sum_+=[6.62773179806e-8,6.62773179807e-8] up(total)=1.18512099907e-3 < 0.999
+    cell rev k=29 [31/32,63/64] depth 6 Sum_0=[1.56200265295e-14,1.56200265296e-14] Sum_+=[3.64442222767e-4,3.64442222768e-4] up(total)=3.64442222783e-4 < 0.999
+    cell rev k=29 [63/64,127/128] depth 7 Sum_0=[3.85686568031e-49,3.85686568032e-49] Sum_+=[1.40952816993e-2,1.40952816994e-2] up(total)=1.40952816994e-2 < 0.999
+    cell rev k=29 [127/128,255/256] depth 8 Sum_0=[2.08443671333e-123,2.08443671334e-123] Sum_+=[1.36266443874e-2,1.36266443875e-2] up(total)=1.36266443875e-2 < 0.999
+    cell rev k=29 [255/256,1] depth 8 Sum_0=[8.49283672960e-204,8.49283672961e-204] Sum_+=[2.65765953109e-2,2.65765953110e-2] up(total)=2.65765953110e-2 < 0.999
+  rank 29 seconds 3.37
+rank 30 c>= 22 forward-count 2 count-max [4.344174590e-3,4.344174591e-3] forward 14 8 9.476353436e-1 reverse 9 8 3.571687549e-1
+  count k=30 i=1 n=22k=660: S_i=[9.98002364276e-1,9.98002364277e-1] > 0 | P_up=[1.29762593605e-5,1.29762593606e-5] < 1 | Q_down=[2.55334455276e-12,2.55334455277e-12] < 1 | L_cap=[3.73826259842e+0,3.73826259843e+0] | bud=[4.85093040494e-5,4.85093040495e-5] < 99/100 CERTIFIED (margin >= 9.89951e-1)
+  count k=30 i=2 n=22k=660: S_i=[9.97824880572e-1,9.97824880573e-1] > 0 | P_up=[2.39894933752e-3,2.39894933753e-3] < 1 | Q_down=[2.73215717345e-4,2.73215717346e-4] < 1 | lost=[3.83540310537e-1,3.83540310538e-1] < 1 | L_cap=[1.62216608335e+0,1.62216608336e+0] | bud=[4.34417459057e-3,4.34417459058e-3] < 99/100 CERTIFIED (margin >= 9.85655e-1)
+  forward (U_min=3, eta=1): cells 14, greatest depth 8, evaluated 27, splits 13 (refused 8, sum not below .999 5), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 9.4763534354646540449e-1 < 999/1000 on [15/16,61/64] (margin >= 5.13646e-2)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 2.43799e-1; greatest failing lower end over refusals -2.23528e-5 (straddling or undefined: 0); least lo(D_low) 7.22079e-4 and least g 1.51444e-2 over the roots of accepted cells
+  forward cover check (exact rationals): 14 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=30 [0,1/2] depth 1 Sum_0=[2.00122738521e-2,2.00122738522e-2] Sum_+=[2.47236249015e-17,2.47236249016e-17] up(total)=2.00122738522e-2 < 0.999
+    cell fwd k=30 [1/2,3/4] depth 2 Sum_0=[2.00319583270e-2,2.00319583271e-2] Sum_+=[1.49512483408e-8,1.49512483409e-8] up(total)=2.00319732783e-2 < 0.999
+    cell fwd k=30 [3/4,7/8] depth 3 Sum_0=[2.17660591055e-2,2.17660591056e-2] Sum_+=[1.80951197819e-3,1.80951197820e-3] up(total)=2.35755710838e-2 < 0.999
+    cell fwd k=30 [7/8,29/32] depth 5 Sum_0=[2.16677862927e-2,2.16677862928e-2] Sum_+=[3.49613827108e-2,3.49613827109e-2] up(total)=5.66291690036e-2 < 0.999
+    cell fwd k=30 [29/32,59/64] depth 6 Sum_0=[1.89732464615e-2,1.89732464616e-2] Sum_+=[1.32904450562e-1,1.32904450563e-1] up(total)=1.51877697024e-1 < 0.999
+    cell fwd k=30 [59/64,15/16] depth 6 Sum_0=[1.83934313718e-2,1.83934313719e-2] Sum_+=[7.40596456356e-1,7.40596456357e-1] up(total)=7.58989887729e-1 < 0.999
+    cell fwd k=30 [15/16,61/64] depth 6 Sum_0=[2.35349954188e-3,2.35349954189e-3] Sum_+=[9.45281844004e-1,9.45281844005e-1] up(total)=9.47635343547e-1 < 0.999
+    cell fwd k=30 [61/64,31/32] depth 6 Sum_0=[5.23192919258e-6,5.23192919259e-6] Sum_+=[9.26164001152e-1,9.26164001153e-1] up(total)=9.26169233082e-1 < 0.999
+    cell fwd k=30 [31/32,125/128] depth 7 Sum_0=[1.76933754495e-13,1.76933754496e-13] Sum_+=[5.69267704216e-2,5.69267704217e-2] up(total)=5.69267704218e-2 < 0.999
+    cell fwd k=30 [125/128,63/64] depth 7 Sum_0=[5.04891087226e-23,5.04891087227e-23] Sum_+=[1.39626654123e-1,1.39626654124e-1] up(total)=1.39626654124e-1 < 0.999
+    cell fwd k=30 [63/64,253/256] depth 8 Sum_0=[8.24532048070e-47,8.24532048071e-47] Sum_+=[8.41257763504e-3,8.41257763505e-3] up(total)=8.41257763505e-3 < 0.999
+    cell fwd k=30 [253/256,127/128] depth 8 Sum_0=[4.04777020641e-72,4.04777020642e-72] Sum_+=[2.92200280625e-2,2.92200280626e-2] up(total)=2.92200280626e-2 < 0.999
+    cell fwd k=30 [127/128,255/256] depth 8 Sum_0=[9.43518023879e-119,9.43518023880e-119] Sum_+=[1.99325742632e-1,1.99325742633e-1] up(total)=1.99325742633e-1 < 0.999
+    cell fwd k=30 [255/256,1] depth 8 Sum_0=[3.08364170338e-203,3.08364170339e-203] Sum_+=[5.55293061918e-2,5.55293061919e-2] up(total)=5.55293061919e-2 < 0.999
+  reverse (U_min=1, eta=21): cells 9, greatest depth 8, evaluated 17, splits 8 (refused 8, sum not below .999 0), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 3.5716875483292128800e-1 < 999/1000 on [7/8,15/16] (margin >= 6.41831e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum none; greatest failing lower end over refusals -2.23528e-5 (straddling or undefined: 0); least lo(D_low) 7.22079e-4 and least g 1.34687e-2 over the roots of accepted cells
+  reverse cover check (exact rationals): 9 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=30 [0,1/2] depth 1 Sum_0=[2.93165904342e-1,2.93165904343e-1] Sum_+=[1.80075478248e-185,1.80075478249e-185] up(total)=2.93165904343e-1 < 0.999
+    cell rev k=30 [1/2,3/4] depth 2 Sum_0=[2.93278168133e-1,2.93278168134e-1] Sum_+=[2.39652624389e-77,2.39652624390e-77] up(total)=2.93278168134e-1 < 0.999
+    cell rev k=30 [3/4,7/8] depth 3 Sum_0=[3.02959963285e-1,3.02959963286e-1] Sum_+=[1.67852681836e-35,1.67852681837e-35] up(total)=3.02959963286e-1 < 0.999
+    cell rev k=30 [7/8,15/16] depth 4 Sum_0=[3.57168754832e-1,3.57168754833e-1] Sum_+=[1.30253439405e-16,1.30253439406e-16] up(total)=3.57168754833e-1 < 0.999
+    cell rev k=30 [15/16,31/32] depth 5 Sum_0=[2.51457062061e-3,2.51457062062e-3] Sum_+=[3.74296201482e-8,3.74296201483e-8] up(total)=2.51460805024e-3 < 0.999
+    cell rev k=30 [31/32,63/64] depth 6 Sum_0=[2.94768422549e-13,2.94768422550e-13] Sum_+=[2.87784016449e-4,2.87784016450e-4] up(total)=2.87784016745e-4 < 0.999
+    cell rev k=30 [63/64,127/128] depth 7 Sum_0=[1.08839317089e-45,1.08839317090e-45] Sum_+=[1.39647970106e-2,1.39647970107e-2] up(total)=1.39647970107e-2 < 0.999
+    cell rev k=30 [127/128,255/256] depth 8 Sum_0=[9.43518023879e-119,9.43518023880e-119] Sum_+=[1.81146449910e-2,1.81146449911e-2] up(total)=1.81146449911e-2 < 0.999
+    cell rev k=30 [255/256,1] depth 8 Sum_0=[3.08364170338e-203,3.08364170339e-203] Sum_+=[5.55293061918e-2,5.55293061919e-2] up(total)=5.55293061919e-2 < 0.999
+  rank 30 seconds 3.42
+rank 31 c>= 22 forward-count 2 count-max [3.606467741e-3,3.606467742e-3] forward 16 8 6.365311142e-1 reverse 9 8 3.693269555e-1
+  count k=31 i=1 n=22k=682: S_i=[9.98129165294e-1,9.98129165295e-1] > 0 | P_up=[8.99145266228e-6,8.99145266229e-6] < 1 | Q_down=[9.76061629847e-13,9.76061629848e-13] < 1 | L_cap=[3.91216586987e+0,3.91216586988e+0] | bud=[3.51763743311e-5,3.51763743312e-5] < 99/100 CERTIFIED (margin >= 9.89964e-1)
+  count k=31 i=2 n=22k=682: S_i=[9.97962947466e-1,9.97962947467e-1] > 0 | P_up=[1.96808108900e-3,1.96808108901e-3] < 1 | Q_down=[2.05322587034e-4,2.05322587035e-4] < 1 | lost=[3.96271648765e-1,3.96271648766e-1] < 1 | L_cap=[1.65637409267e+0,1.65637409268e+0] | bud=[3.60646774143e-3,3.60646774144e-3] < 99/100 CERTIFIED (margin >= 9.86393e-1)
+  forward (U_min=3, eta=1): cells 16, greatest depth 8, evaluated 31, splits 15 (refused 8, sum not below .999 7), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 6.3653111413482201581e-1 < 999/1000 on [59/64,15/16] (margin >= 3.62468e-1)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 1.58345e-2; greatest failing lower end over refusals -2.74317e-6 (straddling or undefined: 0); least lo(D_low) 6.52058e-4 and least g 1.42153e-2 over the roots of accepted cells
+  forward cover check (exact rationals): 16 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=31 [0,1/2] depth 1 Sum_0=[2.26567451499e-2,2.26567451500e-2] Sum_+=[5.84391278168e-18,5.84391278169e-18] up(total)=2.26567451500e-2 < 0.999
+    cell fwd k=31 [1/2,3/4] depth 2 Sum_0=[2.26728792313e-2,2.26728792314e-2] Sum_+=[7.31196924256e-9,7.31196924257e-9] up(total)=2.26728865434e-2 < 0.999
+    cell fwd k=31 [3/4,7/8] depth 3 Sum_0=[2.43284740846e-2,2.43284740847e-2] Sum_+=[1.23620714017e-3,1.23620714018e-3] up(total)=2.55646812249e-2 < 0.999
+    cell fwd k=31 [7/8,29/32] depth 5 Sum_0=[2.43871461912e-2,2.43871461913e-2] Sum_+=[2.65704404220e-2,2.65704404221e-2] up(total)=5.09575866133e-2 < 0.999
+    cell fwd k=31 [29/32,59/64] depth 6 Sum_0=[2.17207603039e-2,2.17207603040e-2] Sum_+=[1.06936858395e-1,1.06936858396e-1] up(total)=1.28657618700e-1 < 0.999
+    cell fwd k=31 [59/64,15/16] depth 6 Sum_0=[2.11699830982e-2,2.11699830983e-2] Sum_+=[6.15361131036e-1,6.15361131037e-1] up(total)=6.36531114135e-1 < 0.999
+    cell fwd k=31 [15/16,121/128] depth 7 Sum_0=[4.50480143983e-3,4.50480143984e-3] Sum_+=[2.82516786619e-1,2.82516786620e-1] up(total)=2.87021588060e-1 < 0.999
+    cell fwd k=31 [121/128,61/64] depth 7 Sum_0=[4.99783212609e-4,4.99783212610e-4] Sum_+=[1.54863429876e-1,1.54863429877e-1] up(total)=1.55363213090e-1 < 0.999
+    cell fwd k=31 [61/64,123/128] depth 7 Sum_0=[1.65744165774e-5,1.65744165775e-5] Sum_+=[9.11380611603e-2,9.11380611604e-2] up(total)=9.11546355770e-2 < 0.999
+    cell fwd k=31 [123/128,31/32] depth 7 Sum_0=[6.08480566261e-8,6.08480566262e-8] Sum_+=[6.38433716122e-2,6.38433716123e-2] up(total)=6.38434324604e-2 < 0.999
+    cell fwd k=31 [31/32,125/128] depth 7 Sum_0=[2.63830615079e-12,2.63830615080e-12] Sum_+=[6.59968651232e-2,6.59968651233e-2] up(total)=6.59968651259e-2 < 0.999
+    cell fwd k=31 [125/128,63/64] depth 7 Sum_0=[3.92953120291e-21,3.92953120292e-21] Sum_+=[1.57828680108e-1,1.57828680109e-1] up(total)=1.57828680109e-1 < 0.999
+    cell fwd k=31 [63/64,253/256] depth 8 Sum_0=[1.86948366596e-43,1.86948366597e-43] Sum_+=[9.68782415050e-3,9.68782415051e-3] up(total)=9.68782415051e-3 < 0.999
+    cell fwd k=31 [253/256,127/128] depth 8 Sum_0=[8.65719240883e-68,8.65719240884e-68] Sum_+=[3.47450202199e-2,3.47450202200e-2] up(total)=3.47450202200e-2 < 0.999
+    cell fwd k=31 [127/128,255/256] depth 8 Sum_0=[5.27506810656e-114,5.27506810657e-114] Sum_+=[2.81850233273e-1,2.81850233274e-1] up(total)=2.81850233274e-1 < 0.999
+    cell fwd k=31 [255/256,1] depth 8 Sum_0=[4.09789848113e-202,4.09789848114e-202] Sum_+=[1.13252547613e-1,1.13252547614e-1] up(total)=1.13252547614e-1 < 0.999
+  reverse (U_min=1, eta=21): cells 9, greatest depth 8, evaluated 17, splits 8 (refused 8, sum not below .999 0), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 3.6932695546554647621e-1 < 999/1000 on [7/8,15/16] (margin >= 6.29673e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum none; greatest failing lower end over refusals -2.74317e-6 (straddling or undefined: 0); least lo(D_low) 6.52058e-4 and least g 1.29698e-2 over the roots of accepted cells
+  reverse cover check (exact rationals): 9 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=31 [0,1/2] depth 1 Sum_0=[3.07422446665e-1,3.07422446666e-1] Sum_+=[1.10927470354e-191,1.10927470355e-191] up(total)=3.07422446666e-1 < 0.999
+    cell rev k=31 [1/2,3/4] depth 2 Sum_0=[3.07508594340e-1,3.07508594341e-1] Sum_+=[6.18561615594e-80,6.18561615595e-80] up(total)=3.07508594341e-1 < 0.999
+    cell rev k=31 [3/4,7/8] depth 3 Sum_0=[3.16194116473e-1,3.16194116474e-1] Sum_+=[1.05762650705e-36,1.05762650706e-36] up(total)=3.16194116474e-1 < 0.999
+    cell rev k=31 [7/8,15/16] depth 4 Sum_0=[3.69326955465e-1,3.69326955466e-1] Sum_+=[3.51495238357e-17,3.51495238358e-17] up(total)=3.69326955466e-1 < 0.999
+    cell rev k=31 [15/16,31/32] depth 5 Sum_0=[4.84582407456e-3,4.84582407457e-3] Sum_+=[2.10862103479e-8,2.10862103480e-8] up(total)=4.84584516078e-3 < 0.999
+    cell rev k=31 [31/32,63/64] depth 6 Sum_0=[4.04946809493e-12,4.04946809494e-12] Sum_+=[2.26079768568e-4,2.26079768569e-4] up(total)=2.26079772618e-4 < 0.999
+    cell rev k=31 [63/64,127/128] depth 7 Sum_0=[1.78395980246e-42,1.78395980247e-42] Sum_+=[1.36117837489e-2,1.36117837490e-2] up(total)=1.36117837490e-2 < 0.999
+    cell rev k=31 [127/128,255/256] depth 8 Sum_0=[5.27506810656e-114,5.27506810657e-114] Sum_+=[2.31811948601e-2,2.31811948602e-2] up(total)=2.31811948602e-2 < 0.999
+    cell rev k=31 [255/256,1] depth 8 Sum_0=[4.09789848113e-202,4.09789848114e-202] Sum_+=[1.13252547613e-1,1.13252547614e-1] up(total)=1.13252547614e-1 < 0.999
+  rank 31 seconds 3.85
+rank 32 c>= 22 forward-count 2 count-max [2.997901716e-3,2.997901717e-3] forward 15 8 8.334499003e-1 reverse 9 8 3.813774859e-1
+  count k=32 i=1 n=22k=704: S_i=[9.98244265476e-1,9.98244265477e-1] > 0 | P_up=[6.23109234661e-6,6.23109234662e-6] < 1 | Q_down=[3.72924930034e-13,3.72924930035e-13] < 1 | L_cap=[4.09415909303e+0,4.09415909304e+0] | bud=[2.55112438801e-5,2.55112438802e-5] < 99/100 CERTIFIED (margin >= 9.89974e-1)
+  count k=32 i=2 n=22k=704: S_i=[9.98088273940e-1,9.98088273941e-1] > 0 | P_up=[1.61481504872e-3,1.61481504873e-3] < 1 | Q_down=[1.54300226864e-4,1.54300226865e-4] < 1 | lost=[4.09002995966e-1,4.09002995967e-1] < 1 | L_cap=[1.69205595489e+0,1.69205595490e+0] | bud=[2.99790171695e-3,2.99790171696e-3] < 99/100 CERTIFIED (margin >= 9.87002e-1)
+  forward (U_min=3, eta=1): cells 15, greatest depth 8, evaluated 29, splits 14 (refused 8, sum not below .999 6), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 8.3344990025994014824e-1 < 999/1000 on [29/32,15/16] (margin >= 1.65550e-1)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 2.63435e-1; greatest failing lower end over refusals -1.05280e-5 (straddling or undefined: 0); least lo(D_low) 5.90723e-4 and least g 1.28530e-2 over the roots of accepted cells
+  forward cover check (exact rationals): 15 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=32 [0,1/2] depth 1 Sum_0=[2.54582209550e-2,2.54582209551e-2] Sum_+=[1.37913235983e-18,1.37913235984e-18] up(total)=2.54582209551e-2 < 0.999
+    cell fwd k=32 [1/2,3/4] depth 2 Sum_0=[2.54713636171e-2,2.54713636172e-2] Sum_+=[3.57498380475e-9,3.57498380476e-9] up(total)=2.54713671922e-2 < 0.999
+    cell fwd k=32 [3/4,7/8] depth 3 Sum_0=[2.70427902166e-2,2.70427902167e-2] Sum_+=[8.46636357529e-4,8.46636357530e-4] up(total)=2.78894265743e-2 < 0.999
+    cell fwd k=32 [7/8,29/32] depth 5 Sum_0=[2.72489985886e-2,2.72489985887e-2] Sum_+=[2.01892396784e-2,2.01892396785e-2] up(total)=4.74382382671e-2 < 0.999
+    cell fwd k=32 [29/32,15/16] depth 5 Sum_0=[3.10576759587e-2,3.10576759588e-2] Sum_+=[8.02392224301e-1,8.02392224302e-1] up(total)=8.33449900260e-1 < 0.999
+    cell fwd k=32 [15/16,121/128] depth 7 Sum_0=[8.10454645345e-3,8.10454645346e-3] Sum_+=[3.58096539961e-1,3.58096539962e-1] up(total)=3.66201086415e-1 < 0.999
+    cell fwd k=32 [121/128,61/64] depth 7 Sum_0=[1.10236229687e-3,1.10236229688e-3] Sum_+=[1.92781614837e-1,1.92781614838e-1] up(total)=1.93883977135e-1 < 0.999
+    cell fwd k=32 [61/64,123/128] depth 7 Sum_0=[4.96323119858e-5,4.96323119859e-5] Sum_+=[1.11276129206e-1,1.11276129207e-1] up(total)=1.11325761519e-1 < 0.999
+    cell fwd k=32 [123/128,31/32] depth 7 Sum_0=[2.95983500517e-7,2.95983500518e-7] Sum_+=[7.60336855348e-2,7.60336855349e-2] up(total)=7.60339815184e-2 < 0.999
+    cell fwd k=32 [31/32,125/128] depth 7 Sum_0=[2.93040418492e-11,2.93040418493e-11] Sum_+=[7.62340761968e-2,7.62340761969e-2] up(total)=7.62340762262e-2 < 0.999
+    cell fwd k=32 [125/128,63/64] depth 7 Sum_0=[2.00189775539e-19,2.00189775540e-19] Sum_+=[1.77501920436e-1,1.77501920437e-1] up(total)=1.77501920437e-1 < 0.999
+    cell fwd k=32 [63/64,253/256] depth 8 Sum_0=[2.40028178404e-40,2.40028178405e-40] Sum_+=[1.10626955846e-2,1.10626955847e-2] up(total)=1.10626955847e-2 < 0.999
+    cell fwd k=32 [253/256,127/128] depth 8 Sum_0=[1.15982284089e-63,1.15982284090e-63] Sum_+=[4.06697656273e-2,4.06697656274e-2] up(total)=4.06697656274e-2 < 0.999
+    cell fwd k=32 [127/128,255/256] depth 8 Sum_0=[3.19597951438e-109,3.19597951439e-109] Sum_+=[3.87349185001e-1,3.87349185002e-1] up(total)=3.87349185002e-1 < 0.999
+    cell fwd k=32 [255/256,1] depth 8 Sum_0=[1.81283724858e-200,1.81283724859e-200] Sum_+=[2.26446486153e-1,2.26446486154e-1] up(total)=2.26446486154e-1 < 0.999
+  reverse (U_min=1, eta=21): cells 9, greatest depth 8, evaluated 17, splits 8 (refused 8, sum not below .999 0), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 3.8137748584003996145e-1 < 999/1000 on [7/8,15/16] (margin >= 6.17622e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum none; greatest failing lower end over refusals -1.05280e-5 (straddling or undefined: 0); least lo(D_low) 5.90723e-4 and least g 1.25264e-2 over the roots of accepted cells
+  reverse cover check (exact rationals): 9 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=32 [0,1/2] depth 1 Sum_0=[3.21595634418e-1,3.21595634419e-1] Sum_+=[6.82010377815e-198,6.82010377816e-198] up(total)=3.21595634419e-1 < 0.999
+    cell rev k=32 [1/2,3/4] depth 2 Sum_0=[3.21661671946e-1,3.21661671947e-1] Sum_+=[1.59478204909e-82,1.59478204910e-82] up(total)=3.21661671947e-1 < 0.999
+    cell rev k=32 [3/4,7/8] depth 3 Sum_0=[3.29442892081e-1,3.29442892082e-1] Sum_+=[6.66211908158e-38,6.66211908159e-38] up(total)=3.29442892082e-1 < 0.999
+    cell rev k=32 [7/8,15/16] depth 4 Sum_0=[3.81377485840e-1,3.81377485841e-1] Sum_+=[9.46055002902e-18,9.46055002903e-18] up(total)=3.81377485841e-1 < 0.999
+    cell rev k=32 [15/16,31/32] depth 5 Sum_0=[8.60118830614e-3,8.60118830615e-3] Sum_+=[1.18572112586e-8,1.18572112587e-8] up(total)=8.60120016336e-3 < 0.999
+    cell rev k=32 [31/32,63/64] depth 6 Sum_0=[4.20353509989e-11,4.20353509990e-11] Sum_+=[1.76825942032e-4,1.76825942033e-4] up(total)=1.76825984068e-4 < 0.999
+    cell rev k=32 [63/64,127/128] depth 7 Sum_0=[1.72217611648e-39,1.72217611649e-39] Sum_+=[1.30865760002e-2,1.30865760003e-2] up(total)=1.30865760003e-2 < 0.999
+    cell rev k=32 [127/128,255/256] depth 8 Sum_0=[3.19597951438e-109,3.19597951439e-109] Sum_+=[2.86732368808e-2,2.86732368809e-2] up(total)=2.86732368809e-2 < 0.999
+    cell rev k=32 [255/256,1] depth 8 Sum_0=[1.81283724858e-200,1.81283724859e-200] Sum_+=[2.26446486153e-1,2.26446486154e-1] up(total)=2.26446486154e-1 < 0.999
+  rank 32 seconds 3.86
+rank 33 c>= 22 forward-count 2 count-max [2.495130447e-3,2.495130448e-3] forward 15 8 6.886725350e-1 reverse 9 8 4.483456609e-1
+  count k=33 i=1 n=22k=726: S_i=[9.98349061385e-1,9.98349061386e-1] > 0 | P_up=[4.31864563784e-6,4.31864563785e-6] < 1 | Q_down=[1.42414971384e-13,1.42414971385e-13] < 1 | L_cap=[4.28461861095e+0,4.28461861096e+0] | bud=[1.85038299956e-5,1.85038299957e-5] < 99/100 CERTIFIED (margin >= 9.89981e-1)
+  count k=33 i=2 n=22k=726: S_i=[9.98202380638e-1,9.98202380639e-1] > 0 | P_up=[1.32511995263e-3,1.32511995264e-3] < 1 | Q_down=[1.15956553963e-4,1.15956553964e-4] < 1 | lost=[4.21734351322e-1,4.21734351323e-1] < 1 | L_cap=[1.72930901617e+0,1.72930901618e+0] | bud=[2.49513044773e-3,2.49513044774e-3] < 99/100 CERTIFIED (margin >= 9.87504e-1)
+  forward (U_min=3, eta=1): cells 15, greatest depth 8, evaluated 29, splits 14 (refused 8, sum not below .999 6), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 6.8867253497632612979e-1 < 999/1000 on [29/32,15/16] (margin >= 3.10327e-1)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 1.01992e-2; greatest failing lower end over refusals -2.75173e-5 (straddling or undefined: 0); least lo(D_low) 5.36772e-4 and least g 1.15777e-2 over the roots of accepted cells
+  forward cover check (exact rationals): 15 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=33 [0,1/2] depth 1 Sum_0=[2.84104010984e-2,2.84104010985e-2] Sum_+=[3.24978771496e-19,3.24978771497e-19] up(total)=2.84104010985e-2 < 0.999
+    cell fwd k=33 [1/2,3/4] depth 2 Sum_0=[2.84210471577e-2,2.84210471578e-2] Sum_+=[1.74726137167e-9,1.74726137168e-9] up(total)=2.84210489051e-2 < 0.999
+    cell fwd k=33 [3/4,7/8] depth 3 Sum_0=[2.99046326179e-2,2.99046326180e-2] Sum_+=[5.81199418363e-4,5.81199418364e-4] up(total)=3.04858320364e-2 < 0.999
+    cell fwd k=33 [7/8,29/32] depth 5 Sum_0=[3.02470548310e-2,3.02470548311e-2] Sum_+=[1.53384302644e-2,1.53384302645e-2] up(total)=4.55854850955e-2 < 0.999
+    cell fwd k=33 [29/32,15/16] depth 5 Sum_0=[3.43018393131e-2,3.43018393132e-2] Sum_+=[6.54370695663e-1,6.54370695664e-1] up(total)=6.88672534977e-1 < 0.999
+    cell fwd k=33 [15/16,121/128] depth 7 Sum_0=[1.35523720366e-2,1.35523720367e-2] Sum_+=[4.53032571826e-1,4.53032571827e-1] up(total)=4.66584943863e-1 < 0.999
+    cell fwd k=33 [121/128,61/64] depth 7 Sum_0=[2.20906405988e-3,2.20906405989e-3] Sum_+=[2.39085384048e-1,2.39085384049e-1] up(total)=2.41294448109e-1 < 0.999
+    cell fwd k=33 [61/64,123/128] depth 7 Sum_0=[1.30627114571e-4,1.30627114572e-4] Sum_+=[1.35320474749e-1,1.35320474750e-1] up(total)=1.35451101865e-1 < 0.999
+    cell fwd k=33 [123/128,31/32] depth 7 Sum_0=[1.20318343549e-6,1.20318343550e-6] Sum_+=[9.02355802446e-2,9.02355802447e-2] up(total)=9.02367834281e-2 < 0.999
+    cell fwd k=33 [31/32,125/128] depth 7 Sum_0=[2.51248269319e-10,2.51248269320e-10] Sum_+=[8.77766212845e-2,8.77766212846e-2] up(total)=8.77766215358e-2 < 0.999
+    cell fwd k=33 [125/128,63/64] depth 7 Sum_0=[6.96234205825e-18,6.96234205826e-18] Sum_+=[1.98778921848e-1,1.98778921849e-1] up(total)=1.98778921849e-1 < 0.999
+    cell fwd k=33 [63/64,253/256] depth 8 Sum_0=[1.78904250362e-37,1.78904250363e-37] Sum_+=[1.25418823554e-2,1.25418823555e-2] up(total)=1.25418823555e-2 < 0.999
+    cell fwd k=33 [253/256,127/128] depth 8 Sum_0=[9.49545663760e-60,9.49545663761e-60] Sum_+=[4.69678047621e-2,4.69678047622e-2] up(total)=4.69678047622e-2 < 0.999
+    cell fwd k=33 [127/128,255/256] depth 8 Sum_0=[1.87646676459e-104,1.87646676460e-104] Sum_+=[5.19484958554e-1,5.19484958555e-1] up(total)=5.19484958555e-1 < 0.999
+    cell fwd k=33 [255/256,1] depth 8 Sum_0=[2.41340492460e-198,2.41340492461e-198] Sum_+=[4.48345660833e-1,4.48345660834e-1] up(total)=4.48345660834e-1 < 0.999
+  reverse (U_min=1, eta=21): cells 9, greatest depth 8, evaluated 17, splits 8 (refused 8, sum not below .999 0), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 4.4834566083313340513e-1 < 999/1000 on [255/256,1] (margin >= 5.50654e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum none; greatest failing lower end over refusals -2.75173e-5 (straddling or undefined: 0); least lo(D_low) 5.36772e-4 and least g 1.15777e-2 over the roots of accepted cells
+  reverse cover check (exact rationals): 9 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=33 [0,1/2] depth 1 Sum_0=[3.35681245541e-1,3.35681245542e-1] Sum_+=[4.18561584733e-204,4.18561584734e-204] up(total)=3.35681245542e-1 < 0.999
+    cell rev k=33 [1/2,3/4] depth 2 Sum_0=[3.35731818871e-1,3.35731818872e-1] Sum_+=[4.10724951518e-85,4.10724951519e-85] up(total)=3.35731818872e-1 < 0.999
+    cell rev k=33 [3/4,7/8] depth 3 Sum_0=[3.42694392773e-1,3.42694392774e-1] Sum_+=[4.19551227765e-39,4.19551227766e-39] up(total)=3.42694392774e-1 < 0.999
+    cell rev k=33 [7/8,15/16] depth 4 Sum_0=[3.93329877238e-1,3.93329877239e-1] Sum_+=[2.54027117215e-18,2.54027117216e-18] up(total)=3.93329877239e-1 < 0.999
+    cell rev k=33 [15/16,31/32] depth 5 Sum_0=[1.42287825151e-2,1.42287825152e-2] Sum_+=[6.65922094529e-9,6.65922094530e-9] up(total)=1.42287891745e-2 < 0.999
+    cell rev k=33 [31/32,63/64] depth 6 Sum_0=[3.40776766976e-10,3.40776766977e-10] Sum_+=[1.37780323584e-4,1.37780323585e-4] up(total)=1.37780664362e-4 < 0.999
+    cell rev k=33 [63/64,127/128] depth 7 Sum_0=[1.00005702575e-36,1.00005702576e-36] Sum_+=[1.24361514740e-2,1.24361514741e-2] up(total)=1.24361514741e-2 < 0.999
+    cell rev k=33 [127/128,255/256] depth 8 Sum_0=[1.87646676459e-104,1.87646676460e-104] Sum_+=[3.44107403957e-2,3.44107403958e-2] up(total)=3.44107403958e-2 < 0.999
+    cell rev k=33 [255/256,1] depth 8 Sum_0=[2.41340492460e-198,2.41340492461e-198] Sum_+=[4.48345660833e-1,4.48345660834e-1] up(total)=4.48345660834e-1 < 0.999
+  rank 33 seconds 3.92
+rank 34 c>= 22 forward-count 2 count-max [2.079181452e-3,2.079181453e-3] forward 14 8 8.943429765e-1 reverse 9 8 8.943429765e-1
+  count k=34 i=1 n=22k=748: S_i=[9.98444747273e-1,9.98444747274e-1] > 0 | P_up=[2.99347521425e-6,2.99347521426e-6] < 1 | Q_down=[5.43616217467e-14,5.43616217468e-14] < 1 | L_cap=[4.48393827405e+0,4.48393827406e+0] | bud=[1.34225985095e-5,1.34225985096e-5] < 99/100 CERTIFIED (margin >= 9.89986e-1)
+  count k=34 i=2 n=22k=748: S_i=[9.98306567919e-1,9.98306567920e-1] > 0 | P_up=[1.08751572683e-3,1.08751572684e-3] < 1 | Q_down=[8.71410988521e-5,8.71410988522e-5] < 1 | lost=[4.34465714113e-1,4.34465714114e-1] < 1 | L_cap=[1.76823938876e+0,1.76823938877e+0] | bud=[2.07918145251e-3,2.07918145252e-3] < 99/100 CERTIFIED (margin >= 9.87920e-1)
+  forward (U_min=3, eta=1): cells 14, greatest depth 8, evaluated 27, splits 13 (refused 8, sum not below .999 5), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 8.9434297641296257330e-1 < 999/1000 on [255/256,1] (margin >= 1.04657e-1)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 8.16758e-1; greatest failing lower end over refusals -4.15022e-5 (straddling or undefined: 0); least lo(D_low) 4.89131e-4 and least g 1.04263e-2 over the roots of accepted cells
+  forward cover check (exact rationals): 14 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=34 [0,1/2] depth 1 Sum_0=[3.15066489520e-2,3.15066489521e-2] Sum_+=[7.64688105041e-20,7.64688105042e-20] up(total)=3.15066489521e-2 < 0.999
+    cell fwd k=34 [1/2,3/4] depth 2 Sum_0=[3.15152288309e-2,3.15152288310e-2] Sum_+=[8.53606012627e-10,8.53606012628e-10] up(total)=3.15152296846e-2 < 0.999
+    cell fwd k=34 [3/4,7/8] depth 3 Sum_0=[3.29090478722e-2,3.29090478723e-2] Sum_+=[3.99868140632e-4,3.99868140633e-4] up(total)=3.33089160129e-2 < 0.999
+    cell fwd k=34 [7/8,15/16] depth 4 Sum_0=[4.48313822782e-2,4.48313822783e-2] Sum_+=[7.69319947755e-1,7.69319947756e-1] up(total)=8.14151330034e-1 < 0.999
+    cell fwd k=34 [15/16,121/128] depth 7 Sum_0=[2.12871538643e-2,2.12871538644e-2] Sum_+=[5.72741768797e-1,5.72741768798e-1] up(total)=5.94028922662e-1 < 0.999
+    cell fwd k=34 [121/128,61/64] depth 7 Sum_0=[4.07623206533e-3,4.07623206534e-3] Sum_+=[2.95649242700e-1,2.95649242701e-1] up(total)=2.99725474766e-1 < 0.999
+    cell fwd k=34 [61/64,123/128] depth 7 Sum_0=[3.07510778450e-4,3.07510778451e-4] Sum_+=[1.63972948300e-1,1.63972948301e-1] up(total)=1.64280459080e-1 < 0.999
+    cell fwd k=34 [123/128,31/32] depth 7 Sum_0=[4.18398745450e-6,4.18398745451e-6] Sum_+=[1.06748886671e-1,1.06748886672e-1] up(total)=1.06753070660e-1 < 0.999
+    cell fwd k=34 [31/32,125/128] depth 7 Sum_0=[1.71563045671e-9,1.71563045672e-9] Sum_+=[1.00779011963e-1,1.00779011964e-1] up(total)=1.00779013679e-1 < 0.999
+    cell fwd k=34 [125/128,63/64] depth 7 Sum_0=[1.71844241031e-16,1.71844241032e-16] Sum_+=[2.21808234803e-1,2.21808234804e-1] up(total)=2.21808234804e-1 < 0.999
+    cell fwd k=34 [63/64,253/256] depth 8 Sum_0=[7.97312836893e-35,7.97312836894e-35] Sum_+=[1.41309127130e-2,1.41309127131e-2] up(total)=1.41309127131e-2 < 0.999
+    cell fwd k=34 [253/256,127/128] depth 8 Sum_0=[4.69883684588e-56,4.69883684589e-56] Sum_+=[5.36178725701e-2,5.36178725702e-2] up(total)=5.36178725702e-2 < 0.999
+    cell fwd k=34 [127/128,255/256] depth 8 Sum_0=[9.72220074588e-100,9.72220074589e-100] Sum_+=[6.82269849460e-1,6.82269849461e-1] up(total)=6.82269849461e-1 < 0.999
+    cell fwd k=34 [255/256,1] depth 8 Sum_0=[8.70922668578e-196,8.70922668579e-196] Sum_+=[8.94342976412e-1,8.94342976413e-1] up(total)=8.94342976413e-1 < 0.999
+  reverse (U_min=1, eta=21): cells 9, greatest depth 8, evaluated 17, splits 8 (refused 8, sum not below .999 0), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 8.9434297641296257330e-1 < 999/1000 on [255/256,1] (margin >= 1.04657e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum none; greatest failing lower end over refusals -4.15022e-5 (straddling or undefined: 0); least lo(D_low) 4.89131e-4 and least g 1.04263e-2 over the roots of accepted cells
+  reverse cover check (exact rationals): 9 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=34 [0,1/2] depth 1 Sum_0=[3.49676071142e-1,3.49676071143e-1] Sum_+=[2.56442028522e-210,2.56442028523e-210] up(total)=3.49676071143e-1 < 0.999
+    cell rev k=34 [1/2,3/4] depth 2 Sum_0=[3.49714767579e-1,3.49714767580e-1] Sum_+=[1.05668903845e-87,1.05668903846e-87] up(total)=3.49714767580e-1 < 0.999
+    cell rev k=34 [3/4,7/8] depth 3 Sum_0=[3.55937964788e-1,3.55937964789e-1] Sum_+=[2.64156027193e-40,2.64156027194e-40] up(total)=3.55937964789e-1 < 0.999
+    cell rev k=34 [7/8,15/16] depth 4 Sum_0=[4.05193054613e-1,4.05193054614e-1] Sum_+=[6.80616763469e-19,6.80616763470e-19] up(total)=4.05193054614e-1 < 0.999
+    cell rev k=34 [15/16,31/32] depth 5 Sum_0=[2.21579127847e-2,2.21579127848e-2] Sum_+=[3.73718302974e-9,3.73718302975e-9] up(total)=2.21579165220e-2 < 0.999
+    cell rev k=34 [31/32,63/64] depth 6 Sum_0=[2.22129453878e-9,2.22129453879e-9] Sum_+=[1.07004614568e-4,1.07004614569e-4] up(total)=1.07006835863e-4 < 0.999
+    cell rev k=34 [63/64,127/128] depth 7 Sum_0=[3.58446270314e-34,3.58446270315e-34] Sum_+=[1.17018731635e-2,1.17018731636e-2] up(total)=1.17018731636e-2 < 0.999
+    cell rev k=34 [127/128,255/256] depth 8 Sum_0=[9.72220074588e-100,9.72220074589e-100] Sum_+=[4.02053366497e-2,4.02053366498e-2] up(total)=4.02053366498e-2 < 0.999
+    cell rev k=34 [255/256,1] depth 8 Sum_0=[8.70922668578e-196,8.70922668579e-196] Sum_+=[8.94342976412e-1,8.94342976413e-1] up(total)=8.94342976413e-1 < 0.999
+  rank 34 seconds 3.49
+rank 35 c>= 22 forward-count 2 count-max [1.734603353e-3,1.734603354e-3] forward 15 9 8.801442381e-1 reverse 10 9 4.169752450e-1
+  count k=35 i=1 n=22k=770: S_i=[9.98532349264e-1,9.98532349265e-1] > 0 | P_up=[2.07512677234e-6,2.07512677235e-6] < 1 | Q_down=[2.07416395794e-14,2.07416395795e-14] < 1 | L_cap=[4.69253025466e+0,4.69253025467e+0] | bud=[9.73761546561e-6,9.73761546562e-6] < 99/100 CERTIFIED (margin >= 9.89990e-1)
+  count k=35 i=2 n=22k=770: S_i=[9.98401953073e-1,9.98401953074e-1] > 0 | P_up=[8.92605838108e-4,8.92605838109e-4] < 1 | Q_down=[6.54862084021e-5,6.54862084022e-5] < 1 | lost=[4.47197083699e-1,4.47197083700e-1] < 1 | L_cap=[1.80896296042e+0,1.80896296043e+0] | bud=[1.73460335312e-3,1.73460335313e-3] < 99/100 CERTIFIED (margin >= 9.88265e-1)
+  forward (U_min=3, eta=1): cells 15, greatest depth 9, evaluated 29, splits 14 (refused 8, sum not below .999 6), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 8.8014423807247635944e-1 < 999/1000 on [127/128,255/256] (margin >= 1.18855e-1)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 8.45941e-1; greatest failing lower end over refusals -5.29925e-5 (straddling or undefined: 0); least lo(D_low) 4.63572e-4 and least g 1.14613e-2 over the roots of accepted cells
+  forward cover check (exact rationals): 15 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=35 [0,1/2] depth 1 Sum_0=[3.47401101208e-2,3.47401101209e-2] Sum_+=[1.79690453634e-20,1.79690453635e-20] up(total)=3.47401101209e-2 < 0.999
+    cell fwd k=35 [1/2,3/4] depth 2 Sum_0=[3.47469927850e-2,3.47469927851e-2] Sum_+=[4.16824073084e-10,4.16824073085e-10] up(total)=3.47469932019e-2 < 0.999
+    cell fwd k=35 [3/4,7/8] depth 3 Sum_0=[3.60506202396e-2,3.60506202397e-2] Sum_+=[2.75682226298e-4,2.75682226299e-4] up(total)=3.63263024660e-2 < 0.999
+    cell fwd k=35 [7/8,15/16] depth 4 Sum_0=[4.80799688149e-2,4.80799688150e-2] Sum_+=[6.14842221556e-1,6.14842221557e-1] up(total)=6.62922190372e-1 < 0.999
+    cell fwd k=35 [15/16,121/128] depth 7 Sum_0=[2.73187906591e-2,2.73187906592e-2] Sum_+=[5.81260127145e-1,5.81260127146e-1] up(total)=6.08578917805e-1 < 0.999
+    cell fwd k=35 [121/128,61/64] depth 7 Sum_0=[7.00470281554e-3,7.00470281555e-3] Sum_+=[3.64858487795e-1,3.64858487796e-1] up(total)=3.71863190611e-1 < 0.999
+    cell fwd k=35 [61/64,123/128] depth 7 Sum_0=[6.57212805508e-4,6.57212805509e-4] Sum_+=[1.98074882460e-1,1.98074882461e-1] up(total)=1.98732095266e-1 < 0.999
+    cell fwd k=35 [123/128,31/32] depth 7 Sum_0=[1.26982897126e-5,1.26982897127e-5] Sum_+=[1.25917836595e-1,1.25917836596e-1] up(total)=1.25930534885e-1 < 0.999
+    cell fwd k=35 [31/32,125/128] depth 7 Sum_0=[9.58851009441e-9,9.58851009442e-9] Sum_+=[1.15414237561e-1,1.15414237562e-1] up(total)=1.15414247151e-1 < 0.999
+    cell fwd k=35 [125/128,63/64] depth 7 Sum_0=[3.11864753247e-15,3.11864753248e-15] Sum_+=[2.46755534503e-1,2.46755534504e-1] up(total)=2.46755534504e-1 < 0.999
+    cell fwd k=35 [63/64,253/256] depth 8 Sum_0=[2.19409036023e-32,2.19409036024e-32] Sum_+=[1.58360951699e-2,1.58360951700e-2] up(total)=1.58360951700e-2 < 0.999
+    cell fwd k=35 [253/256,127/128] depth 8 Sum_0=[1.40527387973e-52,1.40527387974e-52] Sum_+=[6.06041678053e-2,6.06041678054e-2] up(total)=6.06041678054e-2 < 0.999
+    cell fwd k=35 [127/128,255/256] depth 8 Sum_0=[4.11621888103e-95,4.11621888104e-95] Sum_+=[8.80144238072e-1,8.80144238073e-1] up(total)=8.80144238073e-1 < 0.999
+    cell fwd k=35 [255/256,511/512] depth 9 Sum_0=[5.13557458550e-201,5.13557458551e-201] Sum_+=[2.26062055437e-2,2.26062055438e-2] up(total)=2.26062055438e-2 < 0.999
+    cell fwd k=35 [511/512,1] depth 9 Sum_0=[1.61983208088e-287,1.61983208089e-287] Sum_+=[1.07083304466e-3,1.07083304467e-3] up(total)=1.07083304467e-3 < 0.999
+  reverse (U_min=1, eta=21): cells 10, greatest depth 9, evaluated 19, splits 9 (refused 8, sum not below .999 1), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 4.1697524498117936177e-1 < 999/1000 on [7/8,15/16] (margin >= 5.82024e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 8.45941e-1; greatest failing lower end over refusals -5.29925e-5 (straddling or undefined: 0); least lo(D_low) 4.63572e-4 and least g 1.14516e-2 over the roots of accepted cells
+  reverse cover check (exact rationals): 10 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=35 [0,1/2] depth 1 Sum_0=[3.63577735949e-1,3.63577735950e-1] Sum_+=[1.56863421488e-216,1.56863421489e-216] up(total)=3.63577735950e-1 < 0.999
+    cell rev k=35 [1/2,3/4] depth 2 Sum_0=[3.63607320848e-1,3.63607320849e-1] Sum_+=[2.71584747788e-90,2.71584747789e-90] up(total)=3.63607320849e-1 < 0.999
+    cell rev k=35 [3/4,7/8] depth 3 Sum_0=[3.69164109762e-1,3.69164109763e-1] Sum_+=[1.66281790089e-41,1.66281790090e-41] up(total)=3.69164109763e-1 < 0.999
+    cell rev k=35 [7/8,15/16] depth 4 Sum_0=[4.16975244981e-1,4.16975244982e-1] Sum_+=[1.81998917596e-19,1.81998917597e-19] up(total)=4.16975244982e-1 < 0.999
+    cell rev k=35 [15/16,31/32] depth 5 Sum_0=[3.27584414985e-2,3.27584414986e-2] Sum_+=[2.09661148552e-9,2.09661148553e-9] up(total)=3.27584435952e-2 < 0.999
+    cell rev k=35 [31/32,63/64] depth 6 Sum_0=[1.19435061551e-8,1.19435061552e-8] Sum_+=[8.28646285422e-5,8.28646285423e-5] up(total)=8.28765720484e-5 < 0.999
+    cell rev k=35 [63/64,127/128] depth 7 Sum_0=[8.15963140241e-32,8.15963140242e-32] Sum_+=[1.09185560027e-2,1.09185560028e-2] up(total)=1.09185560028e-2 < 0.999
+    cell rev k=35 [127/128,255/256] depth 8 Sum_0=[4.11621888103e-95,4.11621888104e-95] Sum_+=[4.58767121653e-2,4.58767121654e-2] up(total)=4.58767121654e-2 < 0.999
+    cell rev k=35 [255/256,511/512] depth 9 Sum_0=[5.13557458550e-201,5.13557458551e-201] Sum_+=[5.72488820494e-3,5.72488820495e-3] up(total)=5.72488820495e-3 < 0.999
+    cell rev k=35 [511/512,1] depth 9 Sum_0=[1.61983208088e-287,1.61983208089e-287] Sum_+=[1.07083304466e-3,1.07083304467e-3] up(total)=1.07083304467e-3 < 0.999
+  rank 35 seconds 4.07
+rank 36 c>= 22 forward-count 2 count-max [1.448786966e-3,1.448786967e-3] forward 16 9 5.449867131e-1 reverse 10 9 4.286839345e-1
+  count k=36 i=1 n=22k=792: S_i=[9.98612752969e-1,9.98612752970e-1] > 0 | P_up=[1.43863643547e-6,1.43863643548e-6] < 1 | Q_down=[7.91075837415e-15,7.91075837416e-15] < 1 | L_cap=[4.91082589929e+0,4.91082589930e+0] | bud=[7.06490326966e-6,7.06490326967e-6] < 99/100 CERTIFIED (margin >= 9.89992e-1)
+  count k=36 i=2 n=22k=792: S_i=[9.98489500397e-1,9.98489500398e-1] > 0 | P_up=[7.32696404860e-4,7.32696404861e-4] < 1 | Q_down=[4.92125442301e-5,4.92125442302e-5] < 1 | lost=[4.59928459514e-1,4.59928459515e-1] < 1 | L_cap=[1.85160654660e+0,1.85160654661e+0] | bud=[1.44878696632e-3,1.44878696633e-3] < 99/100 CERTIFIED (margin >= 9.88551e-1)
+  forward (U_min=3, eta=1): cells 16, greatest depth 9, evaluated 31, splits 15 (refused 8, sum not below .999 7), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 5.4498671306920362729e-1 < 999/1000 on [7/8,15/16] (margin >= 4.54013e-1)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 1.19048e-1; greatest failing lower end over refusals -6.24050e-5 (straddling or undefined: 0); least lo(D_low) 4.25082e-4 and least g 1.44056e-2 over the roots of accepted cells
+  forward cover check (exact rationals): 16 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=36 [0,1/2] depth 1 Sum_0=[3.81038141058e-2,3.81038141059e-2] Sum_+=[4.21702146090e-21,4.21702146091e-21] up(total)=3.81038141059e-2 < 0.999
+    cell fwd k=36 [1/2,3/4] depth 2 Sum_0=[3.81093119276e-2,3.81093119277e-2] Sum_+=[2.03437133229e-10,2.03437133230e-10] up(total)=3.81093121311e-2 < 0.999
+    cell fwd k=36 [3/4,7/8] depth 3 Sum_0=[3.93235806269e-2,3.93235806270e-2] Sum_+=[1.90430269871e-4,1.90430269872e-4] up(total)=3.95140108969e-2 < 0.999
+    cell fwd k=36 [7/8,15/16] depth 4 Sum_0=[5.14076120857e-2,5.14076120858e-2] Sum_+=[4.93579100983e-1,4.93579100984e-1] up(total)=5.44986713070e-1 < 0.999
+    cell fwd k=36 [15/16,121/128] depth 7 Sum_0=[3.07226629650e-2,3.07226629651e-2] Sum_+=[4.98119283966e-1,4.98119283967e-1] up(total)=5.28841946932e-1 < 0.999
+    cell fwd k=36 [121/128,61/64] depth 7 Sum_0=[1.13178172522e-2,1.13178172523e-2] Sum_+=[4.49772947828e-1,4.49772947829e-1] up(total)=4.61090765081e-1 < 0.999
+    cell fwd k=36 [61/64,123/128] depth 7 Sum_0=[1.29141115720e-3,1.29141115721e-3] Sum_+=[2.38645828875e-1,2.38645828876e-1] up(total)=2.39937240033e-1 < 0.999
+    cell fwd k=36 [123/128,31/32] depth 7 Sum_0=[3.42187820939e-5,3.42187820940e-5] Sum_+=[1.48139233367e-1,1.48139233368e-1] up(total)=1.48173452150e-1 < 0.999
+    cell fwd k=36 [31/32,125/128] depth 7 Sum_0=[4.49195145507e-8,4.49195145508e-8] Sum_+=[1.31876337078e-1,1.31876337079e-1] up(total)=1.31876381998e-1 < 0.999
+    cell fwd k=36 [125/128,63/64] depth 7 Sum_0=[4.29712590602e-14,4.29712590603e-14] Sum_+=[2.73805163281e-1,2.73805163282e-1] up(total)=2.73805163282e-1 < 0.999
+    cell fwd k=36 [63/64,253/256] depth 8 Sum_0=[3.85413551080e-30,3.85413551081e-30] Sum_+=[1.76644723246e-2,1.76644723247e-2] up(total)=1.76644723247e-2 < 0.999
+    cell fwd k=36 [253/256,127/128] depth 8 Sum_0=[2.56078335421e-49,2.56078335422e-49] Sum_+=[6.79162210824e-2,6.79162210825e-2] up(total)=6.79162210825e-2 < 0.999
+    cell fwd k=36 [127/128,509/512] depth 9 Sum_0=[1.36682062630e-92,1.36682062631e-92] Sum_+=[3.57372356965e-3,3.57372356966e-3] up(total)=3.57372356966e-3 < 0.999
+    cell fwd k=36 [509/512,255/256] depth 9 Sum_0=[3.75593628343e-133,3.75593628344e-133] Sum_+=[1.14893461032e-2,1.14893461033e-2] up(total)=1.14893461033e-2 < 0.999
+    cell fwd k=36 [255/256,511/512] depth 9 Sum_0=[1.55409554618e-197,1.55409554619e-197] Sum_+=[3.42177506030e-2,3.42177506031e-2] up(total)=3.42177506031e-2 < 0.999
+    cell fwd k=36 [511/512,1] depth 9 Sum_0=[7.36583622868e-290,7.36583622869e-290] Sum_+=[1.92175636085e-3,1.92175636086e-3] up(total)=1.92175636086e-3 < 0.999
+  reverse (U_min=1, eta=21): cells 10, greatest depth 9, evaluated 19, splits 9 (refused 8, sum not below .999 1), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 4.2868393442331734754e-1 < 999/1000 on [7/8,15/16] (margin >= 5.70316e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 3.07940e+0; greatest failing lower end over refusals -6.24050e-5 (straddling or undefined: 0); least lo(D_low) 4.25082e-4 and least g 1.09514e-2 over the roots of accepted cells
+  reverse cover check (exact rationals): 10 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=36 [0,1/2] depth 1 Sum_0=[3.77384551035e-1,3.77384551036e-1] Sum_+=[9.58064278035e-223,9.58064278036e-223] up(total)=3.77384551036e-1 < 0.999
+    cell rev k=36 [1/2,3/4] depth 2 Sum_0=[3.77407153005e-1,3.77407153006e-1] Sum_+=[6.97335240983e-93,6.97335240984e-93] up(total)=3.77407153006e-1 < 0.999
+    cell rev k=36 [3/4,7/8] depth 3 Sum_0=[3.82364397350e-1,3.82364397351e-1] Sum_+=[1.04650120308e-42,1.04650120309e-42] up(total)=3.82364397351e-1 < 0.999
+    cell rev k=36 [7/8,15/16] depth 4 Sum_0=[4.28683934423e-1,4.28683934424e-1] Sum_+=[4.85798799077e-20,4.85798799078e-20] up(total)=4.28683934424e-1 < 0.999
+    cell rev k=36 [15/16,31/32] depth 5 Sum_0=[4.63124970807e-2,4.63124970808e-2] Sum_+=[1.17613011363e-9,1.17613011364e-9] up(total)=4.63124982569e-2 < 0.999
+    cell rev k=36 [31/32,63/64] depth 6 Sum_0=[5.41735234658e-8,5.41735234659e-8] Sum_+=[6.40077989592e-5,6.40077989593e-5] up(total)=6.40619724828e-5 < 0.999
+    cell rev k=36 [63/64,127/128] depth 7 Sum_0=[1.21540952154e-29,1.21540952155e-29] Sum_+=[1.01144081902e-2,1.01144081903e-2] up(total)=1.01144081903e-2 < 0.999
+    cell rev k=36 [127/128,255/256] depth 8 Sum_0=[1.33908018694e-90,1.33908018695e-90] Sum_+=[5.12650075191e-2,5.12650075192e-2] up(total)=5.12650075192e-2 < 0.999
+    cell rev k=36 [255/256,511/512] depth 9 Sum_0=[1.55409554618e-197,1.55409554619e-197] Sum_+=[8.31014835317e-3,8.31014835318e-3] up(total)=8.31014835318e-3 < 0.999
+    cell rev k=36 [511/512,1] depth 9 Sum_0=[7.36583622868e-290,7.36583622869e-290] Sum_+=[1.92175636085e-3,1.92175636086e-3] up(total)=1.92175636086e-3 < 0.999
+  rank 36 seconds 4.26
+rank 37 c>= 22 forward-count 2 count-max [1.211422921e-3,1.211422922e-3] forward 16 9 5.716735230e-1 reverse 10 9 4.403258594e-1
+  count k=37 i=1 n=22k=814: S_i=[9.98686725966e-1,9.98686725967e-1] > 0 | P_up=[9.97451727224e-7,9.97451727225e-7] < 1 | Q_down=[3.01597053814e-15,3.01597053815e-15] < 1 | L_cap=[5.13927662063e+0,5.13927662064e+0] | bud=[5.12618547056e-6,5.12618547057e-6] < 99/100 CERTIFIED (margin >= 9.89994e-1)
+  count k=37 i=2 n=22k=814: S_i=[9.98570045665e-1,9.98570045666e-1] > 0 | P_up=[6.01485680855e-4,6.01485680856e-4] < 1 | Q_down=[3.69829045909e-5,3.69829045910e-5] < 1 | lost=[4.72659841052e-1,4.72659841053e-1] < 1 | L_cap=[1.89630920959e+0,1.89630920960e+0] | bud=[1.21142292153e-3,1.21142292154e-3] < 99/100 CERTIFIED (margin >= 9.88788e-1)
+  forward (U_min=3, eta=1): cells 16, greatest depth 9, evaluated 31, splits 15 (refused 8, sum not below .999 7), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 5.7167352298348019497e-1 < 999/1000 on [121/128,61/64] (margin >= 4.27326e-1)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 4.02489e-1; greatest failing lower end over refusals -7.00818e-5 (straddling or undefined: 0); least lo(D_low) 3.90716e-4 and least g 1.35623e-2 over the roots of accepted cells
+  forward cover check (exact rationals): 16 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=37 [0,1/2] depth 1 Sum_0=[4.15907601760e-2,4.15907601761e-2] Sum_+=[9.88447343787e-22,9.88447343788e-22] up(total)=4.15907601761e-2 < 0.999
+    cell fwd k=37 [1/2,3/4] depth 2 Sum_0=[4.15951347991e-2,4.15951347992e-2] Sum_+=[9.92387122647e-11,9.92387122648e-11] up(total)=4.15951348984e-2 < 0.999
+    cell fwd k=37 [3/4,7/8] depth 3 Sum_0=[4.27219066467e-2,4.27219066468e-2] Sum_+=[1.31774938613e-4,1.31774938614e-4] up(total)=4.28536815854e-2 < 0.999
+    cell fwd k=37 [7/8,15/16] depth 4 Sum_0=[5.48117275661e-2,5.48117275662e-2] Sum_+=[3.97763681735e-1,3.97763681736e-1] up(total)=4.52575409302e-1 < 0.999
+    cell fwd k=37 [15/16,121/128] depth 7 Sum_0=[3.42916650235e-2,3.42916650236e-2] Sum_+=[4.27353689719e-1,4.27353689720e-1] up(total)=4.61645354743e-1 < 0.999
+    cell fwd k=37 [121/128,61/64] depth 7 Sum_0=[1.73348443762e-2,1.73348443763e-2] Sum_+=[5.54338678607e-1,5.54338678608e-1] up(total)=5.71673522984e-1 < 0.999
+    cell fwd k=37 [61/64,123/128] depth 7 Sum_0=[2.35841924815e-3,2.35841924816e-3] Sum_+=[2.86934835392e-1,2.86934835393e-1] up(total)=2.89293254642e-1 < 0.999
+    cell fwd k=37 [123/128,31/32] depth 7 Sum_0=[8.30934464209e-5,8.30934464210e-5] Sum_+=[1.73872896992e-1,1.73872896993e-1] up(total)=1.73955990439e-1 < 0.999
+    cell fwd k=37 [31/32,125/128] depth 7 Sum_0=[1.80094055737e-7,1.80094055738e-7] Sum_+=[1.50383435308e-1,1.50383435309e-1] up(total)=1.50383615403e-1 < 0.999
+    cell fwd k=37 [125/128,63/64] depth 7 Sum_0=[4.62704407771e-13,4.62704407772e-13] Sum_+=[3.03162094263e-1,3.03162094264e-1] up(total)=3.03162094264e-1 < 0.999
+    cell fwd k=37 [63/64,253/256] depth 8 Sum_0=[4.46731902576e-28,4.46731902577e-28] Sum_+=[1.96237873049e-2,1.96237873050e-2] up(total)=1.96237873050e-2 < 0.999
+    cell fwd k=37 [253/256,127/128] depth 8 Sum_0=[2.88427553404e-46,2.88427553405e-46] Sum_+=[7.55485314837e-2,7.55485314838e-2] up(total)=7.55485314838e-2 < 0.999
+    cell fwd k=37 [127/128,509/512] depth 9 Sum_0=[4.79548028694e-88,4.79548028695e-88] Sum_+=[4.09409314739e-3,4.09409314740e-3] up(total)=4.09409314740e-3 < 0.999
+    cell fwd k=37 [509/512,255/256] depth 9 Sum_0=[3.31550389804e-128,3.31550389805e-128] Sum_+=[1.40553843352e-2,1.40553843353e-2] up(total)=1.40553843353e-2 < 0.999
+    cell fwd k=37 [255/256,511/512] depth 9 Sum_0=[9.83271833240e-194,9.83271833241e-194] Sum_+=[5.04103575648e-2,5.04103575649e-2] up(total)=5.04103575649e-2 < 0.999
+    cell fwd k=37 [511/512,1] depth 9 Sum_0=[1.06248786812e-291,1.06248786813e-291] Sum_+=[3.43872195556e-3,3.43872195557e-3] up(total)=3.43872195557e-3 < 0.999
+  reverse (U_min=1, eta=21): cells 10, greatest depth 9, evaluated 19, splits 9 (refused 8, sum not below .999 1), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 4.4032585930029769485e-1 < 999/1000 on [7/8,15/16] (margin >= 5.58674e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 9.09050e+0; greatest failing lower end over refusals -7.00818e-5 (straddling or undefined: 0); least lo(D_low) 3.90716e-4 and least g 1.04942e-2 over the roots of accepted cells
+  reverse cover check (exact rationals): 10 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=37 [0,1/2] depth 1 Sum_0=[3.91095392797e-1,3.91095392798e-1] Sum_+=[5.84309491696e-229,5.84309491697e-229] up(total)=3.91095392798e-1 < 0.999
+    cell rev k=37 [1/2,3/4] depth 2 Sum_0=[3.91112648156e-1,3.91112648157e-1] Sum_+=[1.78884181387e-95,1.78884181388e-95] up(total)=3.91112648157e-1 < 0.999
+    cell rev k=37 [3/4,7/8] depth 3 Sum_0=[3.95531379781e-1,3.95531379782e-1] Sum_+=[6.58484183484e-44,6.58484183485e-44] up(total)=3.95531379782e-1 < 0.999
+    cell rev k=37 [7/8,15/16] depth 4 Sum_0=[4.40325859300e-1,4.40325859301e-1] Sum_+=[1.29460421222e-20,1.29460421223e-20] up(total)=4.40325859301e-1 < 0.999
+    cell rev k=37 [15/16,31/32] depth 5 Sum_0=[6.30028026393e-2,6.30028026394e-2] Sum_+=[6.59788968496e-10,6.59788968497e-10] up(total)=6.30028032992e-2 < 0.999
+    cell rev k=37 [31/32,63/64] depth 6 Sum_0=[2.11398324468e-7,2.11398324469e-7] Sum_+=[4.93303293260e-5,4.93303293261e-5] up(total)=4.95417276506e-5 < 0.999
+    cell rev k=37 [63/64,127/128] depth 7 Sum_0=[1.22077322241e-27,1.22077322242e-27] Sum_+=[9.31149242865e-3,9.31149242866e-3] up(total)=9.31149242866e-3 < 0.999
+    cell rev k=37 [127/128,255/256] depth 8 Sum_0=[3.19073249435e-86,3.19073249436e-86] Sum_+=[5.62386591562e-2,5.62386591563e-2] up(total)=5.62386591563e-2 < 0.999
+    cell rev k=37 [255/256,511/512] depth 9 Sum_0=[9.83271833240e-194,9.83271833241e-194] Sum_+=[1.17266015034e-2,1.17266015035e-2] up(total)=1.17266015035e-2 < 0.999
+    cell rev k=37 [511/512,1] depth 9 Sum_0=[1.06248786812e-291,1.06248786813e-291] Sum_+=[3.43872195556e-3,3.43872195557e-3] up(total)=3.43872195557e-3 < 0.999
+  rank 37 seconds 4.88
+rank 38 c>= 22 forward-count 2 count-max [1.014067070e-3,1.014067071e-3] forward 16 9 7.090065171e-1 reverse 10 9 4.519070211e-1
+  count k=38 i=1 n=22k=836: S_i=[9.98754936183e-1,9.98754936184e-1] > 0 | P_up=[6.91615001097e-7,6.91615001098e-7] < 1 | Q_down=[1.14942020519e-15,1.14942020520e-15] < 1 | L_cap=[5.37835483102e+0,5.37835483103e+0] | bud=[3.71975346117e-6,3.71975346118e-6] < 99/100 CERTIFIED (margin >= 9.89996e-1)
+  count k=38 i=2 n=22k=836: S_i=[9.98644316146e-1,9.98644316147e-1] > 0 | P_up=[4.93810703243e-4,4.93810703244e-4] < 1 | Q_down=[2.77923649407e-5,2.77923649408e-5] < 1 | lost=[4.85391227859e-1,4.85391227860e-1] < 1 | L_cap=[1.94322377335e+0,1.94322377336e+0] | bud=[1.01406707067e-3,1.01406707068e-3] < 99/100 CERTIFIED (margin >= 9.88985e-1)
+  forward (U_min=3, eta=1): cells 16, greatest depth 9, evaluated 31, splits 15 (refused 8, sum not below .999 7), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 7.0900651706672793213e-1 < 999/1000 on [121/128,61/64] (margin >= 2.89993e-1)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 7.37600e-1; greatest failing lower end over refusals -7.63050e-5 (straddling or undefined: 0); least lo(D_low) 3.59936e-4 and least g 1.27967e-2 over the roots of accepted cells
+  forward cover check (exact rationals): 16 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=38 [0,1/2] depth 1 Sum_0=[4.51939888662e-2,4.51939888663e-2] Sum_+=[2.31415866171e-22,2.31415866172e-22] up(total)=4.51939888663e-2 < 0.999
+    cell fwd k=38 [1/2,3/4] depth 2 Sum_0=[4.51974574141e-2,4.51974574142e-2] Sum_+=[4.83838764914e-11,4.83838764915e-11] up(total)=4.51974574626e-2 < 0.999
+    cell fwd k=38 [3/4,7/8] depth 3 Sum_0=[4.62394127549e-2,4.62394127550e-2] Sum_+=[9.13343854163e-5,9.13343854164e-5] up(total)=4.63307471404e-2 < 0.999
+    cell fwd k=38 [7/8,15/16] depth 4 Sum_0=[5.82898153136e-2,5.82898153137e-2] Sum_+=[3.21612613691e-1,3.21612613692e-1] up(total)=3.79902429005e-1 < 0.999
+    cell fwd k=38 [15/16,121/128] depth 7 Sum_0=[3.80139996143e-2,3.80139996144e-2] Sum_+=[3.67007886327e-1,3.67007886328e-1] up(total)=4.05021885942e-1 < 0.999
+    cell fwd k=38 [121/128,61/64] depth 7 Sum_0=[2.53450070522e-2,2.53450070523e-2] Sum_+=[6.83661510014e-1,6.83661510015e-1] up(total)=7.09006517067e-1 < 0.999
+    cell fwd k=38 [61/64,123/128] depth 7 Sum_0=[4.04000986865e-3,4.04000986866e-3] Sum_+=[3.44487266112e-1,3.44487266113e-1] up(total)=3.48527275981e-1 < 0.999
+    cell fwd k=38 [123/128,31/32] depth 7 Sum_0=[1.84152625009e-4,1.84152625010e-4] Sum_+=[2.03655171078e-1,2.03655171079e-1] up(total)=2.03839323704e-1 < 0.999
+    cell fwd k=38 [31/32,125/128] depth 7 Sum_0=[6.29232505265e-7,6.29232505266e-7] Sum_+=[1.71181341632e-1,1.71181341633e-1] up(total)=1.71181970865e-1 < 0.999
+    cell fwd k=38 [125/128,63/64] depth 7 Sum_0=[3.99549609694e-12,3.99549609695e-12] Sum_+=[3.35054331999e-1,3.35054332000e-1] up(total)=3.35054332004e-1 < 0.999
+    cell fwd k=38 [63/64,253/256] depth 8 Sum_0=[3.52894323554e-26,3.52894323555e-26] Sum_+=[2.17224625856e-2,2.17224625857e-2] up(total)=2.17224625857e-2 < 0.999
+    cell fwd k=38 [253/256,127/128] depth 8 Sum_0=[2.04577124065e-43,2.04577124066e-43] Sum_+=[8.35000933566e-2,8.35000933567e-2] up(total)=8.35000933567e-2 < 0.999
+    cell fwd k=38 [127/128,509/512] depth 9 Sum_0=[1.15972036490e-83,1.15972036491e-83] Sum_+=[4.64530537295e-3,4.64530537296e-3] up(total)=4.64530537296e-3 < 0.999
+    cell fwd k=38 [509/512,255/256] depth 9 Sum_0=[2.80691366378e-123,2.80691366379e-123] Sum_+=[1.69083757031e-2,1.69083757032e-2] up(total)=1.69083757032e-2 < 0.999
+    cell fwd k=38 [255/256,511/512] depth 9 Sum_0=[1.16662000128e-189,1.16662000129e-189] Sum_+=[7.23944796257e-2,7.23944796258e-2] up(total)=7.23944796258e-2 < 0.999
+    cell fwd k=38 [511/512,1] depth 9 Sum_0=[4.78552634473e-293,4.78552634474e-293] Sum_+=[6.11879065186e-3,6.11879065187e-3] up(total)=6.11879065187e-3 < 0.999
+  reverse (U_min=1, eta=21): cells 10, greatest depth 9, evaluated 19, splits 9 (refused 8, sum not below .999 1), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 4.5190702103298779704e-1 < 999/1000 on [7/8,15/16] (margin >= 5.47092e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 2.47202e+2; greatest failing lower end over refusals -7.63050e-5 (straddling or undefined: 0); least lo(D_low) 3.59936e-4 and least g 1.00827e-2 over the roots of accepted cells
+  reverse cover check (exact rationals): 10 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=38 [0,1/2] depth 1 Sum_0=[4.04709603296e-1,4.04709603297e-1] Sum_+=[3.55876017783e-235,3.55876017784e-235] up(total)=4.04709603297e-1 < 0.999
+    cell rev k=38 [1/2,3/4] depth 2 Sum_0=[4.04722768419e-1,4.04722768420e-1] Sum_+=[4.58471322372e-98,4.58471322373e-98] up(total)=4.04722768420e-1 < 0.999
+    cell rev k=38 [3/4,7/8] depth 3 Sum_0=[4.08658509284e-1,4.08658509285e-1] Sum_+=[4.14247081558e-45,4.14247081559e-45] up(total)=4.08658509285e-1 < 0.999
+    cell rev k=38 [7/8,15/16] depth 4 Sum_0=[4.51907021032e-1,4.51907021033e-1] Sum_+=[3.44489572687e-21,3.44489572688e-21] up(total)=4.51907021033e-1 < 0.999
+    cell rev k=38 [15/16,31/32] depth 5 Sum_0=[8.29172681065e-2,8.29172681066e-2] Sum_+=[3.70135009967e-10,3.70135009968e-10] up(total)=8.29172684767e-2 < 0.999
+    cell rev k=38 [31/32,63/64] depth 6 Sum_0=[7.22006649822e-7,7.22006649823e-7] Sum_+=[3.79413415726e-5,3.79413415727e-5] up(total)=3.86633482225e-5 < 0.999
+    cell rev k=38 [63/64,127/128] depth 7 Sum_0=[8.51579281702e-26,8.51579281703e-26] Sum_+=[8.52645258701e-3,8.52645258702e-3] up(total)=8.52645258702e-3 < 0.999
+    cell rev k=38 [127/128,255/256] depth 8 Sum_0=[5.37246836651e-82,5.37246836652e-82] Sum_+=[6.06979889062e-2,6.06979889063e-2] up(total)=6.06979889063e-2 < 0.999
+    cell rev k=38 [255/256,511/512] depth 9 Sum_0=[1.16662000128e-189,1.16662000129e-189] Sum_+=[1.61057568438e-2,1.61057568439e-2] up(total)=1.61057568439e-2 < 0.999
+    cell rev k=38 [511/512,1] depth 9 Sum_0=[4.78552634473e-293,4.78552634474e-293] Sum_+=[6.11879065186e-3,6.11879065187e-3] up(total)=6.11879065187e-3 < 0.999
+  rank 38 seconds 5.14
+rank 39 c>= 22 forward-count 2 count-max [8.497913038e-4,8.497913039e-4] forward 16 9 8.799491687e-1 reverse 10 9 4.634327167e-1
+  count k=39 i=1 n=22k=858: S_i=[9.98817967027e-1,9.98817967028e-1] > 0 | P_up=[4.79585634114e-7,4.79585634115e-7] < 1 | Q_down=[4.37906559796e-16,4.37906559797e-16] < 1 | L_cap=[5.62855491933e+0,5.62855491934e+0] | bud=[2.69937537718e-6,2.69937537719e-6] < 99/100 CERTIFIED (margin >= 9.89997e-1)
+  count k=39 i=2 n=22k=858: S_i=[9.98712947084e-1,9.98712947085e-1] > 0 | P_up=[4.05440434386e-4,4.05440434387e-4] < 1 | Q_down=[2.08857143106e-5,2.08857143107e-5] < 1 | lost=[4.98122619530e-1,4.98122619531e-1] < 1 | L_cap=[1.99251856910e+0,1.99251856911e+0] | bud=[8.49791303884e-4,8.49791303885e-4] < 99/100 CERTIFIED (margin >= 9.89150e-1)
+  forward (U_min=3, eta=1): cells 16, greatest depth 9, evaluated 31, splits 15 (refused 8, sum not below .999 7), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 8.7994916863894173312e-1 < 999/1000 on [121/128,61/64] (margin >= 1.19050e-1)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 6.67809e-1; greatest failing lower end over refusals -8.13081e-5 (straddling or undefined: 0); least lo(D_low) 3.32288e-4 and least g 1.21013e-2 over the roots of accepted cells
+  forward cover check (exact rationals): 16 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=39 [0,1/2] depth 1 Sum_0=[4.89066405780e-2,4.89066405781e-2] Sum_+=[5.41187619101e-23,5.41187619102e-23] up(total)=4.89066405781e-2 < 0.999
+    cell fwd k=39 [1/2,3/4] depth 2 Sum_0=[4.89093817663e-2,4.89093817664e-2] Sum_+=[2.35769144768e-11,2.35769144769e-11] up(total)=4.89093817900e-2 < 0.999
+    cell fwd k=39 [3/4,7/8] depth 3 Sum_0=[4.98698300034e-2,4.98698300035e-2] Sum_+=[6.33982192508e-5,6.33982192509e-5] up(total)=4.99332282228e-2 < 0.999
+    cell fwd k=39 [7/8,15/16] depth 4 Sum_0=[6.18394362287e-2,6.18394362288e-2] Sum_+=[2.60779315872e-1,2.60779315873e-1] up(total)=3.22618752102e-1 < 0.999
+    cell fwd k=39 [15/16,121/128] depth 7 Sum_0=[4.18779884514e-2,4.18779884515e-2] Sum_+=[3.15456591845e-1,3.15456591846e-1] up(total)=3.57334580297e-1 < 0.999
+    cell fwd k=39 [121/128,61/64] depth 7 Sum_0=[3.55867592699e-2,3.55867592700e-2] Sum_+=[8.44362409369e-1,8.44362409370e-1] up(total)=8.79949168639e-1 < 0.999
+    cell fwd k=39 [61/64,123/128] depth 7 Sum_0=[6.54314865253e-3,6.54314865254e-3] Sum_+=[4.13230727421e-1,4.13230727422e-1] up(total)=4.19773876075e-1 < 0.999
+    cell fwd k=39 [123/128,31/32] depth 7 Sum_0=[3.76586763029e-4,3.76586763030e-4] Sum_+=[2.38116461083e-1,2.38116461084e-1] up(total)=2.38493047847e-1 < 0.999
+    cell fwd k=39 [31/32,125/128] depth 7 Sum_0=[1.94639862748e-6,1.94639862749e-6] Sum_+=[1.94547841988e-1,1.94547841989e-1] up(total)=1.94549788387e-1 < 0.999
+    cell fwd k=39 [125/128,63/64] depth 7 Sum_0=[2.83142960566e-11,2.83142960567e-11] Sum_+=[3.69735781818e-1,3.69735781819e-1] up(total)=3.69735781848e-1 < 0.999
+    cell fwd k=39 [63/64,253/256] depth 8 Sum_0=[1.95952636611e-24,1.95952636612e-24] Sum_+=[2.39695902396e-2,2.39695902397e-2] up(total)=2.39695902397e-2 < 0.999
+    cell fwd k=39 [253/256,127/128] depth 8 Sum_0=[9.33697088270e-41,9.33697088271e-41] Sum_+=[9.17738941193e-2,9.17738941194e-2] up(total)=9.17738941194e-2 < 0.999
+    cell fwd k=39 [127/128,509/512] depth 9 Sum_0=[1.88390578595e-79,1.88390578596e-79] Sum_+=[5.22615199688e-3,5.22615199689e-3] up(total)=5.22615199689e-3 < 0.999
+    cell fwd k=39 [509/512,255/256] depth 9 Sum_0=[2.11856072395e-118,2.11856072396e-118] Sum_+=[2.00361757297e-2,2.00361757298e-2] up(total)=2.00361757298e-2 < 0.999
+    cell fwd k=39 [255/256,511/512] depth 9 Sum_0=[2.33941432571e-185,2.33941432572e-185] Sum_+=[1.01526557711e-1,1.01526557712e-1] up(total)=1.01526557712e-1 < 0.999
+    cell fwd k=39 [511/512,1] depth 9 Sum_0=[6.57956650552e-294,6.57956650553e-294] Sum_+=[1.08017950622e-2,1.08017950623e-2] up(total)=1.08017950623e-2 < 0.999
+  reverse (U_min=1, eta=21): cells 10, greatest depth 9, evaluated 19, splits 9 (refused 8, sum not below .999 1), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 4.6343271667209806439e-1 < 999/1000 on [7/8,15/16] (margin >= 5.35567e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 1.03279e+24; greatest failing lower end over refusals -8.13081e-5 (straddling or undefined: 0); least lo(D_low) 3.32288e-4 and least g 9.71096e-3 over the roots of accepted cells
+  reverse cover check (exact rationals): 10 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=39 [0,1/2] depth 1 Sum_0=[4.18226908013e-1,4.18226908014e-1] Sum_+=[2.16467015713e-241,2.16467015714e-241] up(total)=4.18226908014e-1 < 0.999
+    cell rev k=39 [1/2,3/4] depth 2 Sum_0=[4.18236946506e-1,4.18236946507e-1] Sum_+=[1.17402622583e-100,1.17402622584e-100] up(total)=4.18236946507e-1 < 0.999
+    cell rev k=39 [3/4,7/8] depth 3 Sum_0=[4.21740059126e-1,4.21740059127e-1] Sum_+=[2.60542626134e-46,2.60542626135e-46] up(total)=4.21740059127e-1 < 0.999
+    cell rev k=39 [7/8,15/16] depth 4 Sum_0=[4.63432716672e-1,4.63432716673e-1] Sum_+=[9.15447936909e-22,9.15447936910e-22] up(total)=4.63432716673e-1 < 0.999
+    cell rev k=39 [15/16,31/32] depth 5 Sum_0=[1.06065818975e-1,1.06065818976e-1] Sum_+=[2.07621272140e-10,2.07621272141e-10] up(total)=1.06065819183e-1 < 0.999
+    cell rev k=39 [31/32,63/64] depth 6 Sum_0=[2.19099515252e-6,2.19099515253e-6] Sum_+=[2.91281394991e-5,2.91281394992e-5] up(total)=3.13191346517e-5 < 0.999
+    cell rev k=39 [63/64,127/128] depth 7 Sum_0=[4.24467655617e-24,4.24467655618e-24] Sum_+=[7.77133681241e-3,7.77133681242e-3] up(total)=7.77133681242e-3 < 0.999
+    cell rev k=39 [127/128,255/256] depth 8 Sum_0=[6.23166207685e-78,6.23166207686e-78] Sum_+=[6.45753400569e-2,6.45753400570e-2] up(total)=6.45753400570e-2 < 0.999
+    cell rev k=39 [255/256,511/512] depth 9 Sum_0=[2.33941432571e-185,2.33941432572e-185] Sum_+=[2.15598251540e-2,2.15598251541e-2] up(total)=2.15598251541e-2 < 0.999
+    cell rev k=39 [511/512,1] depth 9 Sum_0=[6.57956650552e-294,6.57956650553e-294] Sum_+=[1.08017950622e-2,1.08017950623e-2] up(total)=1.08017950623e-2 < 0.999
+  rank 39 seconds 5.33
+rank 40 c>= 22 forward-count 2 count-max [7.129022570e-4,7.129022571e-4] forward 16 9 9.121988641e-1 reverse 10 9 4.749075796e-1
+  count k=40 i=1 n=22k=880: S_i=[9.98876329905e-1,9.98876329906e-1] > 0 | P_up=[3.32579113343e-7,3.32579113344e-7] < 1 | Q_down=[1.66779429887e-16,1.66779429888e-16] < 1 | L_cap=[5.89039427336e+0,5.89039427337e+0] | bud=[1.95902275718e-6,1.95902275719e-6] < 99/100 CERTIFIED (margin >= 9.89998e-1)
+  count k=40 i=2 n=22k=880: S_i=[9.98776495322e-1,9.98776495323e-1] > 0 | P_up=[3.32906760054e-4,3.32906760055e-4] < 1 | Q_down=[1.56954059991e-5,1.56954059992e-5] < 1 | lost=[5.10854015699e-1,5.10854015700e-1] < 1 | L_cap=[2.04437945336e+0,2.04437945337e+0] | bud=[7.12902257023e-4,7.12902257024e-4] < 99/100 CERTIFIED (margin >= 9.89287e-1)
+  forward (U_min=3, eta=1): cells 16, greatest depth 9, evaluated 31, splits 15 (refused 8, sum not below .999 7), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 9.1219886404596359330e-1 < 999/1000 on [121/128,61/64] (margin >= 8.68011e-2)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 4.34289e-1; greatest failing lower end over refusals -8.52852e-5 (straddling or undefined: 0); least lo(D_low) 3.07384e-4 and least g 1.14693e-2 over the roots of accepted cells
+  forward cover check (exact rationals): 16 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=40 [0,1/2] depth 1 Sum_0=[5.27220027618e-2,5.27220027619e-2] Sum_+=[1.26426882471e-23,1.26426882472e-23] up(total)=5.27220027619e-2 < 0.999
+    cell fwd k=40 [1/2,3/4] depth 2 Sum_0=[5.27241626372e-2,5.27241626373e-2] Sum_+=[1.14826036757e-11,1.14826036758e-11] up(total)=5.27241626488e-2 < 0.999
+    cell fwd k=40 [3/4,7/8] depth 3 Sum_0=[5.36068753791e-2,5.36068753792e-2] Sum_+=[4.40656290032e-5,4.40656290033e-5] up(total)=5.36509410082e-2 < 0.999
+    cell fwd k=40 [7/8,15/16] depth 4 Sum_0=[6.54581937773e-2,6.54581937774e-2] Sum_+=[2.11966082601e-1,2.11966082602e-1] up(total)=2.77424276380e-1 < 0.999
+    cell fwd k=40 [15/16,121/128] depth 7 Sum_0=[4.58722322400e-2,4.58722322401e-2] Sum_+=[2.71346473950e-1,2.71346473951e-1] up(total)=3.17218706191e-1 < 0.999
+    cell fwd k=40 [121/128,61/64] depth 7 Sum_0=[4.34129092796e-2,4.34129092797e-2] Sum_+=[8.68785954766e-1,8.68785954767e-1] up(total)=9.12198864046e-1 < 0.999
+    cell fwd k=40 [61/64,123/128] depth 7 Sum_0=[1.00877507813e-2,1.00877507814e-2] Sum_+=[4.95584637088e-1,4.95584637089e-1] up(total)=5.05672387870e-1 < 0.999
+    cell fwd k=40 [123/128,31/32] depth 7 Sum_0=[7.17380158237e-4,7.17380158238e-4] Sum_+=[2.78003940558e-1,2.78003940559e-1] up(total)=2.78721320717e-1 < 0.999
+    cell fwd k=40 [31/32,125/128] depth 7 Sum_0=[5.40443765224e-6,5.40443765225e-6] Sum_+=[2.20797860052e-1,2.20797860053e-1] up(total)=2.20803264491e-1 < 0.999
+    cell fwd k=40 [125/128,63/64] depth 7 Sum_0=[1.68090478021e-10,1.68090478022e-10] Sum_+=[4.07489635932e-1,4.07489635933e-1] up(total)=4.07489636102e-1 < 0.999
+    cell fwd k=40 [63/64,253/256] depth 8 Sum_0=[7.87509310092e-23,7.87509310093e-23] Sum_+=[2.63749324412e-2,2.63749324413e-2] up(total)=2.63749324413e-2 < 0.999
+    cell fwd k=40 [253/256,127/128] depth 8 Sum_0=[2.80689517492e-38,2.80689517493e-38] Sum_+=[1.00376432681e-1,1.00376432682e-1] up(total)=1.00376432682e-1 < 0.999
+    cell fwd k=40 [127/128,509/512] depth 9 Sum_0=[2.02223400612e-75,2.02223400613e-75] Sum_+=[5.83566876754e-3,5.83566876755e-3] up(total)=5.83566876755e-3 < 0.999
+    cell fwd k=40 [509/512,255/256] depth 9 Sum_0=[1.34061811204e-113,1.34061811205e-113] Sum_+=[2.34238182959e-2,2.34238182960e-2] up(total)=2.34238182960e-2 < 0.999
+    cell fwd k=40 [255/256,511/512] depth 9 Sum_0=[7.18739206611e-181,7.18739206612e-181] Sum_+=[1.39306319316e-1,1.39306319317e-1] up(total)=1.39306319317e-1 < 0.999
+    cell fwd k=40 [511/512,1] depth 9 Sum_0=[2.68244307739e-294,2.68244307740e-294] Sum_+=[1.88830403699e-2,1.88830403700e-2] up(total)=1.88830403700e-2 < 0.999
+  reverse (U_min=1, eta=21): cells 10, greatest depth 9, evaluated 19, splits 9 (refused 8, sum not below .999 1), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 4.7490757954896465983e-1 < 999/1000 on [7/8,15/16] (margin >= 5.24092e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 5.17112e+42; greatest failing lower end over refusals -8.52852e-5 (straddling or undefined: 0); least lo(D_low) 3.07384e-4 and least g 9.37383e-3 over the roots of accepted cells
+  reverse cover check (exact rationals): 10 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=40 [0,1/2] depth 1 Sum_0=[4.31647347824e-1,4.31647347825e-1] Sum_+=[1.31507196990e-247,1.31507196991e-247] up(total)=4.31647347825e-1 < 0.999
+    cell rev k=40 [1/2,3/4] depth 2 Sum_0=[4.31654998016e-1,4.31654998017e-1] Sum_+=[3.00388855024e-103,3.00388855025e-103] up(total)=4.31654998017e-1 < 0.999
+    cell rev k=40 [3/4,7/8] depth 3 Sum_0=[4.34771048782e-1,4.34771048783e-1] Sum_+=[1.63832223574e-47,1.63832223575e-47] up(total)=4.34771048783e-1 < 0.999
+    cell rev k=40 [7/8,15/16] depth 4 Sum_0=[4.74907579548e-1,4.74907579549e-1] Sum_+=[2.42976691517e-22,2.42976691518e-22] up(total)=4.74907579549e-1 < 0.999
+    cell rev k=40 [15/16,31/32] depth 5 Sum_0=[1.32403597164e-1,1.32403597165e-1] Sum_+=[1.16429901464e-10,1.16429901465e-10] up(total)=1.32403597282e-1 < 0.999
+    cell rev k=40 [31/32,63/64] depth 6 Sum_0=[5.98584895416e-6,5.98584895417e-6] Sum_+=[2.23246678880e-5,2.23246678881e-5] up(total)=2.83105168423e-5 < 0.999
+    cell rev k=40 [63/64,127/128] depth 7 Sum_0=[1.55321406234e-22,1.55321406235e-22] Sum_+=[7.05441336038e-3,7.05441336039e-3] up(total)=7.05441336039e-3 < 0.999
+    cell rev k=40 [127/128,255/256] depth 8 Sum_0=[4.89762198128e-74,4.89762198129e-74] Sum_+=[6.78327396154e-2,6.78327396155e-2] up(total)=6.78327396155e-2 < 0.999
+    cell rev k=40 [255/256,511/512] depth 9 Sum_0=[7.18739206611e-181,7.18739206612e-181] Sum_+=[2.81725054449e-2,2.81725054450e-2] up(total)=2.81725054450e-2 < 0.999
+    cell rev k=40 [511/512,1] depth 9 Sum_0=[2.68244307739e-294,2.68244307740e-294] Sum_+=[1.88830403699e-2,1.88830403700e-2] up(total)=1.88830403700e-2 < 0.999
+  rank 40 seconds 6.06
+rank 41 c>= 22 forward-count 2 count-max [5.987141547e-4,5.987141548e-4] forward 16 9 8.035821712e-1 reverse 10 9 4.863356259e-1
+  count k=41 i=1 n=22k=902: S_i=[9.98930474627e-1,9.98930474628e-1] > 0 | P_up=[2.30647546146e-7,2.30647546147e-7] < 1 | Q_down=[6.34992934909e-17,6.34992934910e-17] < 1 | L_cap=[6.16441434967e+0,6.16441434968e+0] | bud=[1.42180737151e-6,1.42180737152e-6] < 99/100 CERTIFIED (margin >= 9.89998e-1)
+  count k=41 i=2 n=22k=902: S_i=[9.98835450633e-1,9.98835450634e-1] > 0 | P_up=[2.73366340472e-4,2.73366340473e-4] < 1 | Q_down=[1.17949257604e-5,1.17949257605e-5] < 1 | lost=[5.23585416037e-1,5.23585416038e-1] < 1 | L_cap=[2.09901214963e+0,2.09901214964e+0] | bud=[5.98714154743e-4,5.98714154744e-4] < 99/100 CERTIFIED (margin >= 9.89401e-1)
+  forward (U_min=3, eta=1): cells 16, greatest depth 9, evaluated 31, splits 15 (refused 8, sum not below .999 7), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 8.0358217110221203628e-1 < 999/1000 on [121/128,61/64] (margin >= 1.95417e-1)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 2.38966e-1; greatest failing lower end over refusals -8.83983e-5 (straddling or undefined: 0); least lo(D_low) 2.84893e-4 and least g 1.08945e-2 over the roots of accepted cells
+  forward cover check (exact rationals): 16 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=41 [0,1/2] depth 1 Sum_0=[5.66335471002e-2,5.66335471003e-2] Sum_+=[2.95044946610e-24,2.95044946611e-24] up(total)=5.66335471003e-2 < 0.999
+    cell fwd k=41 [1/2,3/4] depth 2 Sum_0=[5.66352442520e-2,5.66352442521e-2] Sum_+=[5.58937012738e-12,5.58937012739e-12] up(total)=5.66352442576e-2 < 0.999
+    cell fwd k=41 [3/4,7/8] depth 3 Sum_0=[5.74443110310e-2,5.74443110311e-2] Sum_+=[3.06651265603e-5,3.06651265604e-5] up(total)=5.74749761577e-2 < 0.999
+    cell fwd k=41 [7/8,15/16] depth 4 Sum_0=[6.91437204703e-2,6.91437204704e-2] Sum_+=[1.72647758223e-1,1.72647758224e-1] up(total)=2.41791478694e-1 < 0.999
+    cell fwd k=41 [15/16,121/128] depth 7 Sum_0=[4.99857312951e-2,4.99857312952e-2] Sum_+=[2.33547977927e-1,2.33547977928e-1] up(total)=2.83533709223e-1 < 0.999
+    cell fwd k=41 [121/128,61/64] depth 7 Sum_0=[4.75106421208e-2,4.75106421209e-2] Sum_+=[7.56071528981e-1,7.56071528982e-1] up(total)=8.03582171103e-1 < 0.999
+    cell fwd k=41 [61/64,123/128] depth 7 Sum_0=[1.48923743555e-2,1.48923743556e-2] Sum_+=[5.94599557807e-1,5.94599557808e-1] up(total)=6.09491932163e-1 < 0.999
+    cell fwd k=41 [123/128,31/32] depth 7 Sum_0=[1.28351722411e-3,1.28351722412e-3] Sum_+=[3.24210722103e-1,3.24210722104e-1] up(total)=3.25494239328e-1 < 0.999
+    cell fwd k=41 [31/32,125/128] depth 7 Sum_0=[1.36333003666e-5,1.36333003667e-5] Sum_+=[2.50289724807e-1,2.50289724808e-1] up(total)=2.50303358108e-1 < 0.999
+    cell fwd k=41 [125/128,63/64] depth 7 Sum_0=[8.51398172907e-10,8.51398172908e-10] Sum_+=[4.48632341418e-1,4.48632341419e-1] up(total)=4.48632342270e-1 < 0.999
+    cell fwd k=41 [63/64,253/256] depth 8 Sum_0=[2.35411513577e-21,2.35411513578e-21] Sum_+=[2.89489310493e-2,2.89489310494e-2] up(total)=2.89489310494e-2 < 0.999
+    cell fwd k=41 [253/256,127/128] depth 8 Sum_0=[5.69433743826e-36,5.69433743827e-36] Sum_+=[1.09317285915e-1,1.09317285916e-1] up(total)=1.09317285916e-1 < 0.999
+    cell fwd k=41 [127/128,509/512] depth 9 Sum_0=[1.42225675749e-71,1.42225675750e-71] Sum_+=[6.47314217414e-3,6.47314217415e-3] up(total)=6.47314217415e-3 < 0.999
+    cell fwd k=41 [509/512,255/256] depth 9 Sum_0=[6.76064401595e-109,6.76064401596e-109] Sum_+=[2.70546637100e-2,2.70546637101e-2] up(total)=2.70546637101e-2 < 0.999
+    cell fwd k=41 [255/256,511/512] depth 9 Sum_0=[3.08653219321e-176,3.08653219322e-176] Sum_+=[1.87382426853e-1,1.87382426854e-1] up(total)=1.87382426854e-1 < 0.999
+    cell fwd k=41 [511/512,1] depth 9 Sum_0=[3.13224420499e-294,3.13224420500e-294] Sum_+=[3.26458252623e-2,3.26458252624e-2] up(total)=3.26458252624e-2 < 0.999
+  reverse (U_min=1, eta=21): cells 10, greatest depth 9, evaluated 19, splits 9 (refused 8, sum not below .999 1), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 4.8633562585909418218e-1 < 999/1000 on [7/8,15/16] (margin >= 5.12664e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 1.14941e+60; greatest failing lower end over refusals -8.83983e-5 (straddling or undefined: 0); least lo(D_low) 2.84893e-4 and least g 9.06701e-3 over the roots of accepted cells
+  reverse cover check (exact rationals): 10 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=41 [0,1/2] depth 1 Sum_0=[4.44971222622e-1,4.44971222623e-1] Sum_+=[7.97990422408e-254,7.97990422409e-254] up(total)=4.44971222623e-1 < 0.999
+    cell rev k=41 [1/2,3/4] depth 2 Sum_0=[4.44977049717e-1,4.44977049718e-1] Sum_+=[7.67970786293e-106,7.67970786294e-106] up(total)=4.44977049718e-1 < 0.999
+    cell rev k=41 [3/4,7/8] depth 3 Sum_0=[4.47747173593e-1,4.47747173594e-1] Sum_+=[1.02995128590e-48,1.02995128591e-48] up(total)=4.47747173594e-1 < 0.999
+    cell rev k=41 [7/8,15/16] depth 4 Sum_0=[4.86335625859e-1,4.86335625860e-1] Sum_+=[6.44197602774e-23,6.44197602775e-23] up(total)=4.86335625860e-1 < 0.999
+    cell rev k=41 [15/16,31/32] depth 5 Sum_0=[1.61854789626e-1,1.61854789627e-1] Sum_+=[6.52604539246e-11,6.52604539247e-11] up(total)=1.61854789692e-1 < 0.999
+    cell rev k=41 [31/32,63/64] depth 6 Sum_0=[1.48939856026e-5,1.48939856027e-5] Sum_+=[1.70840152894e-5,1.70840152895e-5] up(total)=3.19780008921e-5 < 0.999
+    cell rev k=41 [63/64,127/128] depth 7 Sum_0=[4.27978016763e-21,4.27978016764e-21] Sum_+=[6.38092150512e-3,6.38092150513e-3] up(total)=6.38092150513e-3 < 0.999
+    cell rev k=41 [127/128,255/256] depth 8 Sum_0=[2.58442151152e-70,2.58442151153e-70] Sum_+=[7.04580328825e-2,7.04580328826e-2] up(total)=7.04580328826e-2 < 0.999
+    cell rev k=41 [255/256,511/512] depth 9 Sum_0=[3.08653219321e-176,3.08653219322e-176] Sum_+=[3.59920438174e-2,3.59920438175e-2] up(total)=3.59920438175e-2 < 0.999
+    cell rev k=41 [511/512,1] depth 9 Sum_0=[3.13224420499e-294,3.13224420500e-294] Sum_+=[3.26458252623e-2,3.26458252624e-2] up(total)=3.26458252624e-2 < 0.999
+  rank 41 seconds 6.46
+rank 42 c>= 22 forward-count 2 count-max [5.033649457e-4,5.033649458e-4] forward 16 9 7.352948612e-1 reverse 10 9 4.977203042e-1
+  count k=42 i=1 n=22k=924: S_i=[9.98980798100e-1,9.98980798101e-1] > 0 | P_up=[1.59965369580e-7,1.59965369581e-7] < 1 | Q_down=[2.41694706357e-17,2.41694706358e-17] < 1 | L_cap=[6.45118179331e+0,6.45118179332e+0] | bud=[1.03196584503e-6,1.03196584504e-6] < 99/100 CERTIFIED (margin >= 9.89998e-1)
+  count k=42 i=2 n=22k=924: S_i=[9.98890245190e-1,9.98890245191e-1] > 0 | P_up=[2.24487627156e-4,2.24487627157e-4] < 1 | Q_down=[8.86374688456e-6,8.86374688457e-6] < 1 | lost=[5.36316820245e-1,5.36316820246e-1] < 1 | L_cap=[2.15664497584e+0,2.15664497585e+0] | bud=[5.03364945741e-4,5.03364945742e-4] < 99/100 CERTIFIED (margin >= 9.89496e-1)
+  forward (U_min=3, eta=1): cells 16, greatest depth 9, evaluated 31, splits 15 (refused 9, sum not below .999 6), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 7.3529486114133062295e-1 < 999/1000 on [61/64,123/128] (margin >= 2.63705e-1)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 7.51497e-2; greatest failing lower end over refusals -2.62670e-5 (straddling or undefined: 0); least lo(D_low) 2.64530e-4 and least g 1.03711e-2 over the roots of accepted cells
+  forward cover check (exact rationals): 16 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=42 [0,1/2] depth 1 Sum_0=[6.06349580271e-2,6.06349580272e-2] Sum_+=[6.87880721234e-25,6.87880721235e-25] up(total)=6.06349580272e-2 < 0.999
+    cell fwd k=42 [1/2,3/4] depth 2 Sum_0=[6.06362882012e-2,6.06362882013e-2] Sum_+=[2.71930332159e-12,2.71930332160e-12] up(total)=6.06362882040e-2 < 0.999
+    cell fwd k=42 [3/4,7/8] depth 3 Sum_0=[6.13759939283e-2,6.13759939284e-2] Sum_+=[2.13627067698e-5,2.13627067699e-5] up(total)=6.13973566352e-2 < 0.999
+    cell fwd k=42 [7/8,15/16] depth 4 Sum_0=[7.28936683980e-2,7.28936683981e-2] Sum_+=[1.40873675694e-1,1.40873675695e-1] up(total)=2.13767344093e-1 < 0.999
+    cell fwd k=42 [15/16,121/128] depth 7 Sum_0=[5.42079725196e-2,5.42079725197e-2] Sum_+=[2.01115752321e-1,2.01115752322e-1] up(total)=2.55323724842e-1 < 0.999
+    cell fwd k=42 [121/128,61/64] depth 7 Sum_0=[5.17300147935e-2,5.17300147936e-2] Sum_+=[6.58971013585e-1,6.58971013586e-1] up(total)=7.10701028379e-1 < 0.999
+    cell fwd k=42 [61/64,123/128] depth 7 Sum_0=[2.11600621607e-2,2.11600621608e-2] Sum_+=[7.14134798980e-1,7.14134798981e-1] up(total)=7.35294861142e-1 < 0.999
+    cell fwd k=42 [123/128,31/32] depth 7 Sum_0=[2.17231814112e-3,2.17231814113e-3] Sum_+=[3.77812973779e-1,3.77812973780e-1] up(total)=3.79985291921e-1 < 0.999
+    cell fwd k=42 [31/32,125/128] depth 7 Sum_0=[3.15764178704e-5,3.15764178705e-5] Sum_+=[2.83432858081e-1,2.83432858082e-1] up(total)=2.83464434500e-1 < 0.999
+    cell fwd k=42 [125/128,63/64] depth 7 Sum_0=[3.73975429384e-9,3.73975429385e-9] Sum_+=[4.93518233707e-1,4.93518233708e-1] up(total)=4.93518237448e-1 < 0.999
+    cell fwd k=42 [63/64,253/256] depth 8 Sum_0=[5.36888376961e-20,5.36888376962e-20] Sum_+=[3.17027252372e-2,3.17027252373e-2] up(total)=3.17027252373e-2 < 0.999
+    cell fwd k=42 [253/256,127/128] depth 8 Sum_0=[7.98858753419e-34,7.98858753420e-34] Sum_+=[1.18608735817e-1,1.18608735818e-1] up(total)=1.18608735818e-1 < 0.999
+    cell fwd k=42 [127/128,509/512] depth 9 Sum_0=[6.54070501337e-68,6.54070501338e-68] Sum_+=[7.13810395460e-3,7.13810395461e-3] up(total)=7.13810395461e-3 < 0.999
+    cell fwd k=42 [509/512,255/256] depth 9 Sum_0=[2.60786263337e-104,2.60786263338e-104] Sum_+=[3.09113882086e-2,3.09113882087e-2] up(total)=3.09113882087e-2 < 0.999
+    cell fwd k=42 [255/256,511/512] depth 9 Sum_0=[1.70185660077e-171,1.70185660078e-171] Sum_+=[2.47568656666e-1,2.47568656667e-1] up(total)=2.47568656667e-1 < 0.999
+    cell fwd k=42 [511/512,1] depth 9 Sum_0=[1.00674952080e-293,1.00674952081e-293] Sum_+=[5.57856735320e-2,5.57856735321e-2] up(total)=5.57856735321e-2 < 0.999
+  reverse (U_min=1, eta=21): cells 10, greatest depth 9, evaluated 19, splits 9 (refused 9, sum not below .999 0), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 4.9772030418414245711e-1 < 999/1000 on [7/8,15/16] (margin >= 5.01279e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum none; greatest failing lower end over refusals -2.62670e-5 (straddling or undefined: 0); least lo(D_low) 2.64530e-4 and least g 8.78678e-3 over the roots of accepted cells
+  reverse cover check (exact rationals): 10 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=42 [0,1/2] depth 1 Sum_0=[4.58199044485e-1,4.58199044486e-1] Sum_+=[4.83682078724e-260,4.83682078725e-260] up(total)=4.58199044486e-1 < 0.999
+    cell rev k=42 [1/2,3/4] depth 2 Sum_0=[4.58203480797e-1,4.58203480798e-1] Sum_+=[1.96188860178e-108,1.96188860179e-108] up(total)=4.58203480798e-1 < 0.999
+    cell rev k=42 [3/4,7/8] depth 3 Sum_0=[4.60664739087e-1,4.60664739088e-1] Sum_+=[6.47330923201e-50,6.47330923202e-50] up(total)=4.60664739088e-1 < 0.999
+    cell rev k=42 [7/8,15/16] depth 4 Sum_0=[4.97720304184e-1,4.97720304185e-1] Sum_+=[1.70625069605e-23,1.70625069606e-23] up(total)=4.97720304185e-1 < 0.999
+    cell rev k=42 [15/16,31/32] depth 5 Sum_0=[1.94332894429e-1,1.94332894430e-1] Sum_+=[3.65543277466e-11,3.65543277467e-11] up(total)=1.94332894466e-1 < 0.999
+    cell rev k=42 [31/32,63/64] depth 6 Sum_0=[3.40956420014e-5,3.40956420015e-5] Sum_+=[1.30550976580e-5,1.30550976581e-5] up(total)=4.71507396595e-5 < 0.999
+    cell rev k=42 [63/64,127/128] depth 7 Sum_0=[9.09299078255e-20,9.09299078256e-20] Sum_+=[5.75373047120e-3,5.75373047121e-3] up(total)=5.75373047121e-3 < 0.999
+    cell rev k=42 [127/128,255/256] depth 8 Sum_0=[9.12982844192e-67,9.12982844193e-67] Sum_+=[7.24602846782e-2,7.24602846783e-2] up(total)=7.24602846783e-2 < 0.999
+    cell rev k=42 [255/256,511/512] depth 9 Sum_0=[1.70185660077e-171,1.70185660078e-171] Sum_+=[4.50271902099e-2,4.50271902100e-2] up(total)=4.50271902100e-2 < 0.999
+    cell rev k=42 [511/512,1] depth 9 Sum_0=[1.00674952080e-293,1.00674952081e-293] Sum_+=[5.57856735320e-2,5.57856735321e-2] up(total)=5.57856735321e-2 < 0.999
+  rank 42 seconds 6.79
+rank 43 c>= 22 forward-count 2 count-max [4.236671534e-4,4.236671535e-4] forward 15 9 9.364008872e-1 reverse 10 9 5.090645459e-1
+  count k=43 i=1 n=22k=946: S_i=[9.99027651621e-1,9.99027651622e-1] > 0 | P_up=[1.10949346932e-7,1.10949346933e-7] < 1 | Q_down=[9.19693736747e-18,9.19693736748e-18] < 1 | L_cap=[6.75128960957e+0,6.75128960958e+0] | bud=[7.49051256301e-7,7.49051256302e-7] < 99/100 CERTIFIED (margin >= 9.89999e-1)
+  count k=43 i=2 n=22k=946: S_i=[9.98941261501e-1,9.98941261502e-1] > 0 | P_up=[1.84358421682e-4,1.84358421683e-4] < 1 | Q_down=[6.66099323954e-6,6.66099323955e-6] < 1 | lost=[5.49048228053e-1,5.49048228054e-1] < 1 | L_cap=[2.21753203382e+0,2.21753203383e+0] | bud=[4.23667153499e-4,4.23667153500e-4] < 99/100 CERTIFIED (margin >= 9.89576e-1)
+  forward (U_min=3, eta=1): cells 15, greatest depth 9, evaluated 29, splits 14 (refused 9, sum not below .999 5), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 9.3640088718357139519e-1 < 999/1000 on [15/16,61/64] (margin >= 6.25991e-2)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 3.45512e+0; greatest failing lower end over refusals -2.20334e-5 (straddling or undefined: 0); least lo(D_low) 2.46050e-4 and least g 9.89396e-3 over the roots of accepted cells
+  forward cover check (exact rationals): 15 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=43 [0,1/2] depth 1 Sum_0=[6.47201538130e-2,6.47201538131e-2] Sum_+=[1.60225688346e-25,1.60225688347e-25] up(total)=6.47201538131e-2 < 0.999
+    cell fwd k=43 [1/2,3/4] depth 2 Sum_0=[6.47211939176e-2,6.47211939177e-2] Sum_+=[1.32229636423e-12,1.32229636424e-12] up(total)=6.47211939190e-2 < 0.999
+    cell fwd k=43 [3/4,7/8] depth 3 Sum_0=[6.53959166488e-2,6.53959166489e-2] Sum_+=[1.48964487042e-5,1.48964487043e-5] up(total)=6.54108130976e-2 < 0.999
+    cell fwd k=43 [7/8,15/16] depth 4 Sum_0=[7.67057031528e-2,7.67057031529e-2] Sum_+=[1.15124599030e-1,1.15124599031e-1] up(total)=1.91830302184e-1 < 0.999
+    cell fwd k=43 [15/16,61/64] depth 6 Sum_0=[6.64158591890e-2,6.64158591891e-2] Sum_+=[8.69985027994e-1,8.69985027995e-1] up(total)=9.36400887184e-1 < 0.999
+    cell fwd k=43 [61/64,123/128] depth 7 Sum_0=[2.90663510758e-2,2.90663510759e-2] Sum_+=[8.59086155931e-1,8.59086155932e-1] up(total)=8.88152507007e-1 < 0.999
+    cell fwd k=43 [123/128,31/32] depth 7 Sum_0=[3.49957105788e-3,3.49957105789e-3] Sum_+=[4.40116721189e-1,4.40116721190e-1] up(total)=4.43616292248e-1 < 0.999
+    cell fwd k=43 [31/32,125/128] depth 7 Sum_0=[6.77718549872e-5,6.77718549873e-5] Sum_+=[3.20697283893e-1,3.20697283894e-1] up(total)=3.20765055749e-1 < 0.999
+    cell fwd k=43 [125/128,63/64] depth 7 Sum_0=[1.44529661073e-8,1.44529661074e-8] Sum_+=[5.42544940217e-1,5.42544940218e-1] up(total)=5.42544954671e-1 < 0.999
+    cell fwd k=43 [63/64,253/256] depth 8 Sum_0=[9.56289767395e-19,9.56289767396e-19] Sum_+=[3.46481763210e-2,3.46481763211e-2] up(total)=3.46481763211e-2 < 0.999
+    cell fwd k=43 [253/256,127/128] depth 8 Sum_0=[7.93938976579e-32,7.93938976580e-32] Sum_+=[1.28265460709e-1,1.28265460710e-1] up(total)=1.28265460710e-1 < 0.999
+    cell fwd k=43 [127/128,509/512] depth 9 Sum_0=[1.97320326436e-64,1.97320326437e-64] Sum_+=[7.83031785360e-3,7.83031785361e-3] up(total)=7.83031785361e-3 < 0.999
+    cell fwd k=43 [509/512,255/256] depth 9 Sum_0=[7.45054728766e-100,7.45054728767e-100] Sum_+=[3.49767847872e-2,3.49767847873e-2] up(total)=3.49767847873e-2 < 0.999
+    cell fwd k=43 [255/256,511/512] depth 9 Sum_0=[1.11458892869e-166,1.11458892870e-166] Sum_+=[3.21870941571e-1,3.21870941572e-1] up(total)=3.21870941572e-1 < 0.999
+    cell fwd k=43 [511/512,1] depth 9 Sum_0=[8.52340062636e-293,8.52340062637e-293] Sum_+=[9.42628040826e-2,9.42628040827e-2] up(total)=9.42628040827e-2 < 0.999
+  reverse (U_min=1, eta=21): cells 10, greatest depth 9, evaluated 19, splits 9 (refused 9, sum not below .999 0), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 5.0906454581687683852e-1 < 999/1000 on [7/8,15/16] (margin >= 4.89935e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum none; greatest failing lower end over refusals -2.20334e-5 (straddling or undefined: 0); least lo(D_low) 2.46050e-4 and least g 8.52996e-3 over the roots of accepted cells
+  reverse cover check (exact rationals): 10 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=43 [0,1/2] depth 1 Sum_0=[4.71331498711e-1,4.71331498712e-1] Sum_+=[2.92859043297e-266,2.92859043298e-266] up(total)=4.71331498712e-1 < 0.999
+    cell rev k=43 [1/2,3/4] depth 2 Sum_0=[4.71334874655e-1,4.71334874656e-1] Sum_+=[5.00825044237e-111,5.00825044238e-111] up(total)=4.71334874656e-1 < 0.999
+    cell rev k=43 [3/4,7/8] depth 3 Sum_0=[4.73520600031e-1,4.73520600032e-1] Sum_+=[4.06746577705e-51,4.06746577706e-51] up(total)=4.73520600032e-1 < 0.999
+    cell rev k=43 [7/8,15/16] depth 4 Sum_0=[5.09064545816e-1,5.09064545817e-1] Sum_+=[4.51520489419e-24,4.51520489420e-24] up(total)=5.09064545817e-1 < 0.999
+    cell rev k=43 [15/16,31/32] depth 5 Sum_0=[2.29755366829e-1,2.29755366830e-1] Sum_+=[2.04572143059e-11,2.04572143060e-11] up(total)=2.29755366851e-1 < 0.999
+    cell rev k=43 [31/32,63/64] depth 6 Sum_0=[7.24531024231e-5,7.24531024232e-5] Sum_+=[9.96327857968e-6,9.96327857969e-6] up(total)=8.24163810029e-5 < 0.999
+    cell rev k=43 [63/64,127/128] depth 7 Sum_0=[1.52273188150e-18,1.52273188151e-18] Sum_+=[5.17389841046e-3,5.17389841047e-3] up(total)=5.17389841047e-3 < 0.999
+    cell rev k=43 [127/128,255/256] depth 8 Sum_0=[2.16363889661e-63,2.16363889662e-63] Sum_+=[7.38650451788e-2,7.38650451789e-2] up(total)=7.38650451789e-2 < 0.999
+    cell rev k=43 [255/256,511/512] depth 9 Sum_0=[1.11458892869e-166,1.11458892870e-166] Sum_+=[5.52462103556e-2,5.52462103557e-2] up(total)=5.52462103557e-2 < 0.999
+    cell rev k=43 [511/512,1] depth 9 Sum_0=[8.52340062636e-293,8.52340062637e-293] Sum_+=[9.42628040826e-2,9.42628040827e-2] up(total)=9.42628040827e-2 < 0.999
+  rank 43 seconds 6.79
+rank 44 c>= 22 forward-count 2 count-max [3.569866371e-4,3.569866372e-4] forward 16 9 8.202933771e-1 reverse 10 9 5.203708144e-1
+  count k=44 i=1 n=22k=968: S_i=[9.99071347029e-1,9.99071347030e-1] > 0 | P_up=[7.69562133058e-8,7.69562133059e-8] < 1 | Q_down=[3.49866821655e-18,3.49866821656e-18] < 1 | L_cap=[7.06535839023e+0,7.06535839024e+0] | bud=[5.43723269228e-7,5.43723269229e-7] < 99/100 CERTIFIED (margin >= 9.89999e-1)
+  count k=44 i=2 n=22k=968: S_i=[9.98988839109e-1,9.98988839110e-1] > 0 | P_up=[1.51410212724e-4,1.51410212725e-4] < 1 | Q_down=[5.00564661460e-6,5.00564661461e-6] < 1 | lost=[5.61779639216e-1,5.61779639217e-1] < 1 | L_cap=[2.28195695474e+0,2.28195695475e+0] | bud=[3.56986637132e-4,3.56986637133e-4] < 99/100 CERTIFIED (margin >= 9.89643e-1)
+  forward (U_min=3, eta=1): cells 16, greatest depth 9, evaluated 31, splits 15 (refused 9, sum not below .999 6), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 8.2029337703473741703e-1 < 999/1000 on [15/16,61/64] (margin >= 1.78706e-1)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 7.54311e-2; greatest failing lower end over refusals -8.74919e-5 (straddling or undefined: 0); least lo(D_low) 2.29241e-4 and least g 9.45832e-3 over the roots of accepted cells
+  forward cover check (exact rationals): 16 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=44 [0,1/2] depth 1 Sum_0=[6.88833013316e-2,6.88833013317e-2] Sum_+=[3.72873878439e-26,3.72873878440e-26] up(total)=6.88833013317e-2 < 0.999
+    cell fwd k=44 [1/2,3/4] depth 2 Sum_0=[6.88841128595e-2,6.88841128596e-2] Sum_+=[6.42659616075e-13,6.42659616076e-13] up(total)=6.88841128603e-2 < 0.999
+    cell fwd k=44 [3/4,7/8] depth 3 Sum_0=[6.94982400979e-2,6.94982400980e-2] Sum_+=[1.03962291885e-5,1.03962291886e-5] up(total)=6.95086363272e-2 < 0.999
+    cell fwd k=44 [7/8,15/16] depth 4 Sum_0=[8.05775005250e-2,8.05775005251e-2] Sum_+=[9.42084806242e-2,9.42084806243e-2] up(total)=1.74785981150e-1 < 0.999
+    cell fwd k=44 [15/16,61/64] depth 6 Sum_0=[7.08990297694e-2,7.08990297695e-2] Sum_+=[7.49394347265e-1,7.49394347266e-1] up(total)=8.20293377035e-1 < 0.999
+    cell fwd k=44 [61/64,245/256] depth 8 Sum_0=[3.86290062329e-2,3.86290062330e-2] Sum_+=[4.25394598832e-1,4.25394598833e-1] up(total)=4.64023605066e-1 < 0.999
+    cell fwd k=44 [245/256,123/128] depth 8 Sum_0=[1.65374703739e-2,1.65374703740e-2] Sum_+=[2.49048769154e-1,2.49048769155e-1] up(total)=2.65586239529e-1 < 0.999
+    cell fwd k=44 [123/128,31/32] depth 7 Sum_0=[5.39551709842e-3,5.39551709843e-3] Sum_+=[5.12716474780e-1,5.12716474781e-1] up(total)=5.18111991879e-1 < 0.999
+    cell fwd k=44 [31/32,125/128] depth 7 Sum_0=[1.35888684536e-4,1.35888684537e-4] Sum_+=[3.62625456447e-1,3.62625456448e-1] up(total)=3.62761345132e-1 < 0.999
+    cell fwd k=44 [125/128,63/64] depth 7 Sum_0=[4.97805054973e-8,4.97805054974e-8] Sum_+=[5.96159683520e-1,5.96159683521e-1] up(total)=5.96159733302e-1 < 0.999
+    cell fwd k=44 [63/64,253/256] depth 8 Sum_0=[1.35918896374e-17,1.35918896375e-17] Sum_+=[3.77978991428e-2,3.77978991429e-2] up(total)=3.77978991429e-2 < 0.999
+    cell fwd k=44 [253/256,127/128] depth 8 Sum_0=[5.72247525439e-30,5.72247525440e-30] Sum_+=[1.38304288399e-1,1.38304288400e-1] up(total)=1.38304288400e-1 < 0.999
+    cell fwd k=44 [127/128,509/512] depth 9 Sum_0=[3.93387326988e-61,3.93387326989e-61] Sum_+=[8.54976203857e-3,8.54976203858e-3] up(total)=8.54976203858e-3 < 0.999
+    cell fwd k=44 [509/512,255/256] depth 9 Sum_0=[1.53837425435e-95,1.53837425436e-95] Sum_+=[3.92343724808e-2,3.92343724809e-2] up(total)=3.92343724809e-2 < 0.999
+    cell fwd k=44 [255/256,511/512] depth 9 Sum_0=[8.07855056284e-162,8.07855056285e-162] Sum_+=[4.12524147898e-1,4.12524147899e-1] up(total)=4.12524147899e-1 < 0.999
+    cell fwd k=44 [511/512,1] depth 9 Sum_0=[1.81245881643e-291,1.81245881644e-291] Sum_+=[1.57766556595e-1,1.57766556596e-1] up(total)=1.57766556596e-1 < 0.999
+  reverse (U_min=1, eta=21): cells 10, greatest depth 9, evaluated 19, splits 9 (refused 9, sum not below .999 0), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 5.2037081439218013895e-1 < 999/1000 on [7/8,15/16] (margin >= 4.78629e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum none; greatest failing lower end over refusals -8.74919e-5 (straddling or undefined: 0); least lo(D_low) 2.29241e-4 and least g 8.29382e-3 over the roots of accepted cells
+  reverse cover check (exact rationals): 10 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=44 [0,1/2] depth 1 Sum_0=[4.84369411324e-1,4.84369411325e-1] Sum_+=[1.77139042123e-272,1.77139042124e-272] up(total)=4.84369411325e-1 < 0.999
+    cell rev k=44 [1/2,3/4] depth 2 Sum_0=[4.84371979256e-1,4.84371979257e-1] Sum_+=[1.27759281561e-113,1.27759281562e-113] up(total)=4.84371979257e-1 < 0.999
+    cell rev k=44 [3/4,7/8] depth 3 Sum_0=[4.86312104159e-1,4.86312104160e-1] Sum_+=[2.55508375469e-52,2.55508375470e-52] up(total)=4.86312104160e-1 < 0.999
+    cell rev k=44 [7/8,15/16] depth 4 Sum_0=[5.20370814392e-1,5.20370814393e-1] Sum_+=[1.19388041858e-24,1.19388041859e-24] up(total)=5.20370814393e-1 < 0.999
+    cell rev k=44 [15/16,31/32] depth 5 Sum_0=[2.68052497370e-1,2.68052497371e-1] Sum_+=[1.14366378821e-11,1.14366378822e-11] up(total)=2.68052497383e-1 < 0.999
+    cell rev k=44 [31/32,63/64] depth 6 Sum_0=[1.44041587919e-4,1.44041587920e-4] Sum_+=[7.59450193494e-6,7.59450193495e-6] up(total)=1.51636089855e-4 < 0.999
+    cell rev k=44 [63/64,127/128] depth 7 Sum_0=[2.05099164737e-17,2.05099164738e-17] Sum_+=[4.64113452521e-3,4.64113452522e-3] up(total)=4.64113452522e-3 < 0.999
+    cell rev k=44 [127/128,255/256] depth 8 Sum_0=[3.46072691219e-60,3.46072691220e-60] Sum_+=[7.47098849584e-2,7.47098849585e-2] up(total)=7.47098849585e-2 < 0.999
+    cell rev k=44 [255/256,511/512] depth 9 Sum_0=[8.07855056284e-162,8.07855056285e-162] Sum_+=[6.65787103531e-2,6.65787103532e-2] up(total)=6.65787103532e-2 < 0.999
+    cell rev k=44 [511/512,1] depth 9 Sum_0=[1.81245881643e-291,1.81245881644e-291] Sum_+=[1.57766556595e-1,1.57766556596e-1] up(total)=1.57766556596e-1 < 0.999
+  rank 44 seconds 7.36
+rank 45 c>= 22 forward-count 2 count-max [3.011438461e-4,3.011438462e-4] forward 16 9 7.222185202e-1 reverse 10 9 5.316411539e-1
+  count k=45 i=1 n=22k=990: S_i=[9.99112161900e-1,9.99112161901e-1] > 0 | P_up=[5.33803535152e-8,5.33803535153e-8] < 1 | Q_down=[1.33061051307e-18,1.33061051308e-18] < 1 | L_cap=[7.39403759690e+0,7.39403759691e+0] | bud=[3.94696361906e-7,3.94696361907e-7] < 99/100 CERTIFIED (margin >= 9.89999e-1)
+  count k=45 i=2 n=22k=990: S_i=[9.99033280254e-1,9.99033280255e-1] > 0 | P_up=[1.24356225039e-4,1.24356225040e-4] < 1 | Q_down=[3.76167227585e-6,3.76167227586e-6] < 1 | lost=[5.74511053508e-1,5.74511053509e-1] < 1 | L_cap=[2.35023731696e+0,2.35023731697e+0] | bud=[3.01143846193e-4,3.01143846194e-4] < 99/100 CERTIFIED (margin >= 9.89698e-1)
+  forward (U_min=3, eta=1): cells 16, greatest depth 9, evaluated 31, splits 15 (refused 9, sum not below .999 6), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 7.2221852014278318542e-1 < 999/1000 on [15/16,61/64] (margin >= 2.76781e-1)
+  forward decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum 3.03171e-1; greatest failing lower end over refusals -9.46143e-5 (straddling or undefined: 0); least lo(D_low) 2.13918e-4 and least g 9.05997e-3 over the roots of accepted cells
+  forward cover check (exact rationals): 16 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell fwd k=45 [0,1/2] depth 1 Sum_0=[7.31188255110e-2,7.31188255111e-2] Sum_+=[8.66998469404e-27,8.66998469405e-27] up(total)=7.31188255111e-2 < 0.999
+    cell fwd k=45 [1/2,3/4] depth 2 Sum_0=[7.31194574250e-2,7.31194574251e-2] Sum_+=[3.12190274801e-13,3.12190274802e-13] up(total)=7.31194574255e-2 < 0.999
+    cell fwd k=45 [3/4,7/8] depth 3 Sum_0=[7.36773189995e-2,7.36773189996e-2] Sum_+=[7.26090494970e-6,7.26090494971e-6] up(total)=7.36845799045e-2 < 0.999
+    cell fwd k=45 [7/8,15/16] depth 4 Sum_0=[8.45067454200e-2,8.45067454201e-2] Sum_+=[7.71837701321e-2,7.71837701322e-2] up(total)=1.61690515553e-1 < 0.999
+    cell fwd k=45 [15/16,61/64] depth 6 Sum_0=[7.54412297421e-2,7.54412297422e-2] Sum_+=[6.46777290400e-1,6.46777290401e-1] up(total)=7.22218520143e-1 < 0.999
+    cell fwd k=45 [61/64,245/256] depth 8 Sum_0=[5.01776095922e-2,5.01776095923e-2] Sum_+=[5.16953734075e-1,5.16953734076e-1] up(total)=5.67131343669e-1 < 0.999
+    cell fwd k=45 [245/256,123/128] depth 8 Sum_0=[2.27508868483e-2,2.27508868484e-2] Sum_+=[2.98677223818e-1,2.98677223819e-1] up(total)=3.21428110667e-1 < 0.999
+    cell fwd k=45 [123/128,31/32] depth 7 Sum_0=[7.99911008075e-3,7.99911008076e-3] Sum_+=[5.97568430958e-1,5.97568430959e-1] up(total)=6.05567541040e-1 < 0.999
+    cell fwd k=45 [31/32,125/128] depth 7 Sum_0=[2.56367006829e-4,2.56367006830e-4] Sum_+=[4.09847001954e-1,4.09847001955e-1] up(total)=4.10103368962e-1 < 0.999
+    cell fwd k=45 [125/128,63/64] depth 7 Sum_0=[1.54566830782e-7,1.54566830783e-7] Sum_+=[6.54866643880e-1,6.54866643881e-1] up(total)=6.54866798448e-1 < 0.999
+    cell fwd k=45 [63/64,253/256] depth 8 Sum_0=[1.57216649177e-16,1.57216649178e-16] Sum_+=[4.11652995550e-2,4.11652995551e-2] up(total)=4.11652995551e-2 < 0.999
+    cell fwd k=45 [253/256,127/128] depth 8 Sum_0=[3.05948578867e-28,3.05948578868e-28] Sum_+=[1.48744006432e-1,1.48744006433e-1] up(total)=1.48744006433e-1 < 0.999
+    cell fwd k=45 [127/128,509/512] depth 9 Sum_0=[5.23793694240e-58,5.23793694241e-58] Sum_+=[9.29660963019e-3,9.29660963020e-3] up(total)=9.29660963020e-3 < 0.999
+    cell fwd k=45 [509/512,255/256] depth 9 Sum_0=[2.25540685934e-91,2.25540685935e-91] Sum_+=[4.36688288735e-2,4.36688288736e-2] up(total)=4.36688288736e-2 < 0.999
+    cell fwd k=45 [255/256,511/512] depth 9 Sum_0=[6.08050854680e-157,6.08050854681e-157] Sum_+=[5.22036649527e-1,5.22036649528e-1] up(total)=5.22036649528e-1 < 0.999
+    cell fwd k=45 [511/512,1] depth 9 Sum_0=[9.20430631322e-290,9.20430631323e-290] Sum_+=[2.62416666627e-1,2.62416666628e-1] up(total)=2.62416666628e-1 < 0.999
+  reverse (U_min=1, eta=21): cells 10, greatest depth 9, evaluated 19, splits 9 (refused 9, sum not below .999 0), tiling of [0,1] exact: true, greatest up(Sum_0+Sum_+) = 5.3164115380109796958e-1 < 999/1000 on [7/8,15/16] (margin >= 4.67358e-1)
+  reverse decision distances (diagnostic, not a gate): least lo(Sum)-999/1000 over splits for the sum none; greatest failing lower end over refusals -9.46143e-5 (straddling or undefined: 0); least lo(D_low) 2.13918e-4 and least g 8.07601e-3 over the roots of accepted cells
+  reverse cover check (exact rationals): 10 cells, all inside [0,1]: true, pairwise interior-disjoint: true, lengths sum to 1/1, equal to 1, the length of [0,1]: true; ends evaluated exactly at a/2^d and (a+1)/2^d: true; every up(Sum_0+Sum_+) < 999/1000 rebuilt: true; check passed: true
+    cell rev k=45 [0,1/2] depth 1 Sum_0=[4.97313721948e-1,4.97313721949e-1] Sum_+=[1.07040045554e-278,1.07040045555e-278] up(total)=4.97313721949e-1 < 0.999
+    cell rev k=45 [1/2,3/4] depth 2 Sum_0=[4.97315674476e-1,4.97315674477e-1] Sum_+=[3.25690945882e-116,3.25690945883e-116] up(total)=4.97315674477e-1 < 0.999
+    cell rev k=45 [3/4,7/8] depth 3 Sum_0=[4.99037040475e-1,4.99037040476e-1] Sum_+=[1.60459772084e-53,1.60459772085e-53] up(total)=4.99037040476e-1 < 0.999
+    cell rev k=45 [7/8,15/16] depth 4 Sum_0=[5.31641153801e-1,5.31641153802e-1] Sum_+=[3.15447663473e-25,3.15447663474e-25] up(total)=5.31641153802e-1 < 0.999
+    cell rev k=45 [15/16,31/32] depth 5 Sum_0=[3.09171589378e-1,3.09171589379e-1] Sum_+=[6.38602140374e-12,6.38602140375e-12] up(total)=3.09171589385e-1 < 0.999
+    cell rev k=45 [31/32,63/64] depth 6 Sum_0=[2.69767681599e-4,2.69767681600e-4] Sum_+=[5.78245153895e-6,5.78245153896e-6] up(total)=2.75550133139e-4 < 0.999
+    cell rev k=45 [63/64,127/128] depth 7 Sum_0=[2.26361848985e-16,2.26361848986e-16] Sum_+=[4.15417322407e-3,4.15417322408e-3] up(total)=4.15417322408e-3 < 0.999
+    cell rev k=45 [127/128,255/256] depth 8 Sum_0=[3.77051590633e-57,3.77051590634e-57] Sum_+=[7.50404388192e-2,7.50404388193e-2] up(total)=7.50404388193e-2 < 0.999
+    cell rev k=45 [255/256,511/512] depth 9 Sum_0=[6.08050854680e-157,6.08050854681e-157] Sum_+=[7.89197575042e-2,7.89197575043e-2] up(total)=7.89197575043e-2 < 0.999
+    cell rev k=45 [511/512,1] depth 9 Sum_0=[9.20430631322e-290,9.20430631323e-290] Sum_+=[2.62416666627e-1,2.62416666628e-1] up(total)=2.62416666628e-1 < 0.999
+  rank 45 seconds 7.43
+# closing checks: every budget re-checked against 99/100; at 44 of 44 rank-orientations the cover of [0,1] was checked in exact rationals (inside, pairwise interior-disjoint, lengths summing to 1), the cell ends were checked exact and every accepted sum was re-checked against 999/1000
+# closing checks of completeness: the ranks 24 to 45 each reported exactly once; at every rank J_k, the count indices 1 to J_k and n = 22k of every budget as stated; both halves, with U_min, eta, the prefactor exponents, the floor Z_min the cells computed and the threshold as stated; every accepted cell evaluated again at its ends with its stored sums
+# certificate low-24-45: CLOSED. ranks 24 to 45: every count budget below 99/100, both covers of [0,1] closed; cells forward 329 reverse 208
+# least cover margin 999/1000 - worst sum >= 5.1364656e-2 (rank 30 forward)
+# least count margin 99/100 - count-max >= 9.7631769e-1 (rank 24)
+# seconds 34.14
+RESULT unit=lowrank certificate=low-24-45 status=CLOSED cells=537 depth=9 least=0.05136465645 prec=96 domain="every rank k = 24 to 45; every n >= 22k (every ratio c = n/k >= 22), which this program does not check: it evaluates the budgets at n = 22k only and the cells on a region of (r, Z), and the copy's K.8 to K.10 (monotonicity in n) and K.12 (the floors of Z) carry them to every n >= 22k; both orientations; count budgets bud_(k,i) below 99/100 at the first forward nodes j = i = 1 to J_k (J_k = 2 at k = 24 to 45), evaluated at n = 22k; section sums Sum_0 + Sum_+ below 999/1000 on every cell of the cover of the closed interval 0 <= X_r <= 1, X_r = r^(1/(k-1)), by closed dyadic cells of depth at most 22, with Z >= max(22k r, k U_min (1 - r)), U_min = J_k + 1 and eta = 1 forward, U_min = 1 and eta = 21 reversed"

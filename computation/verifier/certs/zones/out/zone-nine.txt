@@ -1,0 +1,46 @@
+zones nine -- signed sections (copy steps G.5 to G.19): lower bound (G.1.1) for M_s certified positive
+domain: c in [8,10] in closed eighths; ranks 129 <= k <= 2800 in slabs [k, min(2800, ceil(1.08 k))];
+        both halves (forward, reversed); w-hat = w/W_zone(k0,c1) in [0,1] by closed bisection,
+        refusal at w-hat width 1/256 (depth limit 8; the copy's limit is 1/256)
+precision 96 bits (ivl over MPFR 4.2.2), outward rounding; threads 4
+time limit 3600.000 s for this certificate (refusal when reached)
+c-cells 16, rank slabs 640 (40 per c-cell), slab-orientations 1280
+prove calls 1330, refused 25
+  refusals by reason:     24  E_run > 1
+  refusals by reason:      1  margin not certainly positive
+leaves 1305 ; leaves by w-hat depth: d0:1255 d1:50 ; deepest 1 (width 1/2)
+least certified margin (lower endpoint, rounded down) 6.037472295321815196717e-2
+  its ball [6.037472295321815196717e-2,6.054709423573400420130e-2]
+  at the leaf forward c in [66/8,67/8] k in [129,140] w-hat in [0/1,1/1]
+  threshold 0 (accept iff the lower endpoint > 0); the copy's figure .06037
+gate values (extreme over the run, printed outward) next to their thresholds:
+  max X_s                      5.7571015541306436058e-1     < 3 (stop)   [every call]  at c in [79/8,80/8]
+  max kappa^2/36 (concavity)   2.5626007524888879243e-2     < 1 (stop)   [every call]  at c in [79/8,80/8]
+  max kappa^2/36 (norm2)       2.6319916789859809782e-2     < 1 (stop)   [every call]  at c in [77/8,78/8]
+  max omega-bar                3.0564784053156146180e-1     < 1 (stop)   [every call]  at c in [66/8,67/8]
+  min kappa_out                9.9560674354012318587e-1     > 0 (stop)   [every call]  at c in [64/8,65/8]
+  min floor(3k0/4)-2(2h_max+1) 82                           > 0 (stop)   [every call]
+  max P_s                      1.8644952214455775705e-3     < 1 (refuse)   [accepted leaves]  at forward c in [64/8,65/8] k in [152,165] w-hat in [0/1,1/1]
+  max 2L/(ord_cut+2)           3.3010355918729237621e-1     < 1 (refuse)   [accepted leaves]  at forward c in [64/8,65/8] k in [2736,2800] w-hat in [0/1,1/1]
+  max concavity                -2.7897505723541369042e-1    < 0 (refuse)   [accepted leaves]  at forward c in [79/8,80/8] k in [129,140] w-hat in [0/1,1/1]
+  max E_run                    9.1641702102990371621e-1     <= 1 (early refuse)   [accepted leaves]  at reversed c in [69/8,70/8] k in [140,152] w-hat in [0/1,1/1]
+  max E_diff                   9.1641705470734796570e-1     (charge)   [accepted leaves]  at reversed c in [69/8,70/8] k in [140,152] w-hat in [0/1,1/1]
+  max L_act                    1.1718676351148879356e+1     (activity)   [accepted leaves]  at forward c in [64/8,65/8] k in [2736,2800] w-hat in [0/1,1/1]
+  max s_step                   4.7356573714166771344e-1     (charge)   [accepted leaves]  at forward c in [66/8,67/8] k in [129,140] w-hat in [0/1,1/1]
+  max A_ang                    9.3685342885835661685e-5     (charge)   [accepted leaves]  at forward c in [66/8,67/8] k in [129,140] w-hat in [0/1,1/1]
+  max outer_s                  4.6765247843919955988e-30    (charge)   [accepted leaves]  at forward c in [66/8,67/8] k in [129,140] w-hat in [0/1,1/1]
+  max high                     1.7930736136600901276e-9     (charge)   [accepted leaves]  at forward c in [66/8,67/8] k in [129,140] w-hat in [0/1,1/1]
+  max ord_cut                  69
+seconds 15.93
+author's transcript line, as the copy prints it:
+  signed boxes 8 10 129 2800 reverse only False leaves 1305 minimum [0.06037470522 +/- 9.29e-13]
+cover check (exact rational arithmetic, coordinates c, k, w-hat = w/W_zone(k0,c1)), domain [8,10] x [129,2800] x [0,1], forward and reversed halves:
+  (1) 1305 accepted cells, each inside the domain; pairwise interior-disjoint (25996 pairs with overlapping first coordinates compared);
+      sum of their measures 10684 = measure of the domain 10684 (2 x 2671 x 1 x 2 orientations)
+  (2) 16 c-cells tile the range; in each of the 32 (orientation, cell) pairs the rank slabs (from 129 to k_max, shared ends) tile the range
+      (40 to 40 per pair); in each of the 1280 groups the w-hat leaves tile [0,1]
+  cover check PASSED
+closing checks PASSED: the stated c-cells, halves and rank slabs [129..2800] (40 per half and c-cell); r_rad of the high charge as certified by radial; cells 1305, depth 1 and least from the checked list
+leaf-set digest 01dffbec3be1a142, leaf-values digest 688ec6e10c552937 (FNV-1a 64 of the sorted leaf list without and with the lower endpoints)
+signed boxes 8 10 129 2800 reverse only False leaves 1305 minimum [6.037472295321815196717e-2,6.054709423573400420130e-2]
+RESULT unit=zones certificate=nine status=CLOSED cells=1305 depth=1 least=0.06037472295321815196717 prec=96 domain="ratio c=n/k in [8,10]; ranks 129<=k<=2800; both halves (forward and reversed); w-hat=w/W_zone(k0,c1) in [0,1]; the lower bound (G.1.1) for M_s is >= least on every slab of the cover; least = the smallest certified lower endpoint over the accepted slabs; the high charge uses r_rad=11/25 for c0<9 and r_rad=3/10 otherwise, which the certificate radial certifies, not this one; not checked by this program (copy G.19 with A-W, and G.3): that every node with curvature lambda=n/(u(u+c))<=4 has w-hat in [0,1], and that the bound gives condition (G) at the node"

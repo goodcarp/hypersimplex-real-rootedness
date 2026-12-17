@@ -1,0 +1,68 @@
+count-a high  (blind re-implementation; ivl on MPFR 4.2.2; precision 128 bits; threads 2)
+[E.6] row 9..22 mean lower and prefactor (transcript 0.390750716061327734931532109, 1.33209370820380289725748926)
+  value (sk/sqrt n)_upper                            [2.4129607348484679342369135377177e-1,2.4129607348484679342369135377178e-1]
+  value largest s^2/(2nfl) (s = smax), gated < 1     [3.8759689922480620155038759689922e-3,3.8759689922480620155038759689923e-3]
+  value ph(smax), gated < pi/2 at every s            [1.0900573592058643080346523802685e+0,1.0900573592058643080346523802686e+0]
+  value rect/pi                                      [3.9264753885176500577137868422447e-1,3.9264753885176500577137868422448e-1]
+  value tail/pi                                      [1.8968227904370432048860676565149e-3,1.8968227904370432048860676565150e-3]
+  value far term                                     [2.2763496050783636802919828913986e-16,2.2763496050783636802919828913987e-16]
+  gate zfl (nfl-1) d* > nfl                         [9.1718883933188763584165128082977e+4,9.1718883933188763584165128082978e+4]  > 1161   certified margin >= 9.05578e+4
+  gate mean lower `low` > floor                     [3.9075071606132773493153210873158e-1,3.9075071606132773493153210873159e-1]  > 0.39   certified margin >= 7.50716e-4
+  gate prefactor .425/(low sqrt v*) < p*            [1.3320937082038028972574892555600e+0,1.3320937082038028972574892555601e+0]  < 1.4   certified margin >= 6.79062e-2
+  seconds 0.03
+[E.10, E.11] budget larger(5.5, .115), sharp trig, p* = 1.4, used for rows [5.5,6], [9,22], c>=22 (transcript 0.8658354492655736380100851787)
+  value trig                                         [3.2336310715819835930654315241759e-2,3.2336310715819835930654315241760e-2]
+  value U_c                                          [3.1707545399006251701052215534647e-1,3.1707545399006251701052215534648e-1]
+  value V_c                                          [3.7152857142857142857142857142857e-1,3.7152857142857142857142857142858e-1]
+  value upper odd p* r+/(1-r+^2)                     [4.2767656595585970365827341800699e-1,4.2767656595585970365827341800700e-1]
+  value lower odd p*[(8/7)r- + ...]                  [4.3219975921166793238475267514423e-1,4.3219975921166793238475267514424e-1]
+  value zero term                                    [5.9591240980460019670590855388190e-3,5.9591240980460019670590855388191e-3]
+  gate sine argument pi(1/(c0 l0)+1/65) < 1         [1.9113186074287553268968529674497e-1,1.9113186074287553268968529674498e-1]  < 1   certified margin >= 8.08868e-1
+  gate U_c > 0                                      [3.1707545399006251701052215534647e-1,3.1707545399006251701052215534648e-1]  > 0   certified margin >= 3.17075e-1
+  gate V_c > 0                                      [3.7152857142857142857142857142857e-1,3.7152857142857142857142857142858e-1]  > 0   certified margin >= 3.71528e-1
+  gate r+ = exp(-l0 U_c) < 1                        [2.8130893072084852420575004213873e-1,2.8130893072084852420575004213874e-1]  < 1   certified margin >= 7.18691e-1
+  gate r- = exp(-l0 V_c) < 1                        [2.2625009291813741287774792007109e-1,2.2625009291813741287774792007110e-1]  < 1   certified margin >= 7.73749e-1
+  gate derivative test 7V_c - 1/(2 l0) > 0          [2.4756999999999999999999999999999e+0,2.4757000000000000000000000000001e+0]  > 0   certified margin >= 2.47569e+0
+  gate derivative test l0 V_c - 1/8 - 1/(8+c0) > 0  [1.2870402116402116402116402116402e+0,1.2870402116402116402116402116403e+0]  > 0   certified margin >= 1.28704e+0
+  gate row budget (E.11.1)                          [8.6583544926557363801008517869005e-1,8.6583544926557363801008517869006e-1]  < 0.866   certified margin >= 1.64550e-4
+  seconds 0.00
+[E.3] variance floor Var/V > 2/3 on [m-1,m] x [iota 0..1], m = 10..22 (one start rectangle per m); split in c iff dc/3 > d(iota), iota width limit 2^-16
+  forward   leaves 161 (transcript 162), cells evaluated 309, max depth 5, seconds 0.2
+            leaves by depth [0, 0, 9, 21, 129, 2]
+            least certified margin >= 1.8664925e-3 at [c 33/2 .. 17] x [iota 3/4 .. 1] forward depth 3 (accepted value [6.68533159236e-1,7.97799980264e-1])
+            cover check (exact rationals): PASSED: 161 cells, all in [9,22] x [0,1], interiors pairwise disjoint, areas add up to 13 = the area of the domain
+  reversed  leaves 15 (transcript 19), cells evaluated 17, max depth 1, seconds 0.0
+            leaves by depth [11, 4]
+            least certified margin >= 3.6498352e-3 at [c 9 .. 10] x [iota 0 .. 1/2] reversed depth 1 (accepted value [6.70316501942e-1,9.98688758815e-1])
+            cover check (exact rationals): PASSED: 15 cells, all in [9,22] x [0,1], interiors pairwise disjoint, areas add up to 13 = the area of the domain
+[D.11] gradient |Delta| < 0.115 on c in [9,11], iota in [0,1/7], start rectangles [9,10] and [10,11]; split in c iff dc/3 > 7 d(iota), iota width limit 2^-16
+  forward   leaves 3289 (transcript 3324), cells evaluated 6576, max depth 11, seconds 9.5
+            leaves by depth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 807, 2482]
+            least certified margin >= 9.2033653e-6 at [c 10 .. 161/16] x [iota 29/448 .. 15/224] forward depth 10 (accepted value [-9.64650900134e-2,1.14990796635e-1])
+            cover check (exact rationals): PASSED: 3289 cells, all in [9,11] x [0,1/7], interiors pairwise disjoint, areas add up to 2/7 = the area of the domain
+  reversed  leaves 17272 (transcript 17486), cells evaluated 34542, max depth 14, seconds 46.1
+            leaves by depth [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2412, 8260, 6600]
+            least certified margin >= 1.8177186e-7 at [c 10 .. 641/64] x [iota 25/896 .. 13/448] reversed depth 13 (accepted value [-1.14999818229e-1,1.14226181987e-1])
+            cover check (exact rationals): PASSED: 17272 cells, all in [9,11] x [0,1/7], interiors pairwise disjoint, areas add up to 2/7 = the area of the domain
+[D.11] analytic gradient bounds < 0.115 on [11,22], 352 closed slabs of width 1/32 per orientation (forward c^2/(2((1+(c-2)/7)^8-1)), reversed c(c-1)/expm1(c-2))
+  forward   slabs 352 all < 0.115; least certified margin >= 3.3223742e-2 at slab [352/32, 353/32] forward (value [8.00524948090e-2,8.17762570308e-2]), seconds 0.02
+            cover check (exact rationals): PASSED: 352 cells tiling [11, 22]
+  reversed  slabs 352 all < 0.115; least certified margin >= 1.0134212e-1 at slab [352/32, 353/32] reversed (value [1.31589911787e-2,1.36578721662e-2]), seconds 0.02
+            cover check (exact rationals): PASSED: 352 cells tiling [11, 22]
+[E.13] secants (E.12.2) < 0.99, j_act = 3..7, row five (lambda0 = 4, p* = 1.4) on [m-1,m], m = 10..22; width limit 2^-16
+  forward   leaves 1084 (transcript 1085), cells evaluated 2103, max depth 6, seconds 4.1
+            leaves by depth [0, 0, 20, 159, 404, 451, 50]
+            least certified margin >= 6.0412243e-4 at slab [79/4 .. 159/8] m=20 j_act=5 forward depth 3 (accepted value [5.41909501026e-4,9.89395877570e-1])
+            cover check (exact rationals): PASSED: 1084 cells; for each of the 13 cells of the statement and each j_act = [3, 4, 5, 6, 7] the accepted slabs tile the cell (singletons: exactly the singleton)
+  reversed  leaves 4205 (transcript 4207), cells evaluated 8345, max depth 7, seconds 16.7
+            leaves by depth [0, 0, 0, 0, 0, 633, 2216, 1356]
+            least certified margin >= 6.7718975e-4 at slab [533/32 .. 1067/64] m=17 j_act=7 reversed depth 6 (accepted value [2.57661554741e-2,9.89322810245e-1])
+            cover check (exact rationals): PASSED: 4205 cells; for each of the 13 cells of the statement and each j_act = [3, 4, 5, 6, 7] the accepted slabs tile the cell (singletons: exactly the singleton)
+variance, gradient, secants False 161 3289 1084
+variance, gradient, secants True 15 17272 4205
+  (transcript count-high-5.txt lines 3-4: False 162 3324 1085 / True 19 17486 4207)
+entropy bisection steps decided by the exact rational fallback: 5 distinct (L, beta, trial r) (of which exact roots: 2); counted once whichever thread met them
+precision 128 bits, threads 2, total seconds 76.8
+least certified margin of the certificate >= 1.8177186e-7 at [c 10 .. 641/64] x [iota 25/896 .. 13/448] reversed depth 13
+CLOSED: every check of this command is certified
+RESULT unit=count-a certificate=count-high-5 status=CLOSED cells=26732 depth=14 least=1.8177186e-7 prec=128 domain="ratio band c in [9,22], both orientations (B = 1 and B = c - 1); row 9..22 and row five. E.6 row 9..22 at n_fl = 1161, z_fl = 86, v* = 2/3, beta_lo = 1/22, s_max = 3 (300 rectangles of width 1/100): s^2/(2 n_fl) < 1 and ph(s) < pi/2 at s = i/100 for i = 1..300; z_fl (n_fl - 1) d* > n_fl; low > 0.39; 0.425/(low sqrt(v*)) < 1.4. E.10/E.11 larger(5.5, 0.115) at the corner u = 8, k = 65, c0 = 5.5, lambda0 = 4, eps = 0.115, sharp trig, p* = 1.4: sine argument pi (1/(c0 lambda0) + 1/65) < 1; U_c > 0; V_c > 0; r+ < 1; r- < 1; 7 V_c - 1/(2 lambda0) > 0; lambda0 V_c - 1/8 - 1/(8 + c0) > 0; budget (E.11.1) < 0.866. E.3: Var/V > 2/3 on c in [9,22] x iota = 1/v in [0,1] (every real v >= 1 and v = infinity). D.11: |Delta| < 0.115 on c in [9,11] x iota = 1/v in [0,1/7] (every real v >= 7 and v = infinity), and the analytic bounds c^2/(2((1+(c-2)/7)^8-1)) (forward) and c(c-1)/(e^(c-2)-1) (reversed) < 0.115 on c in [11,22] (352 closed slabs of width 0.03125). E.13 row five (lambda0 = 4, p* = 1.4): (E.12.2) < 0.99 with U_sec > 0, V_sec > 0 and k0 Z_sec > 1, k0 = max(65, lambda0 u_min (1 + u_min/c_max)), for j_act = 3..7 on [m-1,m] (m = 10..22)."

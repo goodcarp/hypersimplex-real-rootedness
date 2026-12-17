@@ -1,0 +1,33 @@
+count-b infinite (re-establishes count-infinite-5.txt: c >= 22, k >= 129)
+  program count-b 0.2.0, layer ivl (MPFR 4.2.2), working precision 128 bits, threads 4
+[E.6] Fourier mean mass, row c >= 22, k >= 129: v_* = 3/4, n_fl = 2838, z_fl = 387/4, s_max = 3, 300 right-endpoint rectangles of width 1/100
+  (sk/sqrt n)_upper = [1.39352058338519742490067799209e-1,1.39352058338519742490067799210e-1]
+  max s^2/(2 n_fl) = 3/1892 < 1 (exact)
+  ph(s_max) = [6.28080161299183212048934485162e-1,6.28080161299183212048934485163e-1]  < pi/2 = [1.5707963267948966192e+0,1.5707963267948966193e+0]   margin >= 9.42716165495e-1
+  rect/pi = [3.95045504810195388635293405987e-1,3.95045504810195388635293405988e-1]
+  tail/pi = [1.87075064424203968121743758521e-3,1.87075064424203968121743758522e-3]
+  far term = [9.41404015246077295424006428608e-19,9.41404015246077295424006428609e-19]
+  z_fl (n_fl - 1) d_* - n_fl = [2.4951741632177895480e+5,2.4951741632177895481e+5]  > 0
+  low = [3.93174754165953348012671953155e-1,3.93174754165953348012671953156e-1]  > 39/100   margin >= 3.17475416595e-3
+  prefactor 0.425/(low sqrt v_*) = [1.24816693750393856080412116977e+0,1.24816693750393856080412116978e+0]  < 7/5   margin >= 1.51833062496e-1
+  precision 128 bits, 0.02s
+[E.15] threshold-eleven budget, active indices 1 to 7: corner lambda = 11, c = 22, k = 129, eps = 21/200, gamma = 50/121
+  trig 5/(2 lambda)(2/(c lambda) + 1/k) = [3.64009108963942713702467690551e-3,3.64009108963942713702467690552e-3]  < 1/200   margin >= 1.35990891036e-3
+  sine argument pi(1/(c lambda) + 1/k) = [3.73352192479279035002127200716e-2,3.73352192479279035002127200717e-2]  < 1   margin >= 9.62664780752e-1
+  k/(8(1 + 8/c)) = 473/40 in (11, 12) (exact)
+  decrease test gamma (2/3 24/25)^2 - eps = [6.42561983471074380165289256198e-2,6.42561983471074380165289256199e-2]  > 0   margin >= 6.42561983471e-2
+  upper gap candidates 11[gamma 8/9 30/31 - eps] = [2.75506842619745845552297165200e+0,2.75506842619745845552297165201e+0]
+                       k/(2(1+2/c))[gamma 1/2 23/24 - eps] = [5.49878787878787878787878787878e+0,5.49878787878787878787878787879e+0]
+  upper gap (the minimum) = [2.75506842619745845552297165200e+0,2.75506842619745845552297165201e+0]  > 0   margin >= 2.75506842619e+0
+  lower gap 11(gamma - eps) = [3.39045454545454545454545454545e+0,3.39045454545454545454545454546e+0]  > 0   margin >= 3.39045454545e+0
+  r_+ = [6.36046672943417216540121619777e-2,6.36046672943417216540121619778e-2]  < 1   margin >= 9.36395332705e-1
+  r_- = [3.36933582554827323985148822538e-2,3.36933582554827323985148822539e-2]  < 1   margin >= 9.66306641744e-1
+  odd sum 7[...] = [9.19821045957078799412861403719e-1,9.19821045957078799412861403720e-1]
+  90 + 90^2/(11 c) = 14940/121 < 129 (exact)
+  rate test (gamma - eps)/2 - 2/90 = [1.31889348025711662075298438934e-1,1.31889348025711662075298438935e-1]  > 0   margin >= 1.31889348025e-1
+  zero term 5 k/sqrt(11) exp(-(gamma - eps) 45) = [1.84153917493297622134101212478e-4,1.84153917493297622134101212479e-4]
+  total = [9.20005199874572097034995504932e-1,9.20005199874572097034995504933e-1]  < 921/1000   margin >= 9.94800125427e-4
+  precision 128 bits, 0.00s
+[closing] parts run, each once: E.6, E.15; 1 corner evaluated (no cover); least margin 9.94800125427e-4 (total), of 17 recorded margins
+CERTIFIED count-infinite-5 (c >= 22, k >= 129): every check above passed; total 0.02s
+RESULT unit=count-b certificate=count-infinite-5 status=CLOSED cells=1 depth=0 least=9.94800125427e-4 prec=128 domain="corner c >= 22 and k >= 129, active indices j_act = 1..7 (the program evaluates only the corner c = 22, k = 129, lambda = 11; the region c >= 22, k >= 129 rests on the copy's monotonicity, E.15 and C.1 row (d), which the program does not check); E.6 Fourier mass at n_fl = 2838, z_fl = 387/4, s_max = 3, v_* = 3/4, (sk/sqrt n)_upper = sqrt((9/22 + 1)/129)/v_*: s^2/(2 n_fl) < 1 and ph(s) < pi/2 at s = i/100 for i = 1..300, z_fl (n_fl - 1) d_* > n_fl, low > 39/100, 0.425/(low sqrt v_*) < 7/5 (this E.6 line also serves C.1 row (e), j_act >= 8, a use the program does not check); E.15 at the corner lambda = 11, c = 22, k = 129, eps = 21/200, gamma = (1 - 2/c)^2/2: trig = 5/(2 lambda)(2/(c lambda) + 1/k) < 1/200, pi(1/(c lambda) + 1/k) < 1, 11 < k/(8(1 + 8/c)) < 12, gamma (2/3 24/25)^2 - eps > 0, upper gap > 0, lower gap > 0, r_+ < 1, r_- < 1, 90 + 90^2/(11 c) < 129, (gamma - eps)/2 - 2/90 > 0, total < 921/1000"

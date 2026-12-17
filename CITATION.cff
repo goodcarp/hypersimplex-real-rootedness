@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper."
+title: "The zeros of hypersimplex h*-polynomials"
+type: software
+authors:
+  - family-names: Carpenter
+    given-names: Alexander
+version: 1.0.0
+date-released: 2026-12-17
+doi: 10.5281/zenodo.25316816
+repository-code: "https://github.com/goodcarp/hypersimplex-real-rootedness"
+license: MIT
+keywords:
+  - Ehrhart theory
+  - hypersimplex
+  - real-rootedness
+  - h*-polynomial
+  - Lean theorem prover
+  - interval arithmetic
+abstract: >-
+  A computer-assisted proof that the Ehrhart h*-polynomial of every hypersimplex
+  has only real zeros and, except for the octahedron, one zero in each interval
+  of an explicit grid.
+preferred-citation:
+  type: generic
+  title: "The zeros of hypersimplex h*-polynomials"
+  authors:
+    - family-names: Carpenter
+      given-names: Alexander
+  year: 2026
+  doi: 10.5281/zenodo.25316816
+  license: CC-BY-4.0
+  notes: Preprint

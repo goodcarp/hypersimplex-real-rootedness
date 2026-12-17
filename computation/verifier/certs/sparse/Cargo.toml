@@ -1,0 +1,22 @@
+[package]
+name = "sparse"
+version = "0.2.0"
+edition = "2021"
+description = "Blind re-implementation of the sparse-5 certificate (Part F, steps F.12, F.16, F.22) on the ivl interval layer"
+publish = false
+
+[lib]
+name = "sparse_cert"
+path = "src/lib.rs"
+
+[[bin]]
+name = "sparse"
+path = "src/main.rs"
+
+# Only the interval layer `ivl`; no third-party crates, no
+# dev-dependencies. The path is relative to this crate.
+[dependencies]
+ivl = { path = "../../ivl" }
+
+[profile.release]
+overflow-checks = true

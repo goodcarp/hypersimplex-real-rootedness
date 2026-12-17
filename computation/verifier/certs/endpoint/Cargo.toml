@@ -1,0 +1,26 @@
+[package]
+name = "endpoint-cert"
+version = "0.1.0"
+edition = "2021"
+description = "Blind re-implementation of the endpoint-5.txt certificates (counting lemma at 22 <= c <= 64) on the ivl interval layer"
+publish = false
+
+[lib]
+name = "endpoint_cert"
+path = "src/lib.rs"
+# no unit tests in src/ (every test is in tests/suite/), so none are built
+test = false
+doctest = false
+
+[[bin]]
+name = "endpoint"
+path = "src/main.rs"
+test = false
+
+# Only the interval layer `ivl`; no third-party crates, no
+# dev-dependencies (the tests in tests/ use the standard library only).
+[dependencies]
+ivl = { path = "../../ivl" }
+
+[profile.release]
+overflow-checks = true

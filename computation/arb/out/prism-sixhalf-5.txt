@@ -1,0 +1,5 @@
+ratio cell 6 49/8 leaves 91
+ratio cell 49/8 25/4 leaves 149
+ratio cell 25/4 51/8 leaves 267
+ratio cell 51/8 13/2 leaves 824
+ratio 6 13/2 ranks >= 142 scaled radii -2 2 cells 1331 depth 23 least lower [0.000334722578 +/- 2.83e-13] greatest upper [2.98749998 +/- 1.84e-10]

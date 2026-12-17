@@ -1,0 +1,27 @@
+[package]
+name = "zones"
+version = "0.2.0"
+edition = "2021"
+description = "Clean-room re-implementation, from the text of the proof, Part G, of the zone certificates (radial base and the four signed-section covers) on the ivl interval layer over MPFR"
+publish = false
+
+[lib]
+name = "zones"
+path = "src/lib.rs"
+
+[[bin]]
+name = "zones"
+path = "src/main.rs"
+
+# Only the interval layer, by a path relative to this crate; no third-party
+# crates and no dev-dependencies: nothing is downloaded.
+[dependencies]
+ivl = { path = "../../ivl" }
+
+[profile.release]
+# Integer overflow in the bookkeeping (counts, exact rationals of the cover
+# check) becomes a panic, which a run reports as a refusal, never a wrap.
+overflow-checks = true
+# panic = "unwind" (the default) is required: a worker's panic is caught and
+# turned into a refusal.
+panic = "unwind"

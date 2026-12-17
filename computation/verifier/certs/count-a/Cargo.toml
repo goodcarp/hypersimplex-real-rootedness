@@ -1,0 +1,20 @@
+[package]
+name = "count-a"
+version = "0.1.0"
+edition = "2021"
+description = "Blind re-implementation of the counting certificates count-low-6 and count-high-5 on the ivl interval layer (MPFR)"
+publish = false
+
+[lib]
+name = "count_a"
+path = "src/lib.rs"
+
+[[bin]]
+name = "count-a"
+path = "src/main.rs"
+
+[dependencies]
+ivl = { path = "../../ivl" }
+
+[profile.release]
+overflow-checks = true

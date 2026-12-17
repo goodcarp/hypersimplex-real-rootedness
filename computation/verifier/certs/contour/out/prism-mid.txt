@@ -1,0 +1,62 @@
+contour prism-mid: Rust + ivl (MPFR, outward rounding) re-implementation from the reading copy, Parts I and J
+prism: ratio band [4,11/2], ranks >= 129, scaled radii [-56/25,56/25]
+diagnostic ball emulation (CONTOUR_EMULATE_BALL): off
+acceptance: lower end of margin > 0 (the copy's rule)
+precision 128 bits; depth limit 23; threads 4 (main thread + 3 workers)
+cover check (exact rationals): 151 leaves lie in the domain [4,11/2] x [0,1] x [-56/25,56/25], have pairwise disjoint interiors, and their volumes add up to 168/25, the volume of the domain; tree check: 12 roots, 139 refused cells each replaced by its two halves, 290 cells evaluated, none twice: OK
+ratio cell 4 33/8 leaves 2   (cells evaluated 3, max leaf depth 1)
+ratio cell 33/8 17/4 leaves 4   (cells evaluated 7, max leaf depth 3)
+ratio cell 17/4 35/8 leaves 4   (cells evaluated 7, max leaf depth 3)
+ratio cell 35/8 9/2 leaves 5   (cells evaluated 9, max leaf depth 4)
+ratio cell 9/2 37/8 leaves 7   (cells evaluated 13, max leaf depth 4)
+ratio cell 37/8 19/4 leaves 10   (cells evaluated 19, max leaf depth 5)
+ratio cell 19/4 39/8 leaves 10   (cells evaluated 19, max leaf depth 5)
+ratio cell 39/8 5 leaves 14   (cells evaluated 27, max leaf depth 6)
+ratio cell 5 41/8 leaves 18   (cells evaluated 35, max leaf depth 7)
+ratio cell 41/8 21/4 leaves 20   (cells evaluated 39, max leaf depth 8)
+ratio cell 21/4 43/8 leaves 25   (cells evaluated 49, max leaf depth 8)
+ratio cell 43/8 11/2 leaves 32   (cells evaluated 63, max leaf depth 10)
+ratio 4 11/2 ranks >= 129 scaled radii -56/25 56/25 cells 151 depth 10 least lower 6.98609652276e-3 greatest upper 2.88958351816e+0
+--- details (not part of the summary line) ---
+least lower, 30 digits rounded down: 6.98609652276236854079218773913e-3
+cells evaluated 290  leaves 151  refused and split 139
+leaves by depth: {1: 5, 2: 20, 3: 9, 4: 33, 5: 31, 6: 6, 7: 21, 8: 19, 9: 5, 10: 2}
+refusals by cause (all were split):
+       4  g_lg > 0
+       2  margin not certified > floor
+     128  near - loss > 0
+       5  tail0: 4 g_loc > sh(pi)
+gates, extreme value over the accepted leaves, next to the threshold:
+  margin (lower end)                     [6.98609652276e-3,6.98609652277e-3]   threshold > 0
+  near - loss (lower end)                [8.79945761725e-3,8.79945761726e-3]   threshold > 0
+  n_box (lower end)                      [5.15999999999e+2,5.16000000000e+2]   threshold > e and > 2
+  logit search steps per side            [0,0]   threshold <= 8
+  |tN sigma| seen by hp (upper end)      [4.65058710576e-1,4.65058710577e-1]   threshold < 6
+  lower ends of [d-], [d+]               [1.18022098070e-2,1.18022098071e-2]   threshold > 0
+  V_lo (lower end)                       [6.91523452214e-2,6.91523452215e-2]   threshold > 0
+  R_sq / B_loc^2 (upper end)             [3.08592732349e-1,3.08592732350e-1]   threshold < 1
+  y_A sqrt(n_box V_lo) (lower end)       [4.00099999999e+0,4.00100000000e+0]   threshold > 4
+  r_loc (upper end)                      [8.26273280191e-1,8.26273280192e-1]   threshold < 5
+  g_loc (lower end)                      [1.83998180244e-1,1.83998180245e-1]   threshold > 0
+  rbar of H_J^ref (upper end)            [4.89808196751e-1,4.89808196752e-1]   threshold < 6
+  1/(2B_loc^2) - e_loc (lower end)       [2.87924380736e-2,2.87924380737e-2]   threshold > 0
+  g_lg (lower end)                       [1.62849947388e-1,1.62849947389e-1]   threshold > 0
+  weight test of J.11 (upper end)        [4.72484228088e-4,4.72484228089e-4]   threshold < 1
+leaf of least lower bound: [9/2,37/8] x [1/2,1] x [0,56/25] at depth 2
+  N in [[2.04700677780e-2,2.04700677781e-2], [4.15048537576e-2,4.15048537577e-2]]
+  n_box [5.80499999999e+2,5.80500000000e+2]  B_loc [4.03999999999e+0,4.04000000001e+0]  r_loc(upper) [7.38620177831e-1,7.38620177832e-1]
+  logits lgt+ 14770285/4194304  lgt- 18244681/4194304  [sigma] [3.95762067236e+0,4.36122257212e+0]
+  V_lo [7.19412323728e-2,7.19412323729e-2]  V_hi [1.90042819919e-1,1.90042819920e-1]  m_sc [3.99844260072e+0,3.99844260073e+0]  rate(4) [1.98180053637e-1,1.98180053638e-1]
+  y_A [6.19125230641e-1,6.19125230642e-1]  y_F [2.15728389964e+1,2.15728389965e+1]  bands 180  wins(opt1,opt2,opt3) [50, 0, 130]
+  g_loc(lower) [2.86405136852e-1,2.86405136853e-1]  g_lg(lower) [2.02845616860e-1,2.02845616861e-1]  eta_sq [1.46026806192e-2,1.46026806193e-2]
+  W1_box [4.36219227221e-4,4.36219227222e-4]  K_ang [1.15543496731e-5,1.15543496732e-5]
+  m0 [8.98868291517e+0,8.98868291518e+0]  (AM-GM [1.01865248045e+1,1.04195123890e+1], log [8.77039124350e+0,8.98868291518e+0])
+  near [2.04896221491e-1,2.04896221492e-1]
+  loss [1.96096763874e-1,1.96096763875e-1]  (tail0 [1.92677896983e-1,1.92677896984e-1])
+  middle [1.81336109448e-3,1.81336109449e-3]  (last [6.71317409080e-91,6.71317409081e-91])
+  trunc [1.00372340274e-194,1.00372340275e-194]  outer [1.93131598156e-86,1.93131598157e-86]
+  margin [6.986096522762368e-3,6.986096522762369e-3]
+  upper [2.30859845551e+0,2.30859845552e+0]  (peak [2.11068833054e+0,2.11068833055e+0])
+seconds 17.4
+closing check: the cover check verified [4,11/2] x [0,1] x [-56/25,56/25], the domain of the statement of prism-mid (Table I.1); every cell record carries rank floor 129 and floor 0; the domain text reads back to the verified domain; 151 leaves, depth 10, least lower 6.98609652276e-3 > 0: OK
+RESULT unit=contour certificate=prism-mid status=CLOSED cells=151 depth=10 least=6.98609652276e-3 prec=128 domain="ratio band c = n/k in [4, 11/2]; every rank k >= 129; scaled radius t = a/sqrt(n) in [-56/25, 56/25] (both halves); physical nodes (n, k, j) with integers k >= 129, n/k in the band, 1 <= j <= n - ceil(n/k) - 1 and t in the range (the copy's I.1 maps these nodes into the box (c, r, t) in [4, 11/2] x [0, 1] x [-56/25, 56/25], r = sqrt(129/k), that the program covers; the program does not check that map); statement certified: M > 0 at every physical node of the prism"

@@ -1,0 +1,24 @@
+[package]
+name = "count-b"
+version = "0.2.0"
+edition = "2021"
+description = "Blind re-implementation (Rust, MPFR intervals) of the counting-row certificates count-five, count-four, count-extension, count-infinite"
+publish = false
+
+[lib]
+name = "count_b"
+path = "src/lib.rs"
+
+[[bin]]
+name = "count-b"
+path = "src/main.rs"
+
+# Only the interval layer `ivl`; no third-party crates.
+[dependencies]
+ivl = { path = "../../ivl" }
+
+[profile.release]
+# Exact rational bookkeeping (i128) panics on overflow instead of wrapping.
+# A panic (in any thread) ends the certificate with a REFUSED result line and
+# a nonzero exit. Panics must unwind (the default): do not set panic = "abort".
+overflow-checks = true

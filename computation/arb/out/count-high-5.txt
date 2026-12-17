@@ -1,0 +1,4 @@
+9..22, mean lower and prefactor [0.390750716061327734931532109 +/- 9.73e-28] [1.33209370820380289725748926 +/- 5.29e-27]
+large-index fraction [0.8658354492655736380100851787 +/- 2.98e-29]
+variance, gradient and secant leaves False 162 3324 1085
+variance, gradient and secant leaves True 19 17486 4207

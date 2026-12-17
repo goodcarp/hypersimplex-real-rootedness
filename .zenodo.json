@@ -1,0 +1,34 @@
+{
+  "title": "The zeros of hypersimplex h*-polynomials",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Carpenter, Alexander"
+    }
+  ],
+  "description": "<p>A computer-assisted proof that the Ehrhart h*-polynomial of every hypersimplex has only real zeros and, except for the octahedron, one zero in each interval of an explicit sine grid. Short paper, complete proof, Lean 4 formalization of the deduction from 20 stated facts, and two independent implementations of the computations.</p>",
+  "keywords": [
+    "Ehrhart theory",
+    "hypersimplex",
+    "h*-polynomial",
+    "real-rootedness",
+    "Lean theorem prover",
+    "interval arithmetic"
+  ],
+  "license": "cc-by-4.0",
+  "version": "1.0.0",
+  "publication_date": "2026-12-17",
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25317628",
+      "relation": "isSupplementedBy",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://github.com/goodcarp/hypersimplex-real-rootedness",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}

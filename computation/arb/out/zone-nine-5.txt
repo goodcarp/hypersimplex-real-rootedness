@@ -1,0 +1,1 @@
+signed boxes 8 10 129 2800 reverse only False leaves 1305 minimum [0.06037470522 +/- 9.29e-13]

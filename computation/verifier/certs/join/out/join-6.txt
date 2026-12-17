@@ -1,0 +1,188 @@
+join-6 re-established: blind re-implementation (Rust; exact integers and rationals; ivl/MPFR for the seam constants)
+mode default: every pair of the strip 65<=k<=128, 13k<=n<22k must be a row (the rule of --unconditional; --allow-assumed gives the former normal mode)
+transcripts arb/out (relative to the archive folder)
+machine files data/machine (relative to the archive folder)
+interval precision 128 bits (the copy's author run: 104 bits); every other quantity is an exact integer, rational or decimal
+[1] inventory: SHA-256 (this crate's own) of the 28 transcripts and the 4 CSV files; every digest pinned in this crate's data/pinned.sha256 (repair of L.14 'Authentication')
+  pins: data/pinned.sha256 of this crate, 32 digests, its own SHA-256 c0edbeba1de5181e3c37b2cf46657f51f8bf2558dc455a98c3bab85105530162
+  count-low-6.txt          305 bytes  sha256 f59519d28cf72f1612ddda8c5a92162817363c8dc40b5d0f56244b4733d772e3  = pinned
+  count-high-5.txt         301 bytes  sha256 e5cd44ea91a230e22175f4a0823b32afbd2ee5299bb560c134af714a895a83bc  = pinned
+  count-five-5.txt         402 bytes  sha256 970dd38357871b8db19ef0664e78704b7fcccbff91374977875aefe618c498b4  = pinned
+  count-four-5.txt         363 bytes  sha256 528d6a4a48407790ca595c4786014eb93f5ae43cf796c7e68a311a09f5bd8d37  = pinned
+  count-extension-5.txt    374 bytes  sha256 c412aa3eadd4ce99a9d4d287bc12bb2bf0e675471724ed2330fe0986314339f5  = pinned
+  count-infinite-5.txt     190 bytes  sha256 576475c235c7616d32ed8b68bc25fb6b704caa4d811fd98ed14d8b6c5a5e6ccf  = pinned
+  endpoint-5.txt           424 bytes  sha256 543835ff532a44a3398f2382c6ed67a2087a5a517b8d144d48031b51d057277c  = pinned
+  zone-radial-5.txt        90 bytes  sha256 de1ab021ddc381b722d9e5622078c3cb5994dd0bbfc11372b90cb46cef7b93ff  = pinned
+  density-5.txt            347 bytes  sha256 fc41f5d8e2d832d139f10418723b1ead5dcc5afb3864d1d7c2e9df8a2c35375f  = pinned
+  density-tail-5.txt       204 bytes  sha256 9483f1254b6c60b49e23816f7ff7e2ec657490e3a0df0c70de74e51dfe1895e3  = pinned
+  sparse-5.txt             85 bytes  sha256 1e9d34916894fa229c15ea407f87c2f3bcf52950b3694da3f17251e9ce24edeb  = pinned
+  prism-low-5.txt          615 bytes  sha256 5f737bec23e14741b68aed9d1e95ad3f2a99ce6d78030ffa6b18bcba44971bc2  = pinned
+  prism-mid-5.txt          510 bytes  sha256 eb22368653f8d444de0f97a6648c0b2606e4ef16852f33f478931eea0826ff9d  = pinned
+  prism-six-5.txt          266 bytes  sha256 453c093ec535034f9051e1901f0afa24808c7dbd30cabf6bbdda030e3680b738  = pinned
+  prism-sixhalf-5.txt      271 bytes  sha256 d63af53a3ee273da4aaff2af07491d5bc7304eeead6300ae3fa6f7c4d32a7ecd  = pinned
+  prism-seven-5.txt        270 bytes  sha256 a0bb21257349415bb4dcaf1ae2c8e2f6ab4b7fa8ebb742bf3916de551bfbbdcf  = pinned
+  prism-sevenhalf-5.txt    269 bytes  sha256 4ed90e980880fcd7bd4677ddaceb8a46f7b80c2e97ec31a7cb3241475b47b6ff  = pinned
+  prism-eight-5.txt        268 bytes  sha256 1ae910a5d75570e156cfbdb6b269ede7319d458448fe9765c7e1672123860e4f  = pinned
+  prism-nine-5.txt         385 bytes  sha256 4ba2fb70499b663ceec7a5ebdbe5ef123a3f6f5caabf354ecbce5488ae111dde  = pinned
+  prism-ten-5.txt          390 bytes  sha256 ad9f2f38a615cdfc0d221abcef80ff1e6ec141ca87c3c710452f32088fe050c8  = pinned
+  prism-forward-5.txt      384 bytes  sha256 dfc1b151454052889dd6e821348d8a57e7e1b74809dc3b6b81fecb54c4900617  = pinned
+  zone-six-5.txt           92 bytes  sha256 46757e8dbb6b6735ace74837eac3d3d66cfad0fd64d4e8079efb6eba90eac293  = pinned
+  zone-seven-5.txt         92 bytes  sha256 ad7751fa79d4f3ca4c1bd8b0e3dbc239f56684f45f5198154733288caf76a5d8  = pinned
+  zone-nine-5.txt          95 bytes  sha256 aa9bd708e521eb2b509f708ee0e52decd0d7d3ee74ec41b324172d5fcbe4040a  = pinned
+  zone-high-5.txt          97 bytes  sha256 98ca16831da651672291fb4d090f29a183abd839be6905030b56f535c9509c64  = pinned
+  low-3-23-6.txt           2944 bytes  sha256 0a8e33659ae11bb1c4924e9006890e69c31c24409e093242c2ff88642933c490  = pinned
+  low-24-45-6.txt          3191 bytes  sha256 0ab9f3c0317fd0885e2004c3b0e077e820e94fdaa60bc8d2d277b935dca614fa  = pinned
+  low-46-64-6.txt          2802 bytes  sha256 27483cc7069f8949132dc9b3c8aa3d6c419e2a90cdecd723b3e760969be7b1ec  = pinned
+  ranks_2_5_below_64k.csv          55566 bytes  sha256 6cb37298092a9af21096b38d02c481261cb31208ec6fd9d7fa83f4c1b1148858  = SHA256SUMS = pinned
+  ranks_6_64_below_64k.csv         8127898 bytes  sha256 c19cd4363a4b5e9c490ee7a4416d03e5eb65f73877edbdfe63e62237c588ba33  = SHA256SUMS = pinned
+  ranks_65_128_below_13k.csv       4283533 bytes  sha256 18d85899c7090e5d3dff9b62f895594462bef7306eb5bbaa02874e5e0c26fcca  = SHA256SUMS = pinned
+  ranks_65_128_13k_to_22k.csv      3585019 bytes  sha256 0e7c33adf7c7d373d805a801ad234daed110447668aba4fdf784059fa5072db7  = SHA256SUMS = pinned
+[2] low-rank transcripts (L.14 item 2)
+  low-3-23     ranks 3..23: 21 lines, every line parsed
+  low-24-45    ranks 24..45: 22 lines, every line parsed
+  low-46-64    ranks 46..64: 19 lines, every line parsed
+  low-rank balls: largest upper end 9.968805242e-1 at rank 6 forward < 0.999 (slack 2.119e-3); largest count-max upper end 2.895019044e-1 at rank 5 < 0.99 (slack 7.004e-1)
+  J_k rule (0 at k<5, 1 at k<10, 2 otherwise) holds at all 62 ranks; count-max is the literal 0 exactly at ranks 3 and 4 (repair)
+[3] scalar transcripts (L.14 item 3): ball gates, each ball [mid +/- rad] read exactly and required certainly below/above the stated threshold
+  count-low mass                               [0.419107339260124453008308361 +/- 4.49e-28]  lower end 4.19107339260e-1 > 0   slack 4.191e-1
+  count-low mass                               [0.419107339260124453008308361 +/- 4.49e-28]  upper end 4.19107339260e-1 < 0.425   slack 5.892e-3
+  count-low prefactor                          [3.00193499886461062282885896 +/- 2.21e-27]  upper end 3.00193499886e0 < 3.05   slack 4.806e-2
+  count-low line 2 (large-index budget)        [0.8523891512950656940344788170 +/- 2.65e-29]  upper end 8.52389151295e-1 < 0.853   slack 6.108e-4
+  count-low orientation                        False leaves [3005, 674, 192] (three, all positive)
+  count-low orientation                        True leaves [15199, 1097, 1069] (three, all positive)
+  count-five mass                              [0.378956611688796907237300370 +/- 6.41e-28]  lower end 3.78956611688e-1 > 0.37   slack 8.956e-3
+  count-five prefactor                         [1.52616876704279375453591501 +/- 3.12e-27]  upper end 1.52616876704e0 < 1.57   slack 4.383e-2
+  count-five line 2 (large-index budget)       [0.8517628197745533334226831344 +/- 2.85e-29]  upper end 8.51762819774e-1 < 0.852   slack 2.371e-4
+  count-five control line                      "control curvature three fails the large-index budget" read, 0 ball(s), no threshold stated in the copy
+  count-five orientation                       False leaves [172, 1423, 480] (three, all positive)
+  count-five orientation                       True leaves [23, 2220, 744] (three, all positive)
+  count-four mass                              [0.388090284355061451483013545 +/- 7.08e-28]  lower end 3.88090284355e-1 > 0.37   slack 1.809e-2
+  count-four prefactor                         [1.34122546047869594978931208 +/- 4.98e-27]  upper end 1.34122546047e0 < 1.4   slack 5.877e-2
+  count-four line 2 (large-index budget)       [0.7775656105136707493653020445 +/- 4.84e-29]  upper end 7.77565610513e-1 < 0.778   slack 4.343e-4
+  count-four orientation                       False leaves [137, 7765, 516] (three, all positive)
+  count-four orientation                       True leaves [11, 18690, 1286] (three, all positive)
+  count-extension mass                         [0.387530136827475919830234522 +/- 4.91e-28]  lower end 3.87530136827e-1 > 0.37   slack 1.753e-2
+  count-extension prefactor                    [1.343164107448896285507693926 +/- 9.28e-28]  upper end 1.34316410744e0 < 1.4   slack 5.683e-2
+  count-extension line 2 (large-index budget)  [0.8658354492655736380100851787 +/- 2.98e-29]  upper end 8.65835449265e-1 < 0.866   slack 1.645e-4
+  count-extension orientation                  False leaves [109, 985, 136] (three, all positive)
+  count-extension orientation                  True leaves [5, 1551, 242] (three, all positive)
+  count-high mass                              [0.390750716061327734931532109 +/- 9.73e-28]  lower end 3.90750716061e-1 > 0.37   slack 2.075e-2
+  count-high prefactor                         [1.33209370820380289725748926 +/- 5.29e-27]  upper end 1.33209370820e0 < 1.4   slack 6.790e-2
+  count-high line 2 (large-index budget)       [0.8658354492655736380100851787 +/- 2.98e-29]  upper end 8.65835449265e-1 < 0.866   slack 1.645e-4
+  count-high orientation                       False leaves [162, 3324, 1085] (three, all positive)
+  count-high orientation                       True leaves [19, 17486, 4207] (three, all positive)
+  count-infinite mass                          [0.3931747541659533480126719531 +/- 8.92e-29]  lower end 3.93174754165e-1 > 0.39   slack 3.174e-3
+  count-infinite prefactor                     [1.248166937503938560804121170 +/- 3.32e-28]  upper end 1.24816693750e0 < 1.4   slack 1.518e-1
+  count-infinite cost                          [0.92000519987457209703499550493 +/- 5.02e-30]  upper end 9.20005199874e-1 < 0.921   slack 9.948e-4
+  endpoint upper gap                           [2.6413302607281195995835244389 +/- 7.21e-29]  lower end 2.64133026072e0 > 2.6   slack 4.133e-2
+  endpoint second upper gap 'small' (repair)   [2.7707070707070707070707070707 +/- 2.82e-29]  lower end 2.77070707070e0 > 2.6   slack 1.707e-1
+  endpoint 'small'                             contains 2743/990 = 2.770707..., the copy's closed form (L.14)
+  endpoint lower gap                           [3.6986776859504132231404958678 +/- 4.51e-29]  lower end 3.69867768595e0 > 3.65   slack 4.867e-2
+  endpoint nonzero tail                        [0.9401994901401066943824929297 +/- 4.77e-29]  upper end 9.40199490140e-1 < 0.941   slack 8.005e-4
+  endpoint zero term                           [0.02660805297197240041900554759 +/- 3.63e-30]  lower end 2.66080529719e-2 > 0   slack 2.660e-2
+  endpoint total                               [0.9668075431120790948014984773 +/- 5.72e-29]  upper end 9.66807543112e-1 < 0.967   slack 1.924e-4
+  endpoint control line                        "control: upper gap weakened to 1.5 exhausts budget [2.0105184175220777103574712738 +/- 5.75e-30]": 1 finite ball(s), no threshold stated in the copy
+  zone-radial 6 9 (count 2304)                 [0.3925228593 +/- 7.41e-12]  upper end 3.92522859307e-1 < 0.44   slack 4.747e-2
+  zone-radial 9 22 (count 9984)                [0.06979488495 +/- 3.56e-12]  upper end 6.97948849535e-2 < 0.30   slack 2.302e-1
+  sparse budget (leaves 98464 58520)           [0.775657402342214897780253921 +/- 3.13e-28]  upper end 7.75657402342e-1 < 0.775658   slack 5.976e-7
+  density M0                                   [1.237767326554990329859809620 +/- 8.13e-28]  upper end 1.23776732655e0 < 1.237768   slack 6.734e-7
+  density M1                                   [5.38196750537572287684907453 +/- 6.48e-27]  upper end 5.38196750537e0 < 5.381968   slack 4.946e-7
+  density other                                [0.087357181739829219063384080 +/- 5.65e-28]  upper end 8.73571817398e-2 < 0.087358   slack 8.182e-7
+  density phase                                [0.824084235680634764339096015519 +/- 3.58e-31]  upper end 8.24084235680e-1 < 0.82409   slack 5.764e-6
+  density local error                          [0.428737707769336901409156211 +/- 6.29e-28]  upper end 4.28737707769e-1 < 0.42875   slack 1.229e-5
+  density margin before remote terms           [0.020933066598111669343044206 +/- 9.30e-28]  lower end 2.09330665981e-2 > 0.02093   slack 3.066e-6
+  density region                               c>=8, n>=900 c^2 read; equal to H-T's typed region (8, 900) (repair: the author's join tests positivity only)
+  density-tail rate 1                          [-0.194685479576469124008829539873 +/- 7.80e-31]  upper end -1.94685479576e-1 < -0.19468   slack 5.479e-6
+  density-tail rate 2                          [-0.10526107512303027267913337382 +/- 5.32e-30]  upper end -1.05261075123e-1 < -0.10526   slack 1.075e-6
+  density-tail rate 3                          [-0.37028474780672435505326753837 +/- 1.52e-30]  upper end -3.70284747806e-1 < -0.1   slack 2.702e-1
+[4] prisms (Table L.10.1) and signed rectangles (G-T) (L.14 item 4)
+  prism low least lower bound on M             [0.000399666196 +/- 7.22e-14]  lower end 3.99666195927e-4 > 0.00039966   slack 6.195e-9
+  prism low                                    band [2, 4] floor 129 radii [-283/100, 283/100] cap 8 t_hi^2 = 80089/10000 >= 8; 16 cells tile the band, 47 leaves; depth 4; both halves
+  prism mid least lower bound on M             [0.00961381076 +/- 4.24e-12]  lower end 9.61381075576e-3 > 0.0096138   slack 1.075e-8
+  prism mid                                    band [4, 11/2] floor 129 radii [-56/25, 56/25] cap 5 t_hi^2 = 3136/625 >= 5; 12 cells tile the band, 205 leaves; depth 10; both halves
+  prism six least lower bound on M             [0.00128380390 +/- 3.22e-12]  lower end 1.28380389678e-3 > 0.0012838   slack 3.896e-9
+  prism six                                    band [11/2, 6] floor 129 radii [-2, 2] cap 4 t_hi^2 = 4 >= 4; 4 cells tile the band, 255 leaves; depth 13; both halves
+  prism sixhalf least lower bound on M         [0.000334722578 +/- 2.83e-13]  lower end 3.34722577717e-4 > 0.000334722   slack 5.777e-10
+  prism sixhalf                                band [6, 13/2] floor 142 radii [-2, 2] cap 4 t_hi^2 = 4 >= 4; 4 cells tile the band, 1331 leaves; depth 23; both halves
+  prism seven least lower bound on M           [0.000157264489 +/- 3.70e-13]  lower end 1.57264488630e-4 > 0.000157264   slack 4.886e-10
+  prism seven                                  band [13/2, 7] floor 197 radii [-2, 2] cap 4 t_hi^2 = 4 >= 4; 4 cells tile the band, 1228 leaves; depth 23; both halves
+  prism sevenhalf least lower bound on M       [8.49642061e-5 +/- 1.63e-14]  lower end 8.49642060837e-5 > 0.0000849642   slack 6.083e-12
+  prism sevenhalf                              band [7, 15/2] floor 276 radii [-2, 2] cap 4 t_hi^2 = 4 >= 4; 4 cells tile the band, 1096 leaves; depth 23; both halves
+  prism eight least lower bound on M           [4.03667218e-5 +/- 2.00e-14]  lower end 4.03667217800e-5 > 0.0000403667   slack 2.178e-11
+  prism eight                                  band [15/2, 8] floor 389 radii [-2, 2] cap 4 t_hi^2 = 4 >= 4; 4 cells tile the band, 1004 leaves; depth 23; both halves
+  prism nine least lower bound on M            [6.25503051e-5 +/- 1.46e-14]  lower end 6.25503050854e-5 > 0.0000625503   slack 5.085e-12
+  prism nine                                   band [8, 9] floor 788 radii [-2, 2] cap 4 t_hi^2 = 4 >= 4; 8 cells tile the band, 949 leaves; depth 23; both halves
+  prism ten least lower bound on M             [0.000108766606 +/- 3.61e-13]  lower end 1.08766605639e-4 > 0.000108766   slack 6.056e-10
+  prism ten                                    band [9, 10] floor 1636 radii [-2, 2] cap 4 t_hi^2 = 4 >= 4; 8 cells tile the band, 851 leaves; depth 23; both halves
+  prism forward least lower bound on M         [0.000943099460 +/- 1.92e-13]  lower end 9.43099459808e-4 > 0.00094309   slack 9.459e-9
+  prism forward                                band [6, 7] floor 129 radii [0, 2] cap 4 t_hi^2 = 4 >= 4; 8 cells tile the band, 375 leaves; depth 10; forward half only
+  zone six signed minimum                      [0.008349351580 +/- 5.30e-14]  lower end 8.34935157994e-3 > 0.00834   slack 9.351e-6
+  zone six                                     band [6, 7] ranks 129..215 reverse only True: equal to G-T (repair); 183 leaves; lambda_0 = 4 on the band
+  zone seven signed minimum                    [0.01095392515 +/- 2.06e-12]  lower end 1.09539251479e-2 > 0.01095   slack 3.925e-6
+  zone seven                                   band [7, 8] ranks 129..500 reverse only False: equal to G-T (repair); 524 leaves; lambda_0 = 4 on the band
+  zone nine signed minimum                     [0.06037470522 +/- 9.29e-13]  lower end 6.03747052190e-2 > 0.06037   slack 4.705e-6
+  zone nine                                    band [8, 10] ranks 129..2800 reverse only False: equal to G-T (repair); 1305 leaves; lambda_0 = 4 on the band
+  zone high signed minimum                     [0.7834830580 +/- 2.45e-11]  lower end 7.83483057975e-1 > 0.78348   slack 3.057e-6
+  zone high                                    band [10, 22] ranks 129..19800 reverse only False: equal to G-T (repair); 12514 leaves; lambda_0 = 4 on the band
+  forward table: prism low [2,4] k>=129; prism mid [4,11/2] k>=129; prism six [11/2,6] k>=129; prism sixhalf [6,13/2] k>=142; prism seven [13/2,7] k>=197; prism sevenhalf [7,15/2] k>=276; prism eight [15/2,8] k>=389; prism nine [8,9] k>=788; prism ten [9,10] k>=1636; prism forward [6,7] k>=129; zone seven [7,8] k>=129..500; zone nine [8,10] k>=129..2800; zone high [10,22] k>=129..19800
+  reversed table: prism low [2,4] k>=129; prism mid [4,11/2] k>=129; prism six [11/2,6] k>=129; prism sixhalf [6,13/2] k>=142; prism seven [13/2,7] k>=197; prism sevenhalf [7,15/2] k>=276; prism eight [15/2,8] k>=389; prism nine [8,9] k>=788; prism ten [9,10] k>=1636; zone six [6,7] k>=129..215; zone seven [7,8] k>=129..500; zone nine [8,10] k>=129..2800; zone high [10,22] k>=129..19800
+[5] machine files (L.12, L.13, L.14 item 6), export data/machine/
+  ranks_2_5_below_64k.csv        868 rows (867 certified, one exception (2,4)), strip 2<=k<=5, 2k<=n<64k: 868 pairs; the file holds exactly the strip; every row: D = n - ceil(n/k), certified 1, grid_bad 0, margin > 0, node in 1..D-1, precision on the ladder, digest 67f9f88881038ebb; least margin_floor 5.286671e-02 at (k,n) = (5,10); sources {"armL_low.jsonl": 868}
+  ranks_6_64_below_64k.csv       128030 rows (128030 certified), strip 6<=k<=64, 2k<=n<64k: 128030 pairs; the file holds exactly the strip; every row: D = n - ceil(n/k), certified 1, grid_bad 0, margin > 0, node in 1..D-1, precision on the ladder, digest 67f9f88881038ebb; least margin_floor 1.495403e-17 at (k,n) = (64,128); sources {"armD.jsonl": 3883, "armE.jsonl": 118592, "replay_exact.jsonl": 5555}
+  ranks_65_128_below_13k.csv     67936 rows (67936 certified), strip 65<=k<=128, 2k<=n<13k: 67936 pairs; the file holds exactly the strip; every row: D = n - ceil(n/k), certified 1, grid_bad 0, margin > 0, node in 1..D-1, precision on the ladder, digest 67f9f88881038ebb; least margin_floor 1.317999e-34 at (k,n) = (128,256); sources {"armF.jsonl": 67936}
+  ranks_65_128_13k_to_22k.csv    55584 rows (55584 certified), strip 65<=k<=128, 13k<=n<22k: 55584 pairs; the file is a subset of the strip; every row: D = n - ceil(n/k), certified 1, grid_bad 0, margin > 0, node in 1..D-1, precision on the ladder, digest 67f9f88881038ebb; least margin_floor 1.283087e-04 at (k,n) = (128,1664); sources {"armK.jsonl": 55584}
+  strip 65<=k<=128, 13k<=n<22k: 55584 pairs, 55584 in ranks_65_128_13k_to_22k.csv, 0 missing; every missing pair is in A_as (L.13 table, 9801 pairs typed); 9801 of the 9801 pairs of A_as are rows of the export with certified 1
+  required pairs 3<=k<=128, 2k<=n<22k: 165060 = 240 (ranks 3-5) + 41300 (ranks 6-64) + 67936 (ranks 65-128, n<13k) + 55584 (ranks 65-128, 13k<=n<22k) + 0 assumed
+  rows with certified 1 in all: 252417 (distinct pairs: 252417; the files are pairwise disjoint, so there is no overlap)
+  row of (k,n) = (2,5) in ranks_2_5_below_64k.csv: 2,5,2,1,0,8.529656e-02,1,128,67f9f88881038ebb,armL_low.jsonl
+  row of (k,n) = (128,256) in ranks_65_128_below_13k.csv: 128,256,254,1,0,1.317999e-34,127,256,67f9f88881038ebb,armF.jsonl
+  row of (k,n) = (128,1807) in ranks_65_128_13k_to_22k.csv: 128,1807,1792,1,0,2.792887e-04,1,128,67f9f88881038ebb,armK.jsonl
+  row of (k,n) = (128,2815) in ranks_65_128_13k_to_22k.csv: 128,2815,2793,1,0,7.116046e-03,1,128,67f9f88881038ebb,armK.jsonl
+[6] integer cover of the sizes 2k..22k, every rank 129..19801, both halves (L.15)
+  integer cover: 19673 ranks x 2 halves = 39346 rank-halves, every size 2k..22k covered (reach >= 22k from 2k-1); 439202 segments merged, 0 empty, at most 12 per rank-half
+  real cover: at each of the 39346 rank-halves the closed bands of the active owners cover [2, 22]
+  trace rank 129 forward: prism low [258,516], prism mid [516,709], prism six [710,774], prism forward [774,903], zone seven [903,1032], zone nine [1032,1290], zone high [1290,2838]
+  trace rank 129 reversed: prism low [258,516], prism mid [516,709], prism six [710,774], zone six [774,903], zone seven [903,1032], zone nine [1032,1290], zone high [1290,2838]
+  trace rank 216 reversed: prism low [432,864], prism mid [864,1188], prism six [1188,1296], prism sixhalf [1296,1404], prism seven [1404,1512], zone seven [1512,1728], zone nine [1728,2160], zone high [2160,4752]
+  trace rank 19801 forward: prism low [39602,79204], prism mid [79204,108905], prism six [108906,118806], prism sixhalf [118806,128706], prism forward [118806,138607], prism seven [128707,138607], prism sevenhalf [138607,148507], prism eight [148508,158408], prism nine [158408,178209], density [158408,435622], prism ten [178209,198010]
+  direct size check (lo*k <= n <= hi*k in integers, no rounding shared with the merge), every rank: 19673 ranks x 2 halves, 7841697146 rank-half-size triples, 0 uncovered
+[7] seams and continuations (L.9, L.15) and the constant of L.6
+  low-ratio continuation, forward half: prisms with no ceiling and floor <= 19801 chain from 2 to 10 >= c_den = 8: prism low [2,4], prism mid [4,11/2], prism six [11/2,6], prism sixhalf [6,13/2], prism forward [6,7], prism seven [13/2,7], prism sevenhalf [7,15/2], prism eight [15/2,8], prism nine [8,9], prism ten [9,10]
+  low-ratio continuation, reversed half: prisms with no ceiling and floor <= 19801 chain from 2 to 10 >= c_den = 8: prism low [2,4], prism mid [4,11/2], prism six [11/2,6], prism sixhalf [6,13/2], prism seven [13/2,7], prism sevenhalf [7,15/2], prism eight [15/2,8], prism nine [8,9], prism ten [9,10]
+  continuation above 19801 (forward half, added): the 10 owners active at 19801 have no rank ceiling and with density cover [2, 22]; the band set only grows with k
+  continuation above 19801 (reversed half, added): the 9 owners active at 19801 have no rank ceiling and with density cover [2, 22]; the band set only grows with k
+  seam 1 (rank): d_den * 22 = 900 * 22 = 19800 <= 19801
+  c_den = 8 <= 22 (repair: checked directly); lambda_0(c_den) = 4 so a remaining node has |t| < 2 <= 4 (H-T's radius)
+  e^22 in [3.584912846131591561681e+9,3.584912846131591561682e+9]
+  seam 2 (ratio 22): 900*22^2*e^-22 in [1.21509230125e-4,1.21509230126e-4] < 1/1000
+  added (L.6): 128*22*e^-22 in [7.85514214951e-7,7.85514214952e-7] < 1/1000 (the author's join does not compute it)
+  for reading (L.9): .001*e^22/22 in [1.6295058391507e+5,1.6295058391508e+5], so the sparse test first fails at c = 22 at rank 162951
+[8] tightness (L.15): each rank-capped owner removed in turn (informational; not a gate)
+  without zone six     integer cover fails at: forward none; reversed 129..196 | real cover fails at: forward none; reversed 129..196
+  without zone seven   integer cover fails at: forward 129..388; reversed 129..388 | real cover fails at: forward 129..388; reversed 129..388
+  without zone nine    integer cover fails at: forward 129..1635; reversed 129..1635 | real cover fails at: forward 129..1635; reversed 129..1635
+  without zone high    integer cover fails at: forward 129..19799; reversed 129..19799 | real cover fails at: forward 129..19799; reversed 129..19799
+[9] cover check (exact rational and integer arithmetic, before the closing line; a failure refuses the run)
+  prism low                                    16 cells inside [2, 4], pairwise interior-disjoint, widths sum to 2 = 4 - 2 (exact)
+  prism mid                                    12 cells inside [4, 11/2], pairwise interior-disjoint, widths sum to 3/2 = 11/2 - 4 (exact)
+  prism six                                    4 cells inside [11/2, 6], pairwise interior-disjoint, widths sum to 1/2 = 6 - 11/2 (exact)
+  prism sixhalf                                4 cells inside [6, 13/2], pairwise interior-disjoint, widths sum to 1/2 = 13/2 - 6 (exact)
+  prism seven                                  4 cells inside [13/2, 7], pairwise interior-disjoint, widths sum to 1/2 = 7 - 13/2 (exact)
+  prism sevenhalf                              4 cells inside [7, 15/2], pairwise interior-disjoint, widths sum to 1/2 = 15/2 - 7 (exact)
+  prism eight                                  4 cells inside [15/2, 8], pairwise interior-disjoint, widths sum to 1/2 = 8 - 15/2 (exact)
+  prism nine                                   8 cells inside [8, 9], pairwise interior-disjoint, widths sum to 1 = 9 - 8 (exact)
+  prism ten                                    8 cells inside [9, 10], pairwise interior-disjoint, widths sum to 1 = 10 - 9 (exact)
+  prism forward                                8 cells inside [6, 7], pairwise interior-disjoint, widths sum to 1 = 7 - 6 (exact)
+  prism tilings: 10 bands, 72 ratio cells, each band tiled exactly
+  integer cover: 39346 rank-halves (every rank 129..19801 once in each half); at each the union of the segments meets [2k, 22k] in all 20k+1 sizes (a sweep over the merge's segments; the direct size test is the independent check); 7841697146 sizes in all = 40 * (129+...+19801) + 2 * 19673 (closed form)
+  machine strips: the required pairs 3<=k<=128, 2k<=n<22k number 165060 = 20*(3+...+128); each is a row of exactly one file (240 + 41300 + 67936 + 55584) or assumed (0); the four files are pairwise disjoint
+  cover check PASSED
+summary
+  short route: 25 verified input transcripts; both orientations at every rank 129..19801 and the unbounded seams
+  low rank: 62 rank certificates, c>=22; rank two exact, exception (n,k)=(4,2)
+  machine files: 868 including one exception; 128030; 67936; 55584
+  prospective strip: 55584 total, 0 missing; every other required pair present
+  gates: 51 scalar, prism and zone ball gates and 184 low-rank ball gates passed, each an exact comparison of a printed ball with its threshold; 39346 rank-halves of the cover closed (cells); depth: not applicable (no subdivision); 252417 machine rows with certified 1
+  least slack of the ball gates: 5.085e-12 (the exact slack truncated toward zero), at prism nine least lower bound on M
+  unconditional: the assumed set is empty
+RESULT unit=join certificate=join-6 status=CLOSED cells=39346 depth=0 least=5.085e-12 prec=128 domain="inventory: the 28 transcripts and the 4 CSV files of the export, each with the SHA-256 pinned in data/pinned.sha256 (the CSV files also as listed in SHA256SUMS); gates parsed: 51 scalar, prism and zone ball gates and 184 low-rank ball gates (ranks 3 to 64, ratio c>=22), each decided exactly on the printed ball; owners: prism low [2,4] k>=129, prism mid [4,11/2] k>=129, prism six [11/2,6] k>=129, prism sixhalf [6,13/2] k>=142, prism seven [13/2,7] k>=197, prism sevenhalf [7,15/2] k>=276, prism eight [15/2,8] k>=389, prism nine [8,9] k>=788, prism ten [9,10] k>=1636, prism forward [6,7] k>=129 forward half only, zone seven [7,8] k=129..500, zone nine [8,10] k=129..2800, zone high [10,22] k=129..19800, zone six [6,7] k=129..215 reversed half only; density c>=8 and n>=900c^2; machine rows: strips 2<=k<=5 and 6<=k<=64 with 2k<=n<64k, 65<=k<=128 with 2k<=n<13k and 65<=k<=128 with 13k<=n<22k, 252417 pairs with one row each (certified 1, grid_bad 0, margin > 0) plus the exception (k,n)=(2,4), 0 assumed pairs; integer cover: every rank 129 to 19801, both halves, every size 2k<=n<=22k (39346 rank-halves, 7841697146 sizes); seams: 900*22 <= 19801 and 900*22^2*e^-22 < 1/1000 at 128 bits, the prisms chain from ratio 2 to 10 >= 8 in both halves, every owner active at rank 19801 has no rank ceiling; L.6: 128*22*e^-22 < 1/1000 at 128 bits"

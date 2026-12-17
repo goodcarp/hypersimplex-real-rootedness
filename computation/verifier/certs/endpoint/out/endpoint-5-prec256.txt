@@ -1,0 +1,59 @@
+1344 ratio slabs; gaps, nonzero tail, zero, total [2.64133026072811959958352443893e+0,2.64133026072811959958352443894e+0] [2.77070707070707070707070707070e+0,2.77070707070707070707070707071e+0] [3.69867768595041322314049586776e+0,3.69867768595041322314049586777e+0] [9.40199490140106694382492929700e-1,9.40199490140106694382492929701e-1] [2.66080529719724004190055475921e-2,2.66080529719724004190055475922e-2] [9.66807543112079094801498477292e-1,9.66807543112079094801498477293e-1]
+negative control (upper gap 3/2 in place of 13/5): 7e^(-3/2)/(1-e^(-3/2)) = [2.01051841752207771035747127380e+0,2.01051841752207771035747127381e+0] > 1 certified: the altered upper tail alone exceeds the whole budget
+--
+program: endpoint (blind re-implementation; Rust on ivl/MPFR 4.2.2), precision 256 bits, outward rounding
+cover: [2.20000e+1, 6.40000e+1] = slabs [i/32,(i+1)/32], i = 704..2047, ends and adjacency checked exactly; cells accepted 1344; cells per depth [1344]; max depth 0 (author: 0; bisection fallback allowed to 4, not used)
+cover check (exact rational arithmetic, before the result line): 1344 accepted cells [n/512, m/512], each inside [22, 64]; sorted, each ends exactly where the next begins (pairwise interior-disjoint, no gap); first starts at 22, last ends at 64; total length 42 = 64 - 22: PASS
+slab inequalities on every cell (extreme end over the cover, outward | certified least margin | cell of the extreme):
+  (S1)  |err1| < 1/10: largest upper end 6.56709405426e-2 | margin >= 3.43290e-2 | c-cell [2.20000000000e+1,2.20312500000e+1]
+  (S2)  err2 = 2(2+c)log(1+c/2)eta2 < 1/10: largest upper end 8.98446364872e-2 | margin >= 1.01553e-2 | c-cell [2.20000000000e+1,2.20312500000e+1]
+  (S3)  c*eta2 < 1/10: largest upper end 1.65648496241e-2 | margin >= 8.34351e-2 | c-cell [2.20000000000e+1,2.20312500000e+1]
+  (S4)  err3 = c^2 eta3/2 < 1/10: largest upper end 8.15673321610e-2 | margin >= 1.84326e-2 | c-cell [2.20000000000e+1,2.20312500000e+1]
+  (S5)  err_r = c(c-1)/expm1(cbar) < 1/10: largest upper end 9.55024663561e-7 | margin >= 9.99990e-2 | c-cell [2.20000000000e+1,2.20312500000e+1]
+  (S6)  (c-1)/(c+1) > 3/4: least lower end 9.11804613297e-1 | margin >= 1.61804e-1 | c-cell [2.20000000000e+1,2.20312500000e+1]
+  (S7)  loss2 = 9c^2 eta2(1+eta2)/(2(2+c)) < 1/4: largest upper end 6.84785132856e-2 | margin >= 1.81521e-1 | c-cell [2.20000000000e+1,2.20312500000e+1]
+  (S8)  loss3 = c^2 eta3(1+eta3) < 1/4: largest upper end 1.63189493815e-1 | margin >= 8.68105e-2 | c-cell [2.20000000000e+1,2.20312500000e+1]
+  (S9)  loss_r = c^2 eta_r(1+eta_r) < 1/4: largest upper end 7.28173174439e-2 | margin >= 1.77182e-1 | c-cell [2.20000000000e+1,2.20312500000e+1]
+  (S10) log(c-1) <= cbar/4: largest upper end 4.14313472640e+0 | margin >= 1.95399e+0 | c-cell [6.39687500000e+1,6.40000000000e+1] (least margin on c-cell [2.20000000000e+1,2.20312500000e+1])
+gates at c = 64, d = 968/1000 (value | relation | threshold | certified margin):
+  gate 1 quadratic tail floor     gate 1a   c^3 = [2.6214400000000000000e+5,2.6214400000000000000e+5] >= 72 = [7.20000000000e+1,7.20000000000e+1] | margin >= 2.62072e+5
+  gate 1 quadratic tail floor     gate 1b   c - 2 = [6.2000000000000000000e+1,6.2000000000000000000e+1] >= d*c = [6.19519999999e+1,6.19520000001e+1] | margin >= 4.79999e-2
+  gate 1 quadratic tail floor     gate 1c   1 = [1.0000000000000000000e+0,1.0000000000000000000e+0] > d = 968/1000 = [9.67999999999e-1,9.68000000001e-1] | margin >= 3.19999e-2
+  gate 2 power coefficients       gate 2a   8/d^3 = [8.8199051570902723643e+0,8.8199051570902723644e+0] < 9 = [9.00000000000e+0,9.00000000000e+0] | margin >= 1.80094e-1
+  gate 2 power coefficients       gate 2b   24/d^4 = [2.7334416809164067244e+1,2.7334416809164067245e+1] < 28 = [2.80000000000e+1,2.80000000000e+1] | margin >= 6.65583e-1
+  gate 3 decreasing log quotient  gate 3a   log(c-1) = [4.1431347263915326878e+0,4.1431347263915326879e+0] > (c-2)/(c-1) = [9.84126984126e-1,9.84126984127e-1] | margin >= 3.15900e+0
+  gate 3 decreasing log quotient  gate 3b   1/(c-1) = [1.5873015873015873015e-2,1.5873015873015873016e-2] > 1/(c-1)^2 = [2.51952632905e-4,2.51952632906e-4] | margin >= 1.56210e-2
+  gate 4 first gradient           gate 4    (1+1/c) max(log(c-1)/(c-2), 2/(c-1)) = [6.7868890427280651389e-2,6.7868890427280651390e-2] < 1/10 = [9.99999999999e-2,1.00000000001e-1] | margin >= 3.21311e-2
+  gate 5 log tangent              gate 5a   log(1+c/2) = [3.4965075614664802354e+0,3.4965075614664802355e+0] < c/8 = [8.00000000000e+0,8.00000000000e+0] | margin >= 4.50349e+0
+  gate 5 log tangent              gate 5b   1/(c+2) = [1.5151515151515151515e-2,1.5151515151515151516e-2] < 1/8 = [1.25000000000e-1,1.25000000000e-1] | margin >= 1.09848e-1
+  gate 6 gradient continuations   gate 6a   (9/4)(1/c + 2/c^2) = [3.6254882812500000000e-2,3.6254882812500000000e-2] < 1/10 = [9.99999999999e-2,1.00000000001e-1] | margin >= 6.37451e-2
+  gate 6 gradient continuations   gate 6b   9/(2c) = [7.0312500000000000000e-2,7.0312500000000000000e-2] < 1/10 = [9.99999999999e-2,1.00000000001e-1] | margin >= 2.96874e-2
+  gate 6 gradient continuations   gate 6c   28/c^2 = [6.8359375000000000000e-3,6.8359375000000000000e-3] < 1/10 = [9.99999999999e-2,1.00000000001e-1] | margin >= 9.31640e-2
+  gate 7 variance continuations   gate 7a   81(1+9/c^3)/(2c^2) = [9.8880347795784473419e-3,9.8880347795784473420e-3] < 1/4 = [2.50000000000e-1,2.50000000000e-1] | margin >= 2.40111e-1
+  gate 7 variance continuations   gate 7b   9(1+9/c^3)/c = [1.4062982797622680664e-1,1.4062982797622680665e-1] < 1/4 = [2.50000000000e-1,2.50000000000e-1] | margin >= 1.09370e-1
+  gate 7 variance continuations   gate 7c   28(1+28/c^4)/c^2 = [6.8359489087015390396e-3,6.8359489087015390397e-3] < 1/4 = [2.50000000000e-1,2.50000000000e-1] | margin >= 2.43164e-1
+corner (lambda, c, k, u0) = (12, 22, 65, 89/20), single evaluations (value | relation | threshold | certified margin):
+  line 42   trig = 5/(2*12)(2/(22*12) + 1/65) = [4.7834110334110334110e-3,4.7834110334110334111e-3] < eps - 1/10 = 1/200 | margin >= 2.16588e-4
+  line 43   22*65/((9/2)(9/2+22)) = [1.1991614255765199161e+1,1.1991614255765199162e+1] < 12 | margin >= 8.38574e-3
+  line 45   22*65/(u0(u0+22)), u0 = 89/20 = [1.2149274654319152099e+1,1.2149274654319152100e+1] > 12 | margin >= 1.49274e-1
+  line 46   gamma(2/3*24/25)^2 = [1.6925619834710743801e-1,1.6925619834710743802e-1] > eps = 21/200 | margin >= 6.42561e-2
+  line 52a  up (upper gap, 2 <= u <= u12) = [2.6413302607281195995e+0,2.6413302607281195996e+0] > 13/5 | margin >= 4.13302e-2
+  line 52b  small (upper gap, 1 <= u < 2) = [2.7707070707070707070e+0,2.7707070707070707071e+0] > 13/5 | margin >= 1.70707e-1
+  line 52c  lo (lower gap) = [3.6986776859504132231e+0,3.6986776859504132232e+0] > 73/20 | margin >= 4.86776e-2
+  line 53a  12*trig = [5.7400932400932400932e-2,5.7400932400932400933e-2] < 1 | margin >= 9.42599e-1
+  line 53b  pi(1/(22*12) + 1/65) = [6.0232166843300814420e-2,6.0232166843300814421e-2] < 1 | margin >= 9.39767e-1
+  line 55a  r_up = [7.4273578214333880428e-2,7.4273578214333880429e-2] > 0 | margin >= 7.42735e-2
+  line 55b  r_up = [7.4273578214333880428e-2,7.4273578214333880429e-2] < 1 | margin >= 9.25726e-1
+  line 55c  r_dn = [2.5991128778755343580e-2,2.5991128778755343581e-2] > 0 | margin >= 2.59911e-2
+  line 55d  r_dn = [2.5991128778755343580e-2,2.5991128778755343581e-2] < 1 | margin >= 9.74008e-1
+  line 57   tails = 7[r_up/(1-r_up) + 1/(1-r_dn)^2 - 1] = [9.4019949014010669438e-1,9.4019949014010669439e-1] < 941/1000 | margin >= 8.00509e-4
+  line 59   53 + 53^2/(12*22) = [6.3640151515151515151e+1,6.3640151515151515152e+1] < 65 | margin >= 1.35984e+0
+  line 61   2/53 = [3.7735849056603773584e-2,3.7735849056603773585e-2] < rate = (gamma-eps)/2 | margin >= 1.16375e-1
+  line 63   total = tails + zero = [9.6680754311207909480e-1,9.6680754311207909481e-1] < 967/1000 | margin >= 1.92456e-4
+  line 64   2*2pi e(1+1/780)/(3/4) = [4.5603640532704655576e+1,4.5603640532704655577e+1] < 49 | margin >= 3.39635e+0
+  line 65   2pi e(1+1/780) = [1.7101365199764245841e+1,1.7101365199764245842e+1] < 25 | margin >= 7.89863e+0
+constants of C.15: sqrt(2*2pi e(1+1/780)/(3/4)) = [6.7530467592564954471e+0,6.7530467592564954472e+0] < 7; sqrt(2pi e(1+1/780)) = [4.1353796923334918656e+0,4.1353796923334918657e+0] < 5
+least margin of the transcript's printed budget: 967/1000 - total >= 1.9245688e-4
+least certified margin of all checks: 0.0001924568879 (line 63), rounded down
+seconds: 1.410
+RESULT unit=endpoint certificate=endpoint-5-prec256 status=CLOSED cells=1344 depth=0 least=0.0001924568879 prec=256 domain="for every real c in [22, 64], covered by the 1,344 closed slabs [i/32, (i+1)/32], i = 704, ..., 2047: (S1)-(S5) below 1/10, (S6) (c-1)/(c+1) above 3/4, (S7)-(S9) below 1/4, (S10) log(c-1) <= (c-2)/4; the seven gates (16 conjuncts) at the single point c = 64 with d = 968/1000; the threshold-12 constants at the corner (lambda, c, k, u0) = (12, 22, 65, 89/20) with eps = 21/200 and gamma = (1/2)(1-2/22)^2: upper gaps up and small above 13/5, lower gap lo above 73/20, sine loss below 1/200, tails below 941/1000 = 0.941, total = tails + zero below 967/1000 = 0.967, 2*2pi e(1+1/780)/(3/4) below 49 and 2pi e(1+1/780) below 25 (C.15); the negative control 7e^(-3/2)/(1-e^(-3/2)) above 1. Not checked by this program, hand arguments of the copy: the continuation from c = 64 to every c > 64 (D.6, D.7), and that this corner is the adverse one for every lambda >= 12, c >= 22, k >= 65 (C.18, D.3-D.5)"

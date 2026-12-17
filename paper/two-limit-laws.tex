@@ -1,0 +1,441 @@
+% Compile with Tectonic or XeLaTeX (two passes). No external graphics or bibliography.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{microtype,booktabs,graphicx,array,xcolor,tikz}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\def\SignDOI{10.5281/zenodo.25316816}
+\def\LawsDOI{10.5281/zenodo.25317628}
+\newcommand{\deposit}[1]{\ifx#1\empty\else\space\href{https://doi.org/#1}{doi:\texttt{#1}}.\fi}
+\definecolor{sea}{HTML}{067769}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{soft}{HTML}{355164}
+\newcommand{\RR}{\mathbb R}\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\ii}{\mathrm i}\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\mathop{}\!\mathrm d}
+\newcommand{\E}{\mathbb E}\DeclareMathOperator{\Var}{Var}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\where}[1]{\par\vfill\noindent\rule{2em}{.45pt}\par\nobreak\vspace{2pt}\noindent{\small #1\par}}
+\newcommand{\ch}[1]{\clearpage\section{#1}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\zen}[1]{\href{https://doi.org/10.5281/zenodo.#1}{Zenodo #1}}
+\newtheorem{thm}{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Hyp}{\Delta_{k,n}}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\parskip}{1.4pt}
+\raggedbottom
+\hypersetup{pdftitle={Two limit laws for the hypersimplex},pdfauthor={Alexander Carpenter}}
+\makeatletter
+% a note at the foot of page one, without a number
+\newcommand{\frontnote}[1]{\begingroup\def\@makefntext##1{\noindent##1}\gdef\@thefnmark{}\@footnotetext{#1}\endgroup}
+\makeatother
+\begin{document}
+\begin{center}
+{\small\scshape Companion note\quad$\cdot$\quad Preprint\quad$\cdot$\quad\normalfont\small\href{https://doi.org/10.5281/zenodo.25317628}{doi:10.5281/zenodo.25317628}}\\[10pt]
+{\LARGE Two limit laws for the hypersimplex}\\[9pt]
+{\large Alexander Carpenter}\\[4pt]
+\frontnote{\textsc{2020 Mathematics Subject Classification.}\enspace Primary 60F05; Secondary 05A16, 26C10, 52B20.\\
+\textsc{Key words.}\enspace Ehrhart theory, hypersimplex, $h^*$-polynomial, limit theorem, normal law, Cauchy law.}%
+17 December 2026
+\end{center}
+\begin{abstract}
+\noindent Pick an exponent with probability proportional to its coefficient. Now pick a zero uniformly, counting multiplicities. For the Ehrhart numerator of a hypersimplex, the first experiment leads to a normal law. The second, on a logarithmic scale and as the rank grows, leads to a Cauchy law. The bias in the first experiment reappears as a phase correction in the second.
+\end{abstract}
+\noindent
+Take integers $2\le k\le n/2$. Complementing coordinates reduces all nonsimplex cases to this range. Write
+\[
+ \Hyp=\{x\in[0,1]^n:\textstyle\sum x_i=k\},\qquad
+ \sum_{t\ge0}E(t)z^t=\frac{H(z)}{(1-z)^n},\qquad
+ E(t)=|t\Hyp\cap\ZZ^n|.
+\]
+Let $\PP(W=j)=[z^j]H(z)/H(1)$. This is the winding number of a uniformly chosen hypersimplicial decorated ordered partition, by Kim \cite{Kim}. Put
+\[
+ \mu=\E W,\quad V=\Var W,\qquad
+ \mu_0=\frac n2(1-1/k),\qquad V_0=\frac n{12}(1-1/k^2).
+\]
+\begin{thm}[Coefficients]\label{coef}
+Uniformly in $k$,
+\[
+ 0\le\beta:=\mu-\mu_0\le\tfrac13,\qquad -1<V-V_0\le\frac1{n-1}.
+\]
+With $\Phi,\phi$ the standard normal distribution function and density, respectively, and with absolute implied constants,
+\[
+\begin{aligned}
+ \sup_{t\in\RR}\big|\PP(W\le t)-\Phi((t-\mu)/\sqrt V)\big|&=O(n^{-1/2}),\\
+ \sup_{j\in\ZZ}\big|\PP(W=j)-V^{-1/2}\phi((j-\mu)/\sqrt V)\big|&=O(n^{-1}).
+\end{aligned}
+\]
+The same estimates hold with $(\mu_0,V_0)$ in place of $(\mu,V)$.
+\end{thm}
+
+\begin{thm}[Zeros]\label{zero}
+Let $Z$ be a uniformly chosen zero of $H$, counted with multiplicity. As $n\to\infty$, $\PP(Z\in(-\infty,0))\to1$ uniformly in $k$. For fixed $k$ the limiting distribution function of $|Z|$ on $x>0$ is
+\[
+ \frac{q_k(x)}{1-1/k},\qquad q_k(x)=-\frac1\pi\arg(1-x^{1/k}\ee^{\pi\ii/k}).
+\]
+Whenever $k\to\infty$, $\log|Z|$ converges in law to a centred Cauchy variable of scale~$\pi$.
+\end{thm}
+\noindent
+Neither theorem uses numerical certificates or assumes that $H$ is real-rooted. Only Proposition~\ref{finite} invokes the interval assertion of \cite[Thm.~1]{main}. It gives a finite bound on the discrepancy at every threshold.
+
+\ch{The bias is a boundary density}\label{bias}
+Set $d=n-1$, $b=n/2-k$ and
+\[
+ F_j=\sum_{l=0}^{k-1}(-1)^l\binom nl(k-l)^{d-j},\qquad
+ S=F_0,\qquad R_j=F_j/S\quad(j=1,2).
+\]
+The three leading coefficients of the Ehrhart polynomial recover the first two moments of $W$ \cite[Thm.~3.5]{BHM}. Here the shift by one simplifies the calculation. The binomial basis and inclusion--exclusion for bounded compositions give
+\begin{equation}\label{poly}
+ d!\,E(t-1)=H(1)\,\E\prod_{i=1}^{d}(t+i-1-W)
+ =\sum_{l<k}(-1)^l\binom nl\prod_{i=1}^{d}((k-l)t+i-k).
+\end{equation}
+In this and subsequent sums $l$ starts at zero. For a list of $d$ shifts of mean $m$ and population variance $v$, its second elementary symmetric sum divided by $\binom d2$ is $m^2-v/(d-1)$. Both progressions of shifts in \eqref{poly} have variance $(d^2-1)/12$. Comparing powers gives $H(1)=S$ and
+\[
+ (n-2)/2-\mu=bR_1,\qquad
+ b^2 R_1^2+V-n/12=(b^2-n/12)R_2.
+\]
+In particular
+\begin{equation}\label{mom}
+ \beta=b(1/k-R_1),\qquad
+ V=\frac n{12}(1-R_2)-b^2(R_1^2-R_2).
+\end{equation}
+
+\topic{A slice of a slice}
+Write $f_r$ for the density of the sum of $r$ independent uniforms on $[0,1]$. The truncated-power formula
+\[
+ (r-1)!\, f_r(u)=\sum_{l=0}^r(-1)^l\binom rl(u-l)_+^{r-1}
+\]
+follows by differentiating the volume below the slice. Thus $S=d!\,f_n(k)$, $dR_1=f_n'(k)/f_n(k)$ and $d(d-1)R_2=f_n''(k)/f_n(k)$. The derivatives exist even at the knots since $n\ge4$. Brunn--Minkowski on parallel sections gives concavity of $f_n^{1/d}$ on $[0,n]$, whence $R_2\le R_1^2$. Symmetry gives $R_1\ge0$ on our half of the cube.
+
+The first coordinate of a uniform point on $\Hyp$ has density
+\[
+ g(u)=f_{n-1}(k-u)/f_n(k)\quad(0\le u\le1).
+\]
+It is positive and log-concave by the same section argument, and has mean $k/n$ by symmetry. Put $U=(n-2)!\,f_{n-1}(k-1)$. Applying $l\binom nl=n\binom{n-1}{l-1}$ to $kF_1$ gives $kR_1=1-nU/S$. In particular $R_1\le1/k$ and
+\begin{equation}\label{biasidentity}
+ \boxed{\displaystyle \beta=\frac bk\,\frac{nU}{S}=\frac bk\,\frac n{n-1}\,g(1).}
+\end{equation}
+The bias vanishes precisely on the middle slice.
+
+\ch{Two moments with absolute errors}\label{bounds}
+\begin{lem}\label{exp}
+If a continuous positive log-concave density $g$ on $[0,1]$ has mean $a\le1/2$, then $g(1)\le4a^2$.
+\end{lem}
+\begin{proof}
+Choose the density $h(u)\propto\ee^{-\lambda u}$ with the same mean. As $\lambda$ goes from zero to infinity its mean decreases from $1/2$ to zero, with derivative minus its variance. The set $\{g\ge h\}$ is an interval. If $g(1)>h(1)$, then $g-h$ changes sign only once, from minus to plus. Integrating $(u-u_0)(g-h)$ at a crossing $u_0$ contradicts equality of the two means. Hence $g(1)\le h(1)$.
+
+At $\lambda=0$ the claim follows at once. Otherwise
+\[
+ h(1)=\frac{\lambda}{\ee^\lambda-1},\qquad
+ a=\frac1\lambda-\frac1{\ee^\lambda-1}.
+\]
+It remains to show $\lambda^3(\ee^\lambda-1)\le4(\ee^\lambda-1-\lambda)^2$. In the exponential series this is
+\[
+ j(j-1)(j-2)\le4(2^j-2-2j)\qquad (j\ge4).
+\]
+Check $4,5$ directly. From $5$ onward the left side at most doubles in one step and the right side more than doubles.
+\end{proof}
+
+Put $y=2k/n$ and $p=nU/S$. Lemma~\ref{exp} gives $p\le ny^2/(n-1)$, so
+\[
+ 0\le\beta=\frac{1-y}{y}p\le\frac n{n-1}y(1-y)\le\tfrac13.
+\]
+For the second difference put $B=(n-3)!\, f_{n-2}(k-1)$ and $C=(n-3)!\,f_{n-2}(k-2)$. In particular $C=0$ when $k=2$. Twice applying the binomial identity of \S\ref{bias} gives
+\[
+ U=(k-1)B+(n-k)C,\qquad
+ k^2 R_2=1-2p-n(B-nC)/S.
+\]
+To see the second identity, expand $k^2=((k-l)+l)^2$ in $k^2F_2$ and write $l^2=l(l-1)+l$. The first identity is the Eulerian recurrence, also immediate from the truncated powers. Thus $B\le U/(k-1)$ and
+\[
+ 0\le k^2(R_1^2-R_2)\le p^2+\frac p{k-1},\qquad
+ 0\le1-k^2R_2\le 3p .
+\]
+In \eqref{mom} the positive contribution to $V-V_0$ is at most $3np/(12k^2)\le1/(n-1)$. Put $w=n(1-y)/(n-1)<1$. The cost of the negative term is at most
+\[
+ \frac{(1-y)^2}{y^2}\left(p^2+\frac p{k-1}\right)
+ \le w^2y^2+\frac{w(1-y)}{k-1}<1,
+\]
+since $y^2+1-y\le1$. This proves the finite estimates of Theorem~\ref{coef}.
+
+\ch{Cut the circle at a largest letter}\label{word}
+Use the word model of Jiang \cite[\S\S1,4]{Jia} for the objects of Early and Kim \cite{Early,Kim}. A word has $n$ letters from $1,\ldots,k$. Write $T_i$ for the number of copies of $i$. Arrange the $k$ sites clockwise. At every occupied site the multiplicity must exceed the positive clockwise distance to the next occupied site, using distance $k$ when there is only one. Call these contents admissible.
+
+Read the letters of a uniformly chosen admissible word, returning from the last to the first. A step between equal letters has length zero. Each strict drop contributes one extra circuit to the telescoping sum of ordinary differences. Thus the winding number is the number of cyclic descents. There are $k$ choices of origin per decorated partition, so the cyclic descent count has law $W$.
+
+\topic{The conditional polynomial}
+Fix a content $T$. Every word of that content is equally likely. Conditioning its first letter to be the largest letter present, $M$, leaves the cyclic descent law unchanged. Each word has $T_M$ such starting positions among its $n$ marked rotations. The closing edge is now never a descent. Write $P_T(z)$ for the sum of $z^{\#\text{ descents}}$ over these words starting with $M$. Then
+\begin{equation}\label{bars}
+ \frac{P_T(z)}{(1-z)^n}
+  =\sum_{r\ge0}\binom{r+T_M-1}{T_M-1}
+            \prod_{i<M}\binom{r+T_i-1}{T_i}\,z^r .
+\end{equation}
+Allow bars after each letter, requiring at least one at each descent. With $r$ bars, each of the $r+1$ boxes is weakly increasing. The first box starts with $M$, so smaller letters use only the last $r$ boxes. The remaining $T_M-1$ largest letters may use any box. Empty classes contribute one, with $\binom{-1}0=1$. This proves \eqref{bars}, including the constant term.
+
+Up to a positive factor the polynomial in $r$ on the right is $\prod_{a\in\mathcal A}(r+a)$, where $\mathcal A$ is the multiset union of the lists $0,\ldots,T_i-1$ for occupied sites with one zero removed. Its size is $d=n-1$. Insert the factors in increasing order, starting with $1/(1-z)$. At denominator exponent $h$, insertion of $r+a$ replaces a numerator $P$ by
+\[
+  \widetilde P=[a+(h-a)z]P+z(1-z)P'.
+\]
+Write $g=h-\deg P$. Initially $g=1$. Each $a\le g$ preserves nonnegative coefficients and increases $g$ by one if $a=g$, leaving it unchanged otherwise. This follows from the contributions $(a+j)z^j+(h-a-j)z^{j+1}$ of $z^j$. Since the successive shifts start at $0$ or $1$ and skip no integer, $a\le g$ throughout.
+
+If the roots of $P$ are $-\rho\le0$, with repetitions, then
+\[
+ \widetilde P/P=a+(g-a)z+\sum_{\rho}\frac{(1+\rho)z}{z+\rho}.
+\]
+In the upper half-plane this has positive imaginary part or is a positive constant. Hence induction proves real-rootedness at each fixed content. No assertion about roots of the mixture is needed.
+
+\ch{Averaging the normal approximations}\label{average}
+Let $\mu_T,v_T$ be the conditional mean and variance. Divide the coefficient identity in \eqref{bars} by its leading coefficient. This gives
+\[
+ \E\left[\prod_{i=1}^d(r+i-W)\,\middle|\,T\right]=\prod_{a\in\mathcal A}(r+a).
+\]
+Comparing the first two lower coefficients as in \S\ref{bias}, and writing $\bar a=d^{-1}\sum a$, gives
+\begin{equation}\label{tmom}
+ \mu_T=\frac n2-\bar a,\qquad
+ v_T=\frac n{12}-\frac{\sum_{a\in\mathcal A}(a-\bar a)^2}{d(d-1)}.
+\end{equation}
+Set $A=\sum_i(T_i-n/k)^2$ and $P_j=\sum_i T_i^j$. Then $\sum a=(P_2-n)/2$ and $P_2=n^2/k+A$. In particular
+\[
+ \mu_T-\mu_0=\frac{n(1-1/k)-A}{2(n-1)},\qquad
+ \boxed{\ \E A=n(1-1/k)-2(n-1)\beta\le n.\ }
+\]
+This is where the sign of the bias matters. It controls the random content without counting admissible words.
+
+Also $\sum a^2=(2P_3-3P_2+n)/6$, and $|P_3-n^3/k^2|\le(3n/k+n)A$ by expansion about $n/k$. Thus
+\[
+ \sum(a-\bar a)^2=\frac{n^3}{12k^2}+O(n^2+nA),\qquad
+ |\mu_T-\mu_0|+|v_T-V_0|\le C(1+A/n)
+\]
+for an absolute $C$. Here $A\le n^2$ absorbs the term $A^2/n$. The expected right side is bounded. Since $V_0\ge n/16$, Markov's inequality gives $\PP(v_T<n/32)=O(n^{-1})$.
+
+\topic{From the conditional to the full law}
+For $v_T\ge n/32$, factorization of $P_T(z)/P_T(1)$ gives a sum of independent Bernoulli variables, allowing deterministic summands. The two bounds of Pitman \cite[(24)--(25)]{Pit} give errors $O(n^{-1/2})$ for the distribution function and $O(n^{-1})$ for point masses, using the normal with parameters $(\mu_T,v_T)$. One may pad the degree with zero parameters up to $n$. Between integers the normal distribution function changes by $O(n^{-1/2})$ per unit, and outside $[0,n]$ the density is exponentially small since $v_T\le\min(\mu_T,n-\mu_T)$.
+
+For variance $v\ge n/32$ the derivatives of the normal distribution function in location and variance are uniformly $O(n^{-1/2})$ and $O(n^{-1})$. For the density the orders are $O(n^{-1})$ and $O(n^{-3/2})$. These follow by differentiating the Gaussian. Thus replacing $(\mu_T,v_T)$ by $(\mu_0,V_0)$ costs at most the stated orders on average. The exceptional contents cost $O(n^{-1})$ even with the trivial probability bound. The finite estimates of \S\ref{bounds} now allow $(\mu,V)$ in place of $(\mu_0,V_0)$ for large $n$. This proves Theorem~\ref{coef}.\hfill$\square$
+
+\where{\textbf{Example.} In $\Delta_{3,6}$ the four content types, ignoring zeros and order, are $(6)$, $(4,2)$, $(3,3)$ and $(2,2,2)$. Their respective contributions after identifying the three choices of origin are
+\[
+ 1,\qquad 6z+9z^2,\qquad 6z+12z^2+2z^3,\qquad 2z+15z^2+12z^3+z^4.
+\]
+The last type alone has mean $12/5$. The full distribution has mean $2$ and variance $6/11$.}
+
+\ch{An angle that counts zeros}\label{gridsec}
+Write $c=n/k$, $m=\lceil c\rceil$, $D=n-m$, $\delta=m-c$ and $L=1-1/k$. The degree of $H$ is $D$ by Ehrhart reciprocity, since the smallest positive dilation with an interior lattice point is $m$. All coordinates must be positive integers, and at dilation $m$ we may raise $km-n$ ones to twos, with no raises needed for $m=2$.
+
+Take the principal argument in $q_k$. For $u=q_k(x)$, the triangle formed by $1$ and $x^{1/k}\ee^{\pi\ii/k}$ gives
+\[
+ x=\left(\frac{\sin\pi u}{\sin\pi(u+1/k)}\right)^k,\qquad 0<u<L.
+\]
+This is strictly increasing onto $(0,\infty)$. Put $x_j=q_k^{-1}(j/n)$ for $1\le j<D$, $x_0=0$, $x_D=\infty$. Let $N(x)$ count the zeros of modulus at most $x$, with multiplicity.
+
+\begin{prop}[Finite comparison, assuming the interval assertion]\label{finite}
+Suppose $H$ has one negative zero with magnitude in each $(x_{j-1},x_j)$, or is the exceptional $(1+z)^2$ for $(k,n)=(2,4)$. Then
+\begin{align}
+ -1-\delta&\le N(x)-nq_k(x)\le1, \label{dis}\\
+ \sup_{t\in\RR}\left|N(\ee^t)/D-F(t)\right|&\le (m+1)/n,\qquad
+ F(t)=\tfrac12+\tfrac1\pi\arctan(t/\pi). \label{cdf}
+\end{align}
+\end{prop}
+\begin{proof}
+In units of $nq_k$ there are $D-1$ cells of length one and one of length $1+\delta$ since $nL=D+\delta$. One jump per cell gives \eqref{dis}. The octahedron jumps from zero to two exactly at $nq_2=1$ and has $\delta=0$.
+
+For $u=q_k(x)$ apply the mean value theorem to $\log\sin(\pi u)$ on $[u,u+1/k]$. We obtain $\log x=-\pi\cot(\pi s)$ at a point $u<s<u+1/k$. Thus $F(\log x)=s$. If $r=N(x)$, then
+\[
+ n(r/D-s)=(r-nu)+mr/D-n(s-u).
+\]
+The right side lies between $-1-\delta-c$ and $1+m$. These agree in absolute value.
+\end{proof}
+
+\topic{The two limiting laws}
+In fact $|N(x)-Dq_k(x)/L|\le1+\delta$ under the same hypothesis, by adding $\delta q_k(x)/L$ in \eqref{dis}. At fixed rank the limit is already implicit in the bulk signs of Adiprasito and Zhang \cite[\S3.4]{AZ}. One can identify this distribution as a power of a Lamperti ratio. If $S_L,S'_L$ are independent positive stable variables with Laplace transform $\exp(-t^L)$, then $q_k/L$ is the law of $(S_L/S'_L)^{k-1}$ by James \cite[(2.13)]{James}. The $t$-quantile of the ratio is
+\[
+ \left(\frac{\sin(\pi Lt)}{\sin(\pi L(1-t))}\right)^{1/L}.
+\]
+Raise to $k-1$ and use $L(1-t)=1-(Lt+1/k)$. For growing rank the Cauchy law in \eqref{cdf} is familiar from Eulerian zeros \cite{Mel,JKM}.
+
+\where{In particular the limiting fraction of zeros with magnitudes between $\ee^{-\pi}$ and $\ee^\pi$ is $1/2$ as $k\to\infty$. Under the interval hypothesis the error for this fraction is at most $2(m+1)/n$, using the two endpoint bounds and continuity of $F$.}
+
+\ch{It suffices to see a bounded window}\label{window}
+We now drop the interval hypothesis. For Theorem~\ref{zero} it suffices to prove that for every $B>0$ and all sufficiently large $k$, uniformly over $n\ge2k$,
+\begin{equation}\label{compact}
+ (-1)^j H(-x_j)>0\qquad\text{whenever }|\log x_j|\le B.
+\end{equation}
+For fixed $u<v$ the consecutive nodes in this window force at least
+\[
+ n\big(q_k(\ee^v)-q_k(\ee^u)\big)-O(1)
+\]
+distinct negative zeros with log magnitude in $(u,v)$, taking $B>\max(|u|,|v|)$. Divide by $D$. The mean-value computation of \S\ref{gridsec} gives the limiting lower bound $F(v)-F(u)$. Exhausting the line by such intervals gives negative real mass tending to one. Applying the lower bound on either side of each cut gives convergence of the distribution functions of all log magnitudes.
+
+At fixed $k$ the signs in \eqref{compact} also hold for all large $n$. Use the section formula \eqref{sect} below, with $z_0=-\log x+\pi\ii$ and $\mathcal R_l=|1-\ee^{-z_0/l}|$. The derivative of $\log|1-\ee^{-tz_0}|$ in $\log t$ is $\Re(w/(\ee^w-1))$ at $w=tz_0$, which is positive for $0<\Im w\le\pi/2$, and $\mathcal R_1=1+x>\sqrt{1+x}=\mathcal R_2$. Hence $\mathcal R_k<\mathcal R_l$ for $1\le l<k$, as in \cite{Alex}. On the window all other terms are therefore $O_{B,k}(n^{k-1}\rho^n)$ relative to the nearest pair, with $\rho<1$. Dividing the same count by $D$ and letting $B\to\infty$ gives $q_k/L$ on the magnitude scale. Adiprasito and Zhang \cite[(3.16)--(3.19)]{AZ} obtain these signs outside a bounded number of end cells. Rank two is in \cite{Pet,FJS}. Every sequence of ranks has a constant or diverging subsequence, proving uniformity of the negative mass conclusion once \eqref{compact} is known.
+
+\topic{When $c\ge4\log n$}
+Put $x=\ee^{-a}=x_j$, $z_0=a+\pi\ii$ and $\mathcal R_l=|1-\ee^{-z_0/l}|$. Filtering the bounded-composition formula for $E(t)$ by roots of unity gives
+\begin{equation}\label{sect}
+ \frac{H(-x)}{(1+x)^n}=
+ \sum_{q<k}\frac{(-1)^q}{k-q}\binom nq\sum_{v^{k-q}=-x}\frac{v^q}{(1-v)^n}.
+\end{equation}
+In fact, averaging $v^q(1-v)^{-n}$ keeps just powers divisible by $k-q$. This proves the formula for $x<1$ and rational continuation gives the rest.
+
+For $q=0$ the nearest pair contributes $2(-1)^j\mathcal R_k^{-n}/k$ by the angle in \S\ref{gridsec}. The other denominators have modulus at least $|1-\exp(-(a+3\pi\ii)/k)|$. The ratio of $\mathcal R_k$ to this tends uniformly to $|z_0|/|a+3\pi\ii|<1$. Thus their total relative cost tends to zero. At rank two there is no other term in this section, and the only correction costs $nx/(1+x)^{n/2}$, uniformly negligible on this window.
+
+For growing $k$, a denominator in section $q>0$ has modulus at least $\mathcal R_{k-q}$, and $|v^q|\le\ee^{Bq}$. For $t$ small the logarithmic derivative of $|1-\ee^{-tz_0}|$ with respect to $\log t$ is $\Re(tz_0/(\ee^{tz_0}-1))\ge0.9$, uniformly on the window. Thus for $l=k-q\ge k/2$,
+$\mathcal R_k/\mathcal R_l\le(l/k)^{0.9}\le\ee^{-0.9q/k}$.
+For $l<k/2$ the ratio is at most $0.6$ for large $k$, by the same estimate for large $l$ and compactness for the finitely many smaller $l$. The total relative cost is at most
+\[
+ k\big[(1+\ee^{B-0.9c})^n-1\big]+k(c\ee^{B+1})^k(0.6)^n=o(1).
+\]
+Here $\sum_{q\le k}\binom nq\le c^k(1+1/c)^n\le(c\ee)^k$. The first term is $O_B(kn\ee^{-0.9c})$, and $(B+1+\log c)/c\to0$ in the second. This proves \eqref{compact} here.
+
+\ch{An integral for the full sum}\label{contour}
+Assume $2\le c\le4\log n$. We give the needed exact transform from \cite[\S6]{main}. Define
+\[
+ \alpha=\tfrac12-1/c,\quad d_i=(i-k)/n,\quad
+ K(s)=\prod_{i=0}^n(1+d_i s)^{-1},\quad
+ J(v)=\alpha v+\log\frac{v}{2\sinh(v/2)} .
+\]
+Choose the branch with $J(0)=0$ and write $T$ for the Taylor polynomial of $\exp(nJ)$ through degree $n-2$. Choose $0\le\sigma<c$ and write
+\[
+ \langle U\rangle=
+ \frac{\int_{\RR}K(\sigma+\ii y)U(\sigma+\ii y)\dd y}
+      {\int_{\RR}K(\sigma+\ii y)\dd y},\qquad
+ C(z)=\left\langle T(zs/n)\right\rangle .
+\]
+Closing the line to the right gives a clockwise contour. For $0\le l<k$ we have
+\[
+ -\operatorname*{Res}_{s=n/(k-l)}K(s)=(-1)^l\binom nl\frac{(k-l)^d}{d!}.
+\]
+So the denominator is $2\pi S/d!$, and
+\begin{equation}\label{nu}
+ \langle(s/n)^p\rangle=F_p/S\quad(0\le p\le n-2),\qquad
+ \nu:=\langle s\rangle=nR_1,\qquad \alpha(c-\nu)=\beta,
+\end{equation}
+where $F_p$ extends the sum in \S\ref{bias}. The last equality is \eqref{mom}. The integrands decay at least as $|s|^{-2}$.
+
+\topic{The pole expansion}
+For $z_h=a+(2h+1)\pi\ii$ the identity is
+\begin{equation}\label{poles}
+ \frac{H(-\ee^{-a})}{(1+\ee^{-a})^n}
+      =-\ee^a S\sum_{h\in\ZZ} z_h^{-n}C(z_h).
+\end{equation}
+Here are details to fix the normalization. Set $P(u)=E(u-1)$ and $G(X)=\prod_{i=1}^d(X+i-k)$. The residue of $\ee^{(X-k)v}(1-\ee^{-v})^{-n}$ at zero is $G(X)/d!$ by the substitution $w=\ee^v-1$. The same function is $v^{-n}\ee^{Xv}\exp(nJ(v))$, giving
+\[
+ [v^p]T(v)=\frac{(d-p)!}{d!}[X^{d-p}]G(X).
+\]
+Now \eqref{poly} and \eqref{nu} give $SC(z)=\sum_{p=0}^{n-2}(d-p)![u^{d-p}]P(u)\,z^p$. The constant term of $P$ vanishes since $G(0)=0$.
+
+For $a>0$ and $r\ge1$, periodizing $\mathbf{1}_{u\ge0}u^r\ee^{-au+\pi\ii u}$ with period one gives
+$\sum_{j\ge1}j^r(-\ee^{-a})^j=r!\sum_h z_h^{-r-1}$.
+The periodization is continuous at zero because $r\ge1$, and its Fourier series converges absolutely there. Apply this to $P$ and undo the shift by one. This proves \eqref{poles} with the minus sign shown. The series converges locally uniformly for $|\Im a|<\pi$ since $\deg C\le n-2$. Continuation gives all real $a$.
+
+\where{The shift in \eqref{poly} matters here. A constant term of $P$ would have left a series of reciprocal first powers in \eqref{poles}. The vanishing of that one coefficient gives absolute convergence both on the contour and in the frequency sum.}
+
+\ch{Concentration on a vertical line}\label{line}
+Choose $\sigma$ so that $\sum_{i=0}^n\xi_i=0$ with $\xi_i=d_i/(1+d_i\sigma)$. The sum decreases strictly from $(n+1)\alpha$ to $-\infty$ on $[0,c)$. Put
+\[
+ A=\sum_i\xi_i^2,\qquad
+ \Psi(y)=K(\sigma+\ii y)/K(\sigma)=\prod_i(1+\ii y\xi_i)^{-1}.
+\]
+Since the positive slopes sum to at most $n$, $\sqrt A\le2n$. The function $\Psi$ is the characteristic function of $-\sum_i\xi_i Y_i$ for independent mean-one exponential variables $Y_i$. Its density $p$ is log-concave by convolution, centred, and has variance $A$. Since $\Psi(y)=O(|y|^{-n})$ at infinity, $p$ is continuous and Fourier inversion applies at zero. Inversion and Jensen's inequality give
+\[
+ \sqrt A\int_{\RR}\Psi(y)\dd y=2\pi\sqrt A\,p(0)\ge\sqrt{2\pi/\ee}.
+\]
+Here $\log p(0)\ge\int p\log p\ge-\frac12\log(2\pi\ee A)$, the latter by comparison with the Gaussian density of the same variance.
+
+\topic{Two bounds on the tails}
+For $i\ge\lceil3n/4\rceil$ one has $\xi_i\ge1/(4+c)\ge1/(3c)$. Split these indices as evenly as possible in two and take the group of smaller squared norm. For large $n$ it has at least $n/9$ indices. The complement among all indices retains at least $A/2$ of the squared norm. Multiplying the two bounds gives
+\begin{equation}\label{prod}
+ |\Psi(y)|\le(1+Ay^2/2)^{-1/2}\big(1+y^2/(9c^2)\big)^{-n/18}.
+\end{equation}
+Consequently for each fixed $M>0$,
+\[
+ \sqrt A\int_{|y|\le16c}|y|\ee^{M|y|}|\Psi(y)|\dd y=O_M(c/\sqrt n).
+\]
+The first factor in \eqref{prod} absorbs $\sqrt A\,|y|$. The second is at most $\exp(-C_0ny^2/c^2)$ throughout this range for an absolute $C_0>0$. Substitute $y=cu/\sqrt n$ and use $c=O(\log n)$.
+
+For larger $|y|$, arithmetic--geometric means on the $n$ nonconstant factors give
+\[
+ \prod_{i\ne k}|\xi_i|^{-1}
+ \le\frac{n^n}{k!(n-k)!}
+       \left(1+\frac{n+1}n\alpha\sigma\right)^n\le (6c)^n.
+\]
+Here $n^n/n!\le\ee^n$, $\binom nk\le2^n$ and the parenthesis is at most $c$. Thus $|\Psi(y)|\le (6c/|y|)^n$. Even after multiplication by $(|y|/(16c))^{n-2}$ the integral over $|y|>16c$ is at most $32c(6/16)^n$. Taking the first absolute moment costs a further factor $O(c)$ on this tail, by integration of $|y|^{1-n}$. Applying the two estimates to $\nu-\sigma=\langle s-\sigma\rangle$ gives
+\[
+ |\nu-\sigma|=O(c/\sqrt n).
+\]
+
+\where{The brackets $\langle\,\cdot\,\rangle$ are complex linear. The lower bound from the density controls their denominator. Inequality \eqref{prod} controls the integral of an absolute difference in the numerator.}
+
+\ch{The bias returns as an angle}\label{end}
+For each fixed $R$ we claim, uniformly for $|z|\le R$, that
+\begin{equation}\label{frozen}
+ C(z)=\exp(\alpha z\nu)\big(1+O_R(c/\sqrt n)\big).
+\end{equation}
+On $|y|\le16c$, put $G_z(y)=\exp(nJ(z(\sigma+\ii y)/n))$. The argument of $J$ has modulus at most $17Rc/n$. Cauchy's estimate on the unit circle bounds the error of replacing $T$ by the exponential by $\exp(O(n))(17Rc/n)^{n-1}$ for large $n$. This remains negligible after integration, even relative to $|G_z(0)|\ge\exp(-O_R(c))$. Furthermore
+\[
+ G_z(0)=\ee^{\alpha z\sigma}(1+O_R(c^2/n)),\qquad
+ |G_z(y)-G_z(0)|\le C_R|G_z(0)|\,|y|\ee^{C_R|y|},
+\]
+by $J(v)=\alpha v+O(v^2)$ and boundedness of $J'$ near zero. Subtract $G_z(0)$ before taking absolute values, using $\langle1\rangle=1$. The first integral estimate in \S\ref{line} bounds this difference in the normalized integral by $O_R(|G_z(0)|c/\sqrt n)$.
+
+On the outer range the absolute coefficient sum of $T$ at radius $17Rc/n$ is at most $\exp(O_R(c))$ by Cauchy's estimate on twice that radius. Each monomial grows by at most $(|y|/(16c))^{n-2}$ relative to this bound. The last estimate of \S\ref{line} then absorbs both the polynomial and the subtracted constant on the tail, even with the normalization factor $O(\sqrt A)$. Replacing $\sigma$ by $\nu$ proves \eqref{frozen}.
+
+\topic{Only two frequencies survive}
+Write $r_h=|z_h|$ and $C(z)=\sum C_p z^p$. By \eqref{frozen} at twice any fixed radius, $\sum|C_p|R^p\le n^{O_R(1)}$. Since $n-p\ge2$,
+\[
+ r_0^n\sum_{h\ge1}|z_h^{-n} C(z_h)|
+ \le(r_0/r_1)^n\sum_p|C_p|r_1^p\sum_{h\ge1}(r_1/r_h)^2 .
+\]
+This is exponentially small uniformly for $|a|\le B$, since $r_0/r_1$ is bounded away from one and the final sum is bounded. The other half of the series is conjugate.
+
+At a grid node, $z_0^{-n}\exp(nJ(z_0/k))=\ee^{-z_0}/[k^n(1-\ee^{-z_0/k})^n]$ has sign $(-1)^{j+1}$. Its modulus times $r_0^n$ is at least $\exp(-O_B(c))$. Meanwhile \eqref{nu} and \eqref{frozen} give
+\[
+ \frac{C(z_0)}{\exp(nJ(z_0/k))}
+       =\ee^{-\beta z_0}\big(1+O_B(c/\sqrt n)\big).
+\]
+The leading real part is $\ee^{-\beta a}\cos(\pi\beta)\ge\ee^{-B/3}/2$. The pair therefore has the required sign after the minus in \eqref{poles}. This proves \eqref{compact} and completes Theorem~\ref{zero}.\hfill$\square$
+
+\where{Thus the same boundary density in \eqref{biasidentity} that controls the average winding number ensures that the leading pair stays on the correct side of the imaginary axis at each test point in a bounded window.}
+
+\ch{Relation to earlier results}\label{earlier}
+\noindent
+The limiting distribution at fixed rank also follows from the earlier bulk alternation in \cite{AZ}. For a restricted range of slowly growing ranks the same argument applies to the uniform case of \cite[(6.4)--(6.5)]{Car}, where the omitted cells are $o(D)$. The proof above allows every rate of growth, at the price of leaving the extreme cells untreated. It does not prove that every zero is real.
+
+The normal law for a real-rooted probability generating polynomial with diverging variance is classical \cite{Pit,BHM}. Conger and Viswanath \cite{CV} treat ordinary descents of a multiset with prescribed multiplicities. Here the contents are random. The estimate on $\E A$ in \S\ref{average} controls that mixture, including the cost of degenerate contents in the local estimate.
+
+\begingroup\small
+\begin{thebibliography}{BHM}\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem[AZ]{AZ} K. Adiprasito and M. Zhang.
+\emph{Eventual unimodality of the hypersimplex}. 2026.
+\href{https://hal.science/hal-05747878v1}{HAL 05747878v1}.
+\bibitem[Alex]{Alex} P. Alexandersson. \href{https://github.com/PerAlexandersson/RealRooted/issues/2744}{RealRooted issue 2744}, GitHub, December 2026.
+\bibitem[BHM]{BHM} B. Braun, M. Hlavacek, C. J. Meza, S. Morales and A. R. Vindas-Mel\'endez.
+\emph{Ehrhart $h^*$-distributions}. 2026. \arxiv{2607.15886}.
+\bibitem[Ca]{main} A. Carpenter. \emph{The zeros of hypersimplex $h^*$-polynomials}. Accompanying research announcement, 17 December 2026.\deposit{\SignDOI}
+\bibitem[Cp]{Car} Carptopus. \emph{Eventual negative real-rootedness for fixed-rank paving matroid base polytopes and a growing-rank root-density theorem}. 2026. \zen{23210477}.
+\bibitem[CV]{CV} M. Conger and D. Viswanath.
+Normal approximations for descents and inversions of permutations of multisets.
+\emph{J. Theoret. Probab.} \textbf{20} (2007), 309--325. \arxiv{math/0508242}.
+\bibitem[Ear]{Early} N. Early. \emph{Conjectures for Ehrhart $h^*$-vectors of hypersimplices and dilated simplices}. 2017. \arxiv{1710.09507}.
+\bibitem[FJS]{FJS} L. Ferroni, K. Jochemko and B. Schr\"oter. Ehrhart polynomials of rank two matroids.
+\emph{Adv. Appl. Math.} \textbf{141} (2022), 102410. \arxiv{2106.08183}.
+\bibitem[JKM]{JKM} J. Jalowy, Z. Kabluchko and A. Marynych.
+\href{https://doi.org/10.1007/s00365-026-09775-2}{Zeros and exponential profiles of polynomials II\textup{:} Examples}. \emph{Constr. Approx.} (2026). \arxiv{2509.11248}.
+\bibitem[Jam]{James} L. F. James. Lamperti-type laws.
+\emph{Ann. Appl. Probab.} \textbf{20} (2010), 1303--1340. \arxiv{0708.0618}.
+\bibitem[Jia]{Jia} Y. Jiang. \emph{A flag refinement of the $h^*$-formula for the hypersimplices}. 2026. \arxiv{2610.07451v2}.
+\bibitem[Kim]{Kim} D. Kim. A combinatorial formula for the Ehrhart $h^*$-vector of the hypersimplex.
+\emph{J. Combin. Theory Ser. A} \textbf{173} (2020), 105213. \arxiv{1810.02255}.
+\bibitem[Mel]{Mel} P. Melotti. \href{https://doi.org/10.1214/25-ECP738}{Distribution of the roots of Eulerian polynomials}. \emph{Electron. Commun. Probab.} \textbf{30} (2025), 1--7. \arxiv{2507.15908}.
+\bibitem[Pet]{Pet} F. Petrov. MathOverflow answer, 13 June 2021. \href{https://mathoverflow.net/a/395218}{mathoverflow.net/a/395218}.
+\bibitem[Pit]{Pit} J. Pitman.
+\href{https://www.stat.berkeley.edu/~pitman/453.pdf}{Probabilistic bounds on the coefficients of polynomials with only real zeros}.
+\emph{J. Combin. Theory Ser. A} \textbf{77} (1997), 279--303.
+\end{thebibliography}
+\endgroup
+\where{AI USE:\enspace The authors disclose extensive use of unreleased agentic software, \mbox{TORMENT NEXUS} (courtesy ``Hell Labs''), with special thanks to OpenAI, Anthropic, and DeepMind for the use of their latest public models in the production of this research. The proofs await independent mathematical review.}
+\end{document}
