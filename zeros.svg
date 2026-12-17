@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 218" width="760" height="218" role="img" aria-label="Zeros of three hypersimplex numerators on a logarithmic scale. Grid points divide the axis into intervals, and each interval holds exactly one zero.">
+<style>text{font:13px ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#355164}.l{stroke:#8296a4;stroke-width:1.2}.t{stroke:#355164;stroke-width:1.4}.z{fill:#067769}@media(prefers-color-scheme:dark){text{fill:#b8c7d1}.l{stroke:#6b7f8c}.t{stroke:#b8c7d1}.z{fill:#3fc9b4}}</style>
+<text x="8" y="38.5">k=3, n=6</text><line class="l" x1="96" y1="34" x2="736" y2="34"/>
+<line class="t" x1="151.98" y1="24" x2="151.98" y2="44"/>
+<line class="t" x1="416.00" y1="24" x2="416.00" y2="44"/>
+<line class="t" x1="680.02" y1="24" x2="680.02" y2="44"/>
+<circle class="z" cx="114.11" cy="34" r="4.6"/>
+<circle class="z" cx="286.85" cy="34" r="4.6"/>
+<circle class="z" cx="545.15" cy="34" r="4.6"/>
+<circle class="z" cx="717.89" cy="34" r="4.6"/>
+<text x="8" y="102.5">k=5, n=13</text><line class="l" x1="96" y1="98" x2="736" y2="98"/>
+<line class="t" x1="168.19" y1="88" x2="168.19" y2="108"/>
+<line class="t" x1="275.79" y1="88" x2="275.79" y2="108"/>
+<line class="t" x1="333.42" y1="88" x2="333.42" y2="108"/>
+<line class="t" x1="374.49" y1="88" x2="374.49" y2="108"/>
+<line class="t" x1="409.29" y1="88" x2="409.29" y2="108"/>
+<line class="t" x1="443.19" y1="88" x2="443.19" y2="108"/>
+<line class="t" x1="480.94" y1="88" x2="480.94" y2="108"/>
+<line class="t" x1="530.02" y1="88" x2="530.02" y2="108"/>
+<line class="t" x1="609.80" y1="88" x2="609.80" y2="108"/>
+<circle class="z" cx="114.11" cy="98" r="4.6"/>
+<circle class="z" cx="232.93" cy="98" r="4.6"/>
+<circle class="z" cx="304.48" cy="98" r="4.6"/>
+<circle class="z" cx="351.19" cy="98" r="4.6"/>
+<circle class="z" cx="388.00" cy="98" r="4.6"/>
+<circle class="z" cx="421.22" cy="98" r="4.6"/>
+<circle class="z" cx="455.27" cy="98" r="4.6"/>
+<circle class="z" cx="495.09" cy="98" r="4.6"/>
+<circle class="z" cx="551.17" cy="98" r="4.6"/>
+<circle class="z" cx="660.59" cy="98" r="4.6"/>
+<text x="8" y="166.5">k=8, n=20</text><line class="l" x1="96" y1="162" x2="736" y2="162"/>
+<line class="t" x1="167.70" y1="152" x2="167.70" y2="172"/>
+<line class="t" x1="263.08" y1="152" x2="263.08" y2="172"/>
+<line class="t" x1="309.81" y1="152" x2="309.81" y2="172"/>
+<line class="t" x1="339.42" y1="152" x2="339.42" y2="172"/>
+<line class="t" x1="360.95" y1="152" x2="360.95" y2="172"/>
+<line class="t" x1="378.13" y1="152" x2="378.13" y2="172"/>
+<line class="t" x1="392.88" y1="152" x2="392.88" y2="172"/>
+<line class="t" x1="406.30" y1="152" x2="406.30" y2="172"/>
+<line class="t" x1="419.22" y1="152" x2="419.22" y2="172"/>
+<line class="t" x1="432.30" y1="152" x2="432.30" y2="172"/>
+<line class="t" x1="446.27" y1="152" x2="446.27" y2="172"/>
+<line class="t" x1="462.06" y1="152" x2="462.06" y2="172"/>
+<line class="t" x1="481.11" y1="152" x2="481.11" y2="172"/>
+<line class="t" x1="506.01" y1="152" x2="506.01" y2="172"/>
+<line class="t" x1="542.41" y1="152" x2="542.41" y2="172"/>
+<line class="t" x1="606.12" y1="152" x2="606.12" y2="172"/>
+<circle class="z" cx="114.11" cy="162" r="4.6"/>
+<circle class="z" cx="228.35" cy="162" r="4.6"/>
+<circle class="z" cx="288.29" cy="162" r="4.6"/>
+<circle class="z" cx="324.23" cy="162" r="4.6"/>
+<circle class="z" cx="349.17" cy="162" r="4.6"/>
+<circle class="z" cx="368.31" cy="162" r="4.6"/>
+<circle class="z" cx="384.16" cy="162" r="4.6"/>
+<circle class="z" cx="398.14" cy="162" r="4.6"/>
+<circle class="z" cx="411.17" cy="162" r="4.6"/>
+<circle class="z" cx="423.97" cy="162" r="4.6"/>
+<circle class="z" cx="437.18" cy="162" r="4.6"/>
+<circle class="z" cx="451.56" cy="162" r="4.6"/>
+<circle class="z" cx="468.14" cy="162" r="4.6"/>
+<circle class="z" cx="488.62" cy="162" r="4.6"/>
+<circle class="z" cx="516.24" cy="162" r="4.6"/>
+<circle class="z" cx="558.72" cy="162" r="4.6"/>
+<circle class="z" cx="643.26" cy="162" r="4.6"/>
+<text x="416.0" y="208" text-anchor="middle">Magnitudes of the zeros (dots) and grid points (ticks), each row on its own logarithmic scale</text></svg>
