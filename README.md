@@ -91,7 +91,7 @@ Corrections and doubts are welcome as [issues](../../issues).
 
 ## Prior work
 
-Rank two is due to Petrov for hypersimplices, and to Ferroni, Jochemko and Schröter for sparse paving matroids. Adiprasito and Zhang proved rank three and each fixed rank for large $n$, Eriksson ranks three to five for sparse paving matroids, and Alexandersson ranks three to six for slices of arbitrary boxes. The grid appears in several of these.
+Rank two is due to Petrov for hypersimplices, and to Ferroni, Jochemko and Schröter for sparse paving matroids. W. Jiang proved ranks up to five for slices of arbitrary boxes. Adiprasito and Zhang proved rank three and each fixed rank for large $n$, Eriksson ranks three to five for sparse paving matroids, and Alexandersson ranks three to six for slices of arbitrary boxes. The grid appears in several of these.
 
 What is claimed here is strict alternation on the whole grid for all $k$ and $n$ together, including bounded $n/k$ at large $k$. [PRIOR_WORK.md](PRIOR_WORK.md) has dates and references.
 
