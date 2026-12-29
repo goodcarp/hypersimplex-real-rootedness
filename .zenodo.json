@@ -17,11 +17,11 @@
     "interval arithmetic"
   ],
   "license": "cc-by-4.0",
-  "version": "1.0.0",
-  "publication_date": "2026-12-17",
+  "version": "1.0.1",
+  "publication_date": "2026-12-29",
   "related_identifiers": [
     {
-      "identifier": "10.5281/zenodo.25317628",
+      "identifier": "10.5281/zenodo.25317627",
       "relation": "isSupplementedBy",
       "resource_type": "publication-preprint"
     },

@@ -5,8 +5,8 @@
 \usepackage[letterpaper,margin=1.05in]{geometry}
 \usepackage{microtype,booktabs,graphicx,array,xcolor,tikz}
 \usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
-\def\SignDOI{10.5281/zenodo.25316816}
-\def\LawsDOI{10.5281/zenodo.25317628}
+\def\SignDOI{10.5281/zenodo.25316815}
+\def\LawsDOI{10.5281/zenodo.25317627}
 \newcommand{\deposit}[1]{\ifx#1\empty\else\space\href{https://doi.org/#1}{doi:\texttt{#1}}.\fi}
 \definecolor{sea}{HTML}{067769}
 \definecolor{ink}{HTML}{142F43}
@@ -36,7 +36,7 @@
 \makeatother
 \begin{document}
 \begin{center}
-{\small\scshape Research announcement\quad$\cdot$\quad Preprint\quad$\cdot$\quad\normalfont\small\href{https://doi.org/10.5281/zenodo.25316816}{doi:10.5281/zenodo.25316816}}\\[10pt]
+{\small\scshape Research announcement\quad$\cdot$\quad Preprint\quad$\cdot$\quad\normalfont\small\href{https://doi.org/10.5281/zenodo.25316815}{doi:10.5281/zenodo.25316815}\quad$\cdot$\quad version 1.0.1}\\[10pt]
 {\LARGE The zeros of hypersimplex $h^*$-polynomials}\\[9pt]
 {\large Alexander Carpenter}\\[4pt]
 \frontnote{\textsc{2020 Mathematics Subject Classification.}\enspace Primary 52B20; Secondary 05A15, 26C10, 65G30, 68V20.\\
@@ -101,15 +101,15 @@ Equality requires all the $\rho_i$ to coincide. Thus the coefficients are ultra 
 \topic{Where the quantifiers change}
 Ferroni \cite[p.~256]{Fer} reports a computation through $n=200$. In rank two Petrov \cite{Pet} proved real-rootedness for hypersimplices, and Ferroni, Jochemko and Schr\"oter \cite[Thm.~1.3]{FJS} for sparse paving matroids. Adiprasito and Zhang \cite[Thms.~1.1 and 3.1]{AZ} treated rank three for all sizes and each fixed rank for sufficiently large size. The latter conclusion alone leaves open even the sequence $\Delta_{k,2k}$. Carptopus \cite{Car} studies eventual results for paving matroids, including a partial count of zeros when the rank grows.
 
-Eriksson \cite{Eri} treats sparse paving matroids in ranks three through five. Recent reports include Alexandersson's results for arbitrary bounds at levels three through six \cite{Alex} and a formalization for equal bounds through eighteen coordinates \cite{Kter}. Our argument uses its own small cases.
+W.~Jiang \cite{Jiang} treats prism slices through reduced level five. Eriksson \cite{Eri} treats sparse paving matroids in ranks three through five. Recent reports include Alexandersson's results for arbitrary bounds at levels three through six \cite{Alex} and a formalization for equal bounds through eighteen coordinates \cite{Kter}. Our argument uses its own small cases.
 
-For slices of a box, our claim concerns precisely the real-rootedness assertion of Ferroni and McGinnis \cite[Conj.~5.12]{FM} with every bound equal to one. Changing the bounds gives a different problem.
+For slices of a box, our claim concerns precisely the real-rootedness assertion of Ferroni and McGinnis \cite[Conj.~5.12]{FM} with every bound equal to one. Changing the bounds gives a different problem. The conjectured interlacing under splitting a bound already fails at level six \cite[Thm.~1.2]{Jiang}.
 
 \topic{What is proved here}
 We derive the identities, assemble the estimates and prove the distributional consequences. The long inequalities and interval computations enter as explicitly stated inputs from the accompanying proof \cite{proof}. The companion note \cite{Laws} proves the two limit laws without invoking Theorem~\ref{main}.
 
 The proof uses three ways to keep the cancellations. Near the ends of the grid we sum all corrections belonging to a single lattice count. At the other nodes the method depends on $k$ and $n/k$. When $k$ is large compared with $n/k$ we move the whole inclusion--exclusion sum under one integral. In between we sum a binomial expansion with its signs intact. The key to making these arguments meet is that all three test the same points.
-\where{The rank-two prototype is Petrov's argument \cite{Pet}. See also \cite{FJS}. For the general angle see \cite[\S3.4, eq.~(3.16)]{AZ} and \cite[Thm.~2.3]{Eri}. The contribution claimed here is strict alternation on the entire grid, uniformly in both parameters, apart from $(2,4)$.}
+\where{The rank-two prototype is Petrov's argument \cite{Pet}. See also \cite{FJS}. The sine ratio occurs at low levels in \cite{Jiang}. For the general angle see \cite[\S3.4, eq.~(3.16)]{AZ} and \cite[Thm.~2.3]{Eri}. The contribution claimed here is strict alternation on the entire grid, uniformly in both parameters, apart from $(2,4)$.}
 
 \ch{Where the intervals come from}\label{angles}
 Put $m=\lceil c\rceil$. An interior lattice point of $d\Delta_{k,n}$ has coordinates between $1$ and $d-1$ and sum $kd$. The first possible dilation is $m$. At $m=2$ take all ones, and for $m\ge3$ raise $km-n$ of the ones to twos. By Ehrhart reciprocity the interior series has numerator $z^nH(1/z)$ over $(1-z)^n$. Thus $\deg H=D$, the leading coefficient is positive and $H(0)=1$.
@@ -628,6 +628,10 @@ Ehrhart polynomials of rank two matroids.
 \bibitem[Fu]{Fu} H. Fu.
 \emph{Real-rootedness and ultra log-concavity of rank-two matroid Ehrhart $h^*$-polynomials}.
 Preprint, 2026. \arxiv{2609.37439v2}.
+
+\bibitem[Jia]{Jiang} W. Jiang.
+\emph{Prism-slice $h^*$-polynomials: interlacing through reduced level five and a level-six counterexample}.
+Preprint, version 18, 2026. \zen{22035472}.
 
 \bibitem[Kim]{Kim} D. Kim.
 A combinatorial formula for the Ehrhart $h^*$-vector of the hypersimplex.

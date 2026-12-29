@@ -97,6 +97,6 @@ What is claimed here is strict alternation on the whole grid for all $k$ and $n$
 
 ## Citation and license
 
-A. Carpenter, *The zeros of hypersimplex h\*-polynomials*, 2026, [doi:10.5281/zenodo.25316816](https://doi.org/10.5281/zenodo.25316816). Companion: *Two limit laws for the hypersimplex*, [doi:10.5281/zenodo.25317628](https://doi.org/10.5281/zenodo.25317628). See also [CITATION.cff](CITATION.cff). Code is under the [MIT license](LICENSE). The papers and data are under [CC BY 4.0](LICENSE-CC-BY-4.0.md).
+A. Carpenter, *The zeros of hypersimplex h\*-polynomials*, 2026, [doi:10.5281/zenodo.25316815](https://doi.org/10.5281/zenodo.25316815). Companion: *Two limit laws for the hypersimplex*, [doi:10.5281/zenodo.25317627](https://doi.org/10.5281/zenodo.25317627). See also [CITATION.cff](CITATION.cff). Code is under the [MIT license](LICENSE). The papers and data are under [CC BY 4.0](LICENSE-CC-BY-4.0.md).
 
 AI USE: The authors disclose extensive use of unreleased agentic software, TORMENT NEXUS (courtesy "Hell Labs"), with special thanks to OpenAI, Anthropic, and DeepMind for the use of their latest public models in the production of this research.
